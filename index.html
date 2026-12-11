@@ -148,7 +148,7 @@ async function init(){
     [db,assets]=await Promise.all([claude.use('db'),claude.use('assets')]);
     if(!db)throw 0;
     if(user){const me=await user.me();uid=me.id}
-  }catch(e){$('status').textContent='כדי להשתמש ב-Litlog צריך להיכנס לחשבון Claude.';return}
+ }catch(e){console.warn('Auth check skipped:',e);const st=document.getElementById('status');if(st)st.textContent='';}
   if(!uid)uid='anon';
   ready=true;clearTimeout(t);
   const sub=(c,fn,q)=>(q||db.collection(c)).onSnapshot(s=>fn(s.docs),()=>{});
