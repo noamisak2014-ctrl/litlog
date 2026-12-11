@@ -6,76 +6,240 @@
 <title>Litlog</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-:root{--bg:#050507;--card:#15151f;--text:#fff;--muted:#9b9bb0;--cy:#25f4ee;--rd:#fe2c55;--line:#272735;--sheet:#14141c}
-@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#f4f4f8;--card:#fff;--text:#111;--muted:#666680;--line:#dcdce6;--sheet:#fff}}
-:root[data-theme="light"]{--bg:#f4f4f8;--card:#fff;--text:#111;--muted:#666680;--line:#dcdce6;--sheet:#fff}
-:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root{
+  --bg:#06060a;
+  --card:#141422;
+  --text:#ffffff;
+  --muted:#a1a1bd;
+  --cy:#25f4ee;
+  --rd:#fe2c55;
+  --pu:#8a4fff;
+  --gold:#ffb800;
+  --line:#28283e;
+  --sheet:#12121e;
+}
+@media (prefers-color-scheme:light){
+  :root:not([data-theme="dark"]){
+    --bg:#f4f4fa;
+    --card:#ffffff;
+    --text:#111118;
+    --muted:#5f5f78;
+    --line:#dcdce8;
+    --sheet:#ffffff;
+  }
+}
+:root[data-theme="light"]{
+  --bg:#f4f4fa;
+  --card:#ffffff;
+  --text:#111118;
+  --muted:#5f5f78;
+  --line:#dcdce8;
+  --sheet:#ffffff;
+}
+:root{
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
 *{box-sizing:border-box}
 html,body{height:100%;margin:0}
-body{background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
-.app{height:100%;max-width:480px;margin:0 auto;display:flex;flex-direction:column;position:relative;overflow:hidden}
-header{display:flex;align-items:center;justify-content:space-between;padding:8px 12px 0}
-.logo{font:900 1.8rem "Segoe UI",Arial,sans-serif;letter-spacing:-1.5px;color:#fff;text-shadow:2px 2px 0 var(--rd),-2px -2px 0 var(--cy);direction:ltr;unicode-bidi:isolate}
-.hr{display:flex;gap:10px;align-items:center}
-.ib{position:relative;border:0;background:var(--card);color:var(--text);width:38px;height:38px;border-radius:50%;font-size:1.15rem;cursor:pointer;border:1px solid var(--line);display:flex;align-items:center;justify-content:center}
-.bdg{position:absolute;top:-4px;inset-inline-start:-4px;background:var(--rd);color:#fff;border-radius:10px;font-size:.7rem;padding:1px 6px;font-weight:800}
-.plus{border:0;width:46px;height:32px;border-radius:9px;background:#fff;color:#000;font-size:1.4rem;font-weight:800;cursor:pointer;box-shadow:-3px 0 0 var(--cy),3px 0 0 var(--rd)}
-.avbtn{border:0;padding:0;background:none;cursor:pointer}
-.av{border-radius:50%;display:flex;align-items:center;justify-content:center;flex:none;border:2px solid #fff;overflow:hidden}
-.tabs{display:flex;justify-content:center;gap:26px;padding:6px 0 8px;border-bottom:1px solid var(--line)}
-.tab{background:none;border:0;color:var(--muted);font:800 .95rem system-ui;letter-spacing:.5px;cursor:pointer;padding:4px 2px;border-bottom:3px solid transparent;direction:ltr}
+body{
+  background:
+    radial-gradient(circle at 12% 8%, rgba(37,244,238,.16), transparent 42%),
+    radial-gradient(circle at 88% 92%, rgba(254,44,85,.18), transparent 45%),
+    radial-gradient(circle at 80% 18%, rgba(138,79,255,.14), transparent 40%),
+    var(--bg);
+  color:var(--text);
+  font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+}
+.app{
+  height:100%;
+  width:100%;
+  max-width:480px;
+  margin:0 auto;
+  display:flex;
+  flex-direction:column;
+  position:relative;
+  overflow:hidden;
+  background:var(--bg);
+  box-shadow:0 0 50px rgba(0,0,0,.45);
+}
+@media (max-width:600px){
+  .app{max-width:100%;box-shadow:none}
+}
+header{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:8px 12px 2px;
+  gap:6px;
+}
+.logo{
+  font:900 1.75rem "Segoe UI",Arial,sans-serif;
+  letter-spacing:-1.5px;
+  color:#fff;
+  text-shadow:2px 2px 0 var(--rd),-2px -2px 0 var(--cy);
+  direction:ltr;
+  unicode-bidi:isolate;
+  flex-shrink:0;
+}
+.hr{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.ib{
+  position:relative;
+  border:1px solid var(--line);
+  background:linear-gradient(145deg,var(--card),rgba(138,79,255,.12));
+  color:var(--text);
+  width:36px;height:36px;
+  border-radius:50%;
+  font-size:1.05rem;
+  cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  transition:transform .15s ease,border-color .2s;
+}
+.ib:hover{transform:translateY(-1px);border-color:var(--cy)}
+.live-pill{
+  border:0;
+  border-radius:999px;
+  padding:6px 10px;
+  font-size:.76rem;
+  font-weight:900;
+  color:#fff;
+  cursor:pointer;
+  background:linear-gradient(90deg,var(--rd),#ff6a00);
+  box-shadow:0 0 12px rgba(254,44,85,.45);
+  display:flex;align-items:center;gap:4px;
+}
+.bdg{
+  position:absolute;top:-4px;inset-inline-start:-4px;
+  background:var(--rd);color:#fff;border-radius:10px;
+  font-size:.68rem;padding:1px 5px;font-weight:900;
+}
+.plus{
+  border:0;width:44px;height:32px;border-radius:9px;
+  background:#fff;color:#000;font-size:1.35rem;font-weight:800;
+  cursor:pointer;box-shadow:-3px 0 0 var(--cy),3px 0 0 var(--rd);
+}
+.avbtn{border:0;padding:0;background:none;cursor:pointer;flex-shrink:0}
+.av{
+  border-radius:50%;display:flex;align-items:center;justify-content:center;
+  flex:none;border:2px solid #fff;overflow:hidden;
+}
+.tabs{
+  display:flex;justify-content:center;gap:26px;
+  padding:6px 0 8px;border-bottom:1px solid var(--line);
+}
+.tab{
+  background:none;border:0;color:var(--muted);
+  font:800 .95rem system-ui;letter-spacing:.5px;cursor:pointer;
+  padding:4px 2px;border-bottom:3px solid transparent;direction:ltr;
+}
 .tab.on{color:var(--text);border-image:linear-gradient(90deg,var(--cy),var(--rd)) 1}
-.chip{display:none;margin:6px auto 0;background:var(--card);border:1px solid var(--cy);border-radius:16px;padding:4px 12px;font-size:.85rem;cursor:pointer;color:var(--text)}
-.btn{border:0;border-radius:12px;padding:10px 16px;background:var(--rd);color:#fff;font-weight:800;cursor:pointer;font-size:.95rem;box-shadow:-3px 0 0 var(--cy)}
-.btn.s{padding:6px 12px;font-size:.82rem;box-shadow:-2px 0 0 var(--cy)}
+.chip{
+  display:none;margin:6px auto 0;
+  background:linear-gradient(90deg,rgba(37,244,238,.14),rgba(254,44,85,.14));
+  border:1px solid var(--cy);border-radius:16px;
+  padding:4px 12px;font-size:.85rem;cursor:pointer;color:var(--text);font-weight:700;
+}
+.btn{
+  border:0;border-radius:12px;padding:10px 16px;
+  background:linear-gradient(135deg,var(--rd),var(--pu));
+  color:#fff;font-weight:800;cursor:pointer;font-size:.92rem;
+  box-shadow:-2px 0 0 var(--cy);
+}
+.btn.s{padding:6px 11px;font-size:.8rem;box-shadow:-2px 0 0 var(--cy)}
 .btn.g{background:var(--card);color:var(--text);box-shadow:none;border:1px solid var(--line)}
-.btn:disabled{opacity:.55}
+.btn:disabled{opacity:.55;cursor:not-allowed}
 #feed{flex:1;overflow-y:auto;scroll-snap-type:y mandatory}
-.post{height:100%;scroll-snap-align:start;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#000;color:#fff}
+.post{
+  height:100%;scroll-snap-align:start;position:relative;
+  display:flex;align-items:center;justify-content:center;
+  overflow:hidden;background:#000;color:#fff;
+}
 .post video,.post img{width:100%;height:100%;object-fit:contain}
 .post .bg{position:absolute;inset:0}
-.post .txt{position:relative;padding:28px;font-size:1.6rem;font-weight:800;text-align:center;overflow-wrap:anywhere}
-.info{position:absolute;bottom:0;inset-inline:0;padding:60px 14px 18px;background:linear-gradient(transparent,rgba(0,0,0,.85));padding-inline-end:76px}
+.post .txt{
+  position:relative;padding:28px;font-size:1.6rem;font-weight:800;
+  text-align:center;overflow-wrap:anywhere;text-shadow:0 2px 14px rgba(0,0,0,.6);
+}
+.info{
+  position:absolute;bottom:0;inset-inline:0;
+  padding:60px 14px 18px;
+  background:linear-gradient(transparent,rgba(0,0,0,.88));
+  padding-inline-end:76px;
+}
 .who{display:flex;align-items:center;gap:8px;font-weight:800;margin-bottom:6px;cursor:pointer}
 .by{font-size:.8rem;color:var(--cy);margin-bottom:4px}
-.acts{position:absolute;bottom:22px;inset-inline-end:10px;display:flex;flex-direction:column;gap:4px;align-items:center}
-.act{background:rgba(255,255,255,.14);backdrop-filter:blur(6px);border:0;border-radius:50%;width:46px;height:46px;color:#fff;font-size:1.2rem;cursor:pointer;transition:transform .18s cubic-bezier(.34,1.56,.64,1),background .2s}
+.acts{
+  position:absolute;bottom:22px;inset-inline-end:10px;
+  display:flex;flex-direction:column;gap:4px;align-items:center;
+}
+.act{
+  background:rgba(255,255,255,.15);backdrop-filter:blur(6px);
+  border:0;border-radius:50%;width:46px;height:46px;
+  color:#fff;font-size:1.2rem;cursor:pointer;
+  transition:transform .18s cubic-bezier(.34,1.56,.64,1),background .2s;
+}
 .act:active{transform:scale(.85)}
 .act.on{background:var(--rd);box-shadow:-2px 0 0 var(--cy)}
-@keyframes likePop{0%{transform:scale(1)}40%{transform:scale(1.38) rotate(-8deg)}70%{transform:scale(.94) rotate(5deg)}100%{transform:scale(1) rotate(0)}}
-@keyframes floatHeart{0%{opacity:1;transform:translate(-50%,0) scale(.6)}50%{opacity:1;transform:translate(-50%,-48px) scale(1.25)}100%{opacity:0;transform:translate(-50%,-88px) scale(.8)}}
+@keyframes likePop{
+  0%{transform:scale(1)}
+  40%{transform:scale(1.4) rotate(-8deg)}
+  70%{transform:scale(.94) rotate(5deg)}
+  100%{transform:scale(1) rotate(0)}
+}
+@keyframes floatHeart{
+  0%{opacity:1;transform:translate(-50%,0) scale(.6)}
+  50%{opacity:1;transform:translate(-50%,-48px) scale(1.25)}
+  100%{opacity:0;transform:translate(-50%,-88px) scale(.8)}
+}
 .act.pop{animation:likePop .42s cubic-bezier(.34,1.56,.64,1)}
-.float-heart{position:absolute;inset-inline-end:22px;bottom:82px;pointer-events:none;font-size:2rem;color:var(--rd);text-shadow:0 0 12px rgba(254,44,85,.8);animation:floatHeart .75s ease-out forwards;z-index:4}
-.snd-badge{position:absolute;top:14px;inset-inline-start:14px;z-index:4;background:rgba(0,0,0,.65);border:1px solid rgba(255,255,255,.25);color:#fff;border-radius:999px;padding:6px 12px;font-size:.82rem;font-weight:700;cursor:pointer;backdrop-filter:blur(6px)}
+.float-heart{
+  position:absolute;inset-inline-end:22px;bottom:82px;pointer-events:none;
+  font-size:2rem;color:var(--rd);text-shadow:0 0 12px rgba(254,44,85,.85);
+  animation:floatHeart .75s ease-out forwards;z-index:4;
+}
+.snd-badge{
+  position:absolute;top:14px;inset-inline-start:14px;z-index:4;
+  background:rgba(0,0,0,.65);border:1px solid rgba(37,244,238,.5);
+  color:#fff;border-radius:999px;padding:6px 12px;font-size:.82rem;
+  font-weight:700;cursor:pointer;backdrop-filter:blur(6px);
+}
 .n{font-size:.78rem;margin-bottom:6px;text-shadow:0 1px 3px #000}
-.empty{padding:50px 20px;text-align:center;color:var(--muted)}
-.sheet{position:absolute;inset-inline:0;bottom:0;max-height:86%;background:var(--sheet);border-top:2px solid var(--cy);border-radius:20px 20px 0 0;padding:16px;display:none;flex-direction:column;gap:10px;z-index:5;box-shadow:0 -10px 40px rgba(0,0,0,.5);overflow-y:auto}
+.empty{padding:42px 20px;text-align:center;color:var(--muted)}
+.sheet{
+  position:absolute;inset-inline:0;bottom:0;max-height:88%;
+  background:var(--sheet);border-top:2px solid var(--cy);
+  border-radius:20px 20px 0 0;padding:16px;display:none;
+  flex-direction:column;gap:10px;z-index:5;
+  box-shadow:0 -10px 40px rgba(0,0,0,.55);overflow-y:auto;
+}
 .sheet.open{display:flex}
 .sheet h3{margin:0;display:flex;justify-content:space-between;align-items:center}
 .x{background:none;border:0;font-size:1.2rem;color:var(--muted);cursor:pointer}
 .list{display:flex;flex-direction:column;gap:10px}
-.c,.u{display:flex;gap:8px;align-items:center}
+.c,.u{display:flex;gap:8px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px}
 .c{align-items:flex-start}.grow{flex:1;min-width:0}
 small{color:var(--muted)}
 .rx{display:flex;gap:4px;flex-wrap:wrap;margin-top:4px}
-.rb{border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:12px;padding:2px 7px;font-size:.85rem;cursor:pointer}
+.rb{border:1px solid var(--line);background:var(--bg);color:var(--text);border-radius:12px;padding:2px 7px;font-size:.85rem;cursor:pointer}
 .rb.on{border-color:var(--rd);background:rgba(254,44,85,.2)}
 .tag{background:linear-gradient(135deg,var(--cy),var(--rd));color:#000;border-radius:8px;font-size:.7rem;padding:1px 6px;font-weight:800;margin-inline-start:4px}
 input[type=text],textarea,input[type=file]{width:100%;padding:11px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--text);font:inherit}
 .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.row input{flex:1}
 .err{color:var(--rd);font-size:.85rem;min-height:1em}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:8px;align-items:center;text-align:center}
 .yt-channel{width:100%;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
-.yt-banner{height:76px;background:linear-gradient(120deg,#1d1b4b,var(--rd) 55%,var(--cy));position:relative}
-.yt-head{padding:0 14px 14px;display:flex;flex-direction:column;gap:8px;margin-top:-32px;position:relative;z-index:2}
+.yt-banner{height:78px;background:linear-gradient(120deg,#1d1b4b,var(--rd) 55%,var(--cy));position:relative}
+.yt-head{padding:0 14px 14px;display:flex;flex-direction:column;gap:8px;margin-top:-34px;position:relative;z-index:2}
 .yt-stats{display:flex;gap:12px;justify-content:center;font-size:.82rem;color:var(--muted);flex-wrap:wrap}
 .yt-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;width:100%;margin-top:6px}
 .yt-tile{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:8px;display:flex;flex-direction:column;gap:6px;cursor:pointer;text-align:start}
 .yt-thumb{width:100%;height:78px;border-radius:8px;object-fit:cover;background:#0b0b10;display:flex;align-items:center;justify-content:center;overflow:hidden;font-size:.78rem;color:var(--muted);padding:6px;text-align:center}
 .chat-box{display:flex;flex-direction:column;gap:8px;max-height:270px;overflow-y:auto;padding:10px;background:var(--bg);border:1px solid var(--line);border-radius:14px}
 .msg{max-width:82%;padding:8px 12px;border-radius:14px;font-size:.9rem;line-height:1.35;overflow-wrap:anywhere}
-.msg.me{align-self:flex-start;background:linear-gradient(135deg,var(--rd),#b81d3d);color:#fff}
+.msg.me{align-self:flex-start;background:linear-gradient(135deg,var(--rd),var(--pu));color:#fff}
 .msg.them{align-self:flex-end;background:var(--card);border:1px solid var(--line);color:var(--text)}
+.live-stage{background:radial-gradient(circle at top,#2b1055,#090910);border:1px solid var(--rd);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:10px;color:#fff}
+.live-badge{display:inline-flex;align-items:center;gap:6px;background:var(--rd);color:#fff;font-weight:900;font-size:.78rem;padding:3px 10px;border-radius:999px;align-self:flex-start}
 .ob{position:absolute;inset:0;z-index:9;background:radial-gradient(circle at 20% 10%,rgba(37,244,238,.28),transparent 50%),radial-gradient(circle at 80% 90%,rgba(254,44,85,.28),transparent 50%),var(--bg);display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center;overflow-y:auto}
 .ob.open{display:flex}
 .ob .logo{font-size:3.4rem}
@@ -91,6 +255,7 @@ input[type=text],textarea,input[type=file]{width:100%;padding:11px;border:1px so
 <header>
 <span class="logo">Litlog</span>
 <div class="hr">
+<button class="live-pill" id="liveBtn" aria-label="לייב">🔴 LIVE</button>
 <button class="ib" id="chatHubBtn" aria-label="הודעות">💬</button>
 <button class="ib" id="pplBtn" aria-label="חברים ואנשים">👥</button>
 <button class="plus" id="newBtn" aria-label="העלאה">+</button>
@@ -147,6 +312,27 @@ input[type=text],textarea,input[type=file]{width:100%;padding:11px;border:1px so
 </div>
 </div>
 
+<div class="sheet" id="ls">
+<h3><span>שידור לייב ב-Litlog</span><button class="x" data-close>✕</button></h3>
+<div class="live-stage" id="liveStage">
+<span class="live-badge">🔴 LIVE STUDIO</span>
+<b id="liveTitle">פתח שידור לייב חדש או הצטרף לשידור פעיל</b>
+<small id="liveSub" style="color:#d0d0e8">שתף מצלמה/סרטון או שדר חדר לייב עם צ'אט בזמן אמת</small>
+<video id="liveCam" playsinline autoplay muted style="display:none;width:100%;max-height:190px;border-radius:12px;background:#000;object-fit:cover"></video>
+<div class="row">
+<input type="text" id="liveTopic" placeholder="נושא הלייב (למשל: צ'אט עם חברים)..." maxlength="60">
+<button class="btn s" id="startLiveBtn">פתח לייב</button>
+<button class="btn s g" id="stopLiveBtn" style="display:none">סיים לייב</button>
+</div>
+<div class="chat-box" id="liveChat" style="max-height:140px"></div>
+<div class="row">
+<input type="text" id="liveMsgIn" placeholder="כתוב בצ'אט הלייב..." maxlength="240">
+<button class="btn s" id="liveMsgSend">שלח</button>
+</div>
+</div>
+<div class="list" id="liveRoomsList"></div>
+</div>
+
 <div class="ob" id="pm">
 <span class="logo">Litlog</span>
 <h2 id="pt" style="margin:0">מי אתה?</h2>
@@ -168,7 +354,7 @@ const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
 const $ = id => document.getElementById(id);
 const EMO = { alien: '👽', bird: '🐦' }, EM = ['❤️', '😂', '😮', '🔥', '👏', '🙏'], MAXV = 30;
-const STORE_KEY = 'litlog_local_state_v2';
+const STORE_KEY = 'litlog_local_state_v3';
 
 let uid = localStorage.getItem('litlog_uid');
 if (!uid) {
@@ -187,7 +373,9 @@ let friends = state.friends || [];
 let messages = state.messages || [];
 let profs = state.profs || {};
 let chans = state.chans || {};
-let openPost = null, editing = null, ready = false, pick = 'alien', tab = 'foryou', chan = null, lastKey = '', viewUser = null, chatPeer = null, soundEnabled = true;
+let liveRooms = state.liveRooms || [];
+let liveMessages = state.liveMessages || [];
+let openPost = null, editing = null, ready = false, pick = 'alien', tab = 'foryou', chan = null, lastKey = '', viewUser = null, chatPeer = null, soundEnabled = true, isHostingLive = false, camStream = null;
 
 function loadLocalState() {
   try {
@@ -200,7 +388,7 @@ function loadLocalState() {
 function saveLocalState() {
   try {
     localStorage.setItem(STORE_KEY, JSON.stringify({
-      likes, comments, believes, creacts, follows, friends, messages, profs, chans
+      likes, comments, believes, creacts, follows, friends, messages, profs, chans, liveRooms, liveMessages
     }));
   } catch (e) {
     console.warn('Local state save warning:', e);
@@ -217,7 +405,7 @@ function avatar(id, size) {
   return a;
 }
 const nameOf = id => (profs[id] && profs[id].name) || (id === uid ? 'אני' : ('משתמש ' + String(id).slice(-4)));
-const sheets = ['cs', 'ns', 'ps', 'us', 'ms'];
+const sheets = ['cs', 'ns', 'ps', 'us', 'ms', 'ls'];
 function openSheet(id) {
   sheets.forEach(s => { const x = $(s); if (x) x.classList.toggle('open', s === id); });
   if (id !== 'cs') openPost = null;
@@ -255,13 +443,15 @@ async function fetchPosts() {
   posts = (data || []).map(normalizePost);
 }
 
-async function syncSocialTables() {
+async function syncAllTables() {
   try {
-    const [fRes, frRes, mRes] = await Promise.all([
+    const [fRes, frRes, mRes, cRes] = await Promise.all([
       sb.from('follows').select('*'),
       sb.from('friendships').select('*'),
-      sb.from('messages').select('*').order('created_at', { ascending: true }).limit(200)
+      sb.from('messages').select('*').order('created_at', { ascending: true }).limit(300),
+      sb.from('comments').select('*').order('created_at', { ascending: true }).limit(400)
     ]);
+
     if (!fRes.error && Array.isArray(fRes.data)) {
       follows = fRes.data.map(r => ({ from: r.follower_uid, to: r.following_uid }));
     }
@@ -281,13 +471,21 @@ async function syncSocialTables() {
         text: r.body,
         createdAt: r.created_at ? new Date(r.created_at).getTime() : Date.now()
       }));
-      if (remoteMsgs.length || messages.length === 0) {
-        messages = remoteMsgs;
-      }
+      if (remoteMsgs.length) messages = remoteMsgs;
+    }
+    if (!cRes.error && Array.isArray(cRes.data)) {
+      const remoteComments = cRes.data.map(r => ({
+        id: String(r.id),
+        postId: String(r.post_id),
+        authorId: r.author_uid,
+        text: r.text,
+        createdAt: r.created_at ? new Date(r.created_at).getTime() : Date.now()
+      }));
+      if (remoteComments.length) comments = remoteComments;
     }
     saveLocalState();
   } catch (e) {
-    console.warn('Social sync fallback to local state:', e);
+    console.warn('Sync warning:', e);
   }
 }
 
@@ -295,25 +493,30 @@ async function init() {
   ready = true;
   drawMe();
   if (!profs[uid]) openProfile(true);
-  await Promise.all([fetchPosts(), syncSocialTables()]);
+  await Promise.all([fetchPosts(), syncAllTables()]);
   refresh();
 
-  sb.channel('litlog-realtime-all')
+  sb.channel('litlog-realtime-hub')
     .on('postgres_changes', { event: '*', schema: 'public', table: 'posts' }, async () => {
       await fetchPosts();
       refresh();
     })
     .on('postgres_changes', { event: '*', schema: 'public', table: 'follows' }, async () => {
-      await syncSocialTables();
+      await syncAllTables();
       refresh();
     })
     .on('postgres_changes', { event: '*', schema: 'public', table: 'friendships' }, async () => {
-      await syncSocialTables();
+      await syncAllTables();
       refresh();
     })
     .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'messages' }, async () => {
-      await syncSocialTables();
+      await syncAllTables();
       if ($('ms').classList.contains('open')) renderMessages();
+    })
+    .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'comments' }, async () => {
+      await syncAllTables();
+      updateCounts();
+      if ($('cs').classList.contains('open')) renderComments();
     })
     .subscribe();
 }
@@ -325,6 +528,8 @@ function refresh() {
   if ($('ps').classList.contains('open')) renderPeople();
   if ($('us').classList.contains('open') && viewUser) showUser(viewUser, true);
   if ($('ms').classList.contains('open')) renderMessages();
+  if ($('cs').classList.contains('open')) renderComments();
+  if ($('ls').classList.contains('open')) renderLiveHub();
 }
 
 function drawMe() {
@@ -376,7 +581,7 @@ function applySoundStateToVideos(activeVideo) {
 
 function renderFeed() {
   const list = items();
-  const key = tab + '|' + chan + '|' + JSON.stringify(list.map(i => [i.p.id, i.p.caption, i.p.mediaUrl, i.p.likesCount, i.p.authorId, i.by, nameOf(i.p.authorId), (profs[i.p.authorId] || {}).avatar, nameOf(i.by)])) + '|' + uid;
+  const key = tab + '|' + chan + '|' + JSON.stringify(list.map(i => [i.p.id, i.p.caption, i.p.mediaUrl, i.p.likesCount, i.p.authorId, i.by, nameOf(i.p.authorId), (profs[i.p.authorId] || {}).avatar, nameOf(i.by)])) + '|' + uid + '|' + follows.length;
   if (key === lastKey) return;
   lastKey = key;
 
@@ -387,7 +592,7 @@ function renderFeed() {
   feed.textContent = '';
 
   if (!list.length) {
-    feed.appendChild(el('div', 'empty', chan ? 'אין עדיין תכנים בערוץ הזה' : tab === 'following' ? 'עוד אין כאן כלום. עקוב אחרי יוצרים דרך כפתור 👥' : 'עדיין אין פוסטים. היה הראשון להעלות!'));
+    feed.appendChild(el('div', 'empty', chan ? 'אין עדיין תכנים בערוץ הזה' : tab === 'following' ? 'עוד אין כאן פוסטים ממי שאתה עוקב אחריו. לחץ על 👥 כדי לעקוב!' : 'עדיין אין פוסטים. היה הראשון להעלות!'));
     return;
   }
 
@@ -554,18 +759,19 @@ async function deletePost(pid) {
 document.querySelectorAll('.tab').forEach(t => t.onclick = () => {
   tab = t.dataset.t;
   chan = null;
+  lastKey = '';
   document.querySelectorAll('.tab').forEach(x => x.classList.toggle('on', x === t));
   renderFeed();
 });
-$('chip').onclick = () => { chan = null; renderFeed(); };
+$('chip').onclick = () => { chan = null; lastKey = ''; renderFeed(); };
 
 function showComments(pid) { openPost = pid; openSheet('cs'); openPost = pid; renderComments(); }
 function renderComments() {
   if (!openPost) return;
   const box = $('clist'); box.textContent = '';
   const bl = new Set(believes.filter(b => b.postId === openPost).map(b => b.uid));
-  $('ct').textContent = 'תגובות · 🙏 ' + bl.size + ' מאמינים';
-  const list = comments.filter(c => c.postId === openPost);
+  const list = comments.filter(c => String(c.postId) === String(openPost));
+  $('ct').textContent = 'תגובות (' + list.length + ') · 🙏 ' + bl.size + ' מאמינים';
   if (!list.length) box.appendChild(el('div', 'empty', 'אין תגובות עדיין'));
   list.forEach(c => {
     const d = el('div', 'c'); d.appendChild(avatar(c.authorId, 32));
@@ -589,13 +795,16 @@ function renderComments() {
   });
 }
 $('emrow').append(...EM.map(e => { const b = el('button', 'rb', e); b.onclick = () => { $('cin').value += e; $('cin').focus(); }; return b; }));
-$('csend').onclick = () => {
+$('csend').onclick = async () => {
   const t = $('cin').value.trim(); if (!t || !openPost) return;
+  const targetPost = String(openPost);
   $('cin').value = '';
-  comments.push({ id: 'c_' + Date.now(), postId: openPost, authorId: uid, text: t, createdAt: Date.now() });
+  const newComment = { id: 'c_' + Date.now(), postId: targetPost, authorId: uid, text: t, createdAt: Date.now() };
+  comments.push(newComment);
   saveLocalState();
   updateCounts();
   renderComments();
+  await sb.from('comments').insert([{ post_id: targetPost, author_uid: uid, text: t }]).catch(() => {});
 };
 
 function openNew() {
@@ -739,6 +948,7 @@ function followBtn(x) {
       follows.push({ from: uid, to: x });
       await sb.from('follows').upsert({ follower_uid: uid, following_uid: x }, { onConflict: 'follower_uid,following_uid' }).catch(() => {});
     }
+    lastKey = '';
     saveLocalState();
     refresh();
   });
@@ -760,7 +970,7 @@ function renderPeople() {
   const box = $('plist'); box.textContent = '';
   const reqs = friends.filter(f => f.to === uid && f.status === 'pending');
   if (reqs.length) {
-    box.appendChild(el('b', '', 'בקשות חברות'));
+    box.appendChild(el('b', '', 'בקשות חברות (' + reqs.length + ')'));
     reqs.forEach(r => {
       const u = el('div', 'u');
       u.append(
@@ -813,12 +1023,14 @@ function showUser(x, silent) {
   const bioEl = el('small', '', p.bio || (ch && ch.desc) || 'ערוץ ב-Litlog');
 
   const followersCount = follows.filter(f => f.to === x).length;
+  const followingCount = follows.filter(f => f.from === x).length;
   const friendsCount = friends.filter(f => f.status === 'accepted' && (f.from === x || f.to === x)).length;
   const userPosts = posts.filter(item => item.authorId === x);
   const stats = el('div', 'yt-stats');
   stats.append(
     el('span', '', userPosts.length + ' פוסטים'),
     el('span', '', followersCount + ' עוקבים'),
+    el('span', '', followingCount + ' עוקב אחרי'),
     el('span', '', friendsCount + ' חברים')
   );
 
@@ -829,6 +1041,7 @@ function showUser(x, silent) {
   if (x === uid) {
     actionRow.appendChild(btn('ערוך פרופיל', 's g', () => openProfile(false)));
     actionRow.appendChild(btn('הודעות', 's g', () => openMessagesHub()));
+    actionRow.appendChild(btn('🔴 לייב', 's', () => openLiveHub()));
   } else {
     actionRow.appendChild(followBtn(x));
     actionRow.appendChild(friendBtn(x));
@@ -967,21 +1180,116 @@ $('msend').onclick = async () => {
   const inp = $('minput');
   const txt = inp.value.trim();
   if (!txt || !chatPeer) return;
+  const targetPeer = chatPeer;
   inp.value = '';
-  const msgObj = { id: 'm_' + Date.now(), from: uid, to: chatPeer, text: txt, createdAt: Date.now() };
+  const msgObj = { id: 'm_' + Date.now(), from: uid, to: targetPeer, text: txt, createdAt: Date.now() };
   messages.push(msgObj);
   saveLocalState();
   renderMessages();
 
   const { error } = await sb.from('messages').insert([{
     sender_uid: uid,
-    receiver_uid: chatPeer,
+    receiver_uid: targetPeer,
     body: txt
   }]);
   if (error) console.warn('Supabase message send warning:', error.message);
 };
 
 $('chatHubBtn').onclick = () => { if (ready) openMessagesHub(); };
+
+// Live Studio
+function openLiveHub() {
+  renderLiveHub();
+  openSheet('ls');
+}
+$('liveBtn').onclick = () => { if (ready) openLiveHub(); };
+
+$('startLiveBtn').onclick = async () => {
+  const topic = ($('liveTopic').value || '').trim() || ('לייב של ' + nameOf(uid));
+  isHostingLive = true;
+  $('startLiveBtn').style.display = 'none';
+  $('stopLiveBtn').style.display = '';
+  $('liveTitle').textContent = '🔴 בשידור חי: ' + topic;
+  $('liveSub').textContent = 'השידור שלך פתוח לצופים ולצ׳אט החי';
+
+  liveRooms = [
+    { hostId: uid, hostName: nameOf(uid), topic, startedAt: Date.now() },
+    ...liveRooms.filter(r => r.hostId !== uid)
+  ];
+  saveLocalState();
+
+  try {
+    if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+      camStream = await navigator.mediaDevices.getUserMedia({ video: true, audio: true });
+      const v = $('liveCam');
+      v.srcObject = camStream;
+      v.style.display = 'block';
+    }
+  } catch {
+    $('liveCam').style.display = 'none';
+  }
+  renderLiveHub();
+};
+
+$('stopLiveBtn').onclick = () => {
+  isHostingLive = false;
+  $('startLiveBtn').style.display = '';
+  $('stopLiveBtn').style.display = 'none';
+  $('liveTitle').textContent = 'פתח שידור לייב חדש או הצטרף לשידור פעיל';
+  $('liveSub').textContent = 'שתף מצלמה או שדר חדר לייב עם צ׳אט בזמן אמת';
+  if (camStream) {
+    camStream.getTracks().forEach(t => t.stop());
+    camStream = null;
+  }
+  const v = $('liveCam');
+  v.srcObject = null;
+  v.style.display = 'none';
+  liveRooms = liveRooms.filter(r => r.hostId !== uid);
+  saveLocalState();
+  renderLiveHub();
+};
+
+$('liveMsgSend').onclick = () => {
+  const txt = ($('liveMsgIn').value || '').trim();
+  if (!txt) return;
+  $('liveMsgIn').value = '';
+  liveMessages.push({ id: 'lm_' + Date.now(), sender: nameOf(uid), text: txt, createdAt: Date.now() });
+  saveLocalState();
+  renderLiveHub();
+};
+
+function renderLiveHub() {
+  const chat = $('liveChat');
+  chat.textContent = '';
+  if (!liveMessages.length) {
+    chat.appendChild(el('small', '', 'אין עדיין הודעות בצ׳אט הלייב — היה הראשון לכתוב!'));
+  } else {
+    liveMessages.slice(-25).forEach(m => {
+      chat.appendChild(el('div', 'msg them', m.sender + ': ' + m.text));
+    });
+    chat.scrollTop = chat.scrollHeight;
+  }
+
+  const roomsBox = $('liveRoomsList');
+  roomsBox.textContent = '';
+  if (!liveRooms.length) {
+    roomsBox.appendChild(el('small', '', 'אין שידורים פעילים כרגע. לחץ על "פתח לייב" כדי להתחיל שידור!'));
+  } else {
+    roomsBox.appendChild(el('b', '', 'שידורים פעילים'));
+    liveRooms.forEach(r => {
+      const row = el('div', 'u');
+      row.append(
+        avatar(r.hostId, 34),
+        el('div', 'grow', r.topic + ' (' + (r.hostName || nameOf(r.hostId)) + ')'),
+        btn('צפה', 's', () => {
+          $('liveTitle').textContent = '🔴 צופה בלייב: ' + r.topic;
+          $('liveSub').textContent = 'מארח: ' + (r.hostName || nameOf(r.hostId));
+        })
+      );
+      roomsBox.appendChild(row);
+    });
+  }
+}
 
 function setPick(a) { pick = a; document.querySelectorAll('.opt').forEach(o => o.classList.toggle('sel', o.dataset.a === a)); }
 document.querySelectorAll('.opt').forEach(o => o.onclick = () => setPick(o.dataset.a));
