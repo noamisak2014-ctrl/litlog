@@ -187,16 +187,18 @@ function openSheet(id) { sheets.forEach(s => { const x = $(s); if (x) x.classLis
 document.querySelectorAll('[data-close]').forEach(b => b.onclick = () => openSheet(null));
 
 function normalizePost(row) {
-  const mediaUrl = row.media_url || row.video_url || row.mediaUrl || null;
-  const mediaType = row.media_type || row.mediaType || (mediaUrl && /\.(mp4|webm|mov|ogg)(\?|$)/i.test(mediaUrl) ? 'video' : (mediaUrl ? 'image' : null));
+  const mediaUrl = row.video_url || row.media_url || row.mediaUrl || null;
+  const mediaType = mediaUrl
+    ? (/\.(mp4|webm|mov|ogg)(\?|$)/i.test(mediaUrl) || row.media_type === 'video' ? 'video' : 'image')
+    : null;
   return {
     id: String(row.id),
-    authorId: row.author_id || row.authorId || uid,
-    caption: row.caption ?? row.text ?? '',
+    authorId: row.author_id || uid,
+    caption: row.text ?? row.caption ?? '',
     mediaUrl,
     mediaType,
     likesCount: Number(row.likes ?? 0) || 0,
-    createdAt: row.created_at ? new Date(row.created_at).getTime() : (row.createdAt || Date.now())
+    createdAt: row.created_at ? new Date(row.created_at).getTime() : Date.now()
   };
 }
 
@@ -525,7 +527,7 @@ $('pub').onclick = async () => {
 
   try {
     if (editing) {
-      const { error } = await sb.from('posts').update({ caption: cap }).eq('id', editing);
+      const { error } = await sb.from('posts').update({ text: cap }).eq('id', editing);
       if (error) throw new Error('שגיאה בעדכון הפוסט: ' + error.message);
     } else {
       if (!(await checkFile())) { $('pub').disabled = false; return; }
@@ -533,17 +535,13 @@ $('pub').onclick = async () => {
       if (!f && !cap) { err.textContent = 'הוסף קובץ או טקסט'; $('pub').disabled = false; return; }
 
       let mediaUrl = null;
-      let mediaType = null;
       if (f) {
         mediaUrl = await uploadMediaToSupabase(f);
-        mediaType = f.type.startsWith('video') ? 'video' : 'image';
       }
 
       const payload = {
-        author_id: uid,
-        caption: cap,
-        media_url: mediaUrl,
-        media_type: mediaType,
+        text: cap,
+        video_url: mediaUrl,
         likes: 0
       };
 
