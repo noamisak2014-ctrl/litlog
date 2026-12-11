@@ -68,6 +68,7 @@ input[type=text],textarea,input[type=file]{width:100%;padding:11px;border:1px so
 .opt.sel{border-color:var(--cy);box-shadow:-4px 0 0 var(--cy),4px 0 0 var(--rd)}
 .ob input,.ob textarea{max-width:340px}
 </style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body>
 <div class="app">
@@ -360,7 +361,14 @@ $('psave').onclick=async()=>{
   try{await db.doc('profiles/'+uid).set({name:n,bio:$('pb').value.trim(),avatar:pick});$('pm').classList.remove('open')}
   catch(e){$('perr').textContent='לא הצלחנו לשמור. ייתכן שחסרה לך הרשאה'}
 };
+const SUPABASE_URL = 'https://zxcpktrmxrtejxlqogoj.supabase.co';
+const SUPABASE_ANON_KEY = 'sb_publishable_ZlU1tdeuphZcLdgk1CHCfw_F5F6kjMp';
+const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 init();
 </script>
 </body>
 </html>
+
+
+
+
