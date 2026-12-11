@@ -17,11 +17,11 @@ body{background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,
 header{display:flex;align-items:center;justify-content:space-between;padding:8px 12px 0}
 .logo{font:900 1.8rem "Segoe UI",Arial,sans-serif;letter-spacing:-1.5px;color:#fff;text-shadow:2px 2px 0 var(--rd),-2px -2px 0 var(--cy);direction:ltr;unicode-bidi:isolate}
 .hr{display:flex;gap:10px;align-items:center}
-.ib{position:relative;border:0;background:var(--card);color:var(--text);width:38px;height:38px;border-radius:50%;font-size:1.15rem;cursor:pointer;border:1px solid var(--line)}
+.ib{position:relative;border:0;background:var(--card);color:var(--text);width:38px;height:38px;border-radius:50%;font-size:1.15rem;cursor:pointer;border:1px solid var(--line);display:flex;align-items:center;justify-content:center}
 .bdg{position:absolute;top:-4px;inset-inline-start:-4px;background:var(--rd);color:#fff;border-radius:10px;font-size:.7rem;padding:1px 6px;font-weight:800}
 .plus{border:0;width:46px;height:32px;border-radius:9px;background:#fff;color:#000;font-size:1.4rem;font-weight:800;cursor:pointer;box-shadow:-3px 0 0 var(--cy),3px 0 0 var(--rd)}
 .avbtn{border:0;padding:0;background:none;cursor:pointer}
-.av{border-radius:50%;display:flex;align-items:center;justify-content:center;flex:none;border:2px solid #fff}
+.av{border-radius:50%;display:flex;align-items:center;justify-content:center;flex:none;border:2px solid #fff;overflow:hidden}
 .tabs{display:flex;justify-content:center;gap:26px;padding:6px 0 8px;border-bottom:1px solid var(--line)}
 .tab{background:none;border:0;color:var(--muted);font:800 .95rem system-ui;letter-spacing:.5px;cursor:pointer;padding:4px 2px;border-bottom:3px solid transparent;direction:ltr}
 .tab.on{color:var(--text);border-image:linear-gradient(90deg,var(--cy),var(--rd)) 1}
@@ -39,11 +39,17 @@ header{display:flex;align-items:center;justify-content:space-between;padding:8px
 .who{display:flex;align-items:center;gap:8px;font-weight:800;margin-bottom:6px;cursor:pointer}
 .by{font-size:.8rem;color:var(--cy);margin-bottom:4px}
 .acts{position:absolute;bottom:22px;inset-inline-end:10px;display:flex;flex-direction:column;gap:4px;align-items:center}
-.act{background:rgba(255,255,255,.14);backdrop-filter:blur(6px);border:0;border-radius:50%;width:46px;height:46px;color:#fff;font-size:1.2rem;cursor:pointer}
+.act{background:rgba(255,255,255,.14);backdrop-filter:blur(6px);border:0;border-radius:50%;width:46px;height:46px;color:#fff;font-size:1.2rem;cursor:pointer;transition:transform .18s cubic-bezier(.34,1.56,.64,1),background .2s}
+.act:active{transform:scale(.85)}
 .act.on{background:var(--rd);box-shadow:-2px 0 0 var(--cy)}
+@keyframes likePop{0%{transform:scale(1)}40%{transform:scale(1.38) rotate(-8deg)}70%{transform:scale(.94) rotate(5deg)}100%{transform:scale(1) rotate(0)}}
+@keyframes floatHeart{0%{opacity:1;transform:translate(-50%,0) scale(.6)}50%{opacity:1;transform:translate(-50%,-48px) scale(1.25)}100%{opacity:0;transform:translate(-50%,-88px) scale(.8)}}
+.act.pop{animation:likePop .42s cubic-bezier(.34,1.56,.64,1)}
+.float-heart{position:absolute;inset-inline-end:22px;bottom:82px;pointer-events:none;font-size:2rem;color:var(--rd);text-shadow:0 0 12px rgba(254,44,85,.8);animation:floatHeart .75s ease-out forwards;z-index:4}
+.snd-badge{position:absolute;top:14px;inset-inline-start:14px;z-index:4;background:rgba(0,0,0,.65);border:1px solid rgba(255,255,255,.25);color:#fff;border-radius:999px;padding:6px 12px;font-size:.82rem;font-weight:700;cursor:pointer;backdrop-filter:blur(6px)}
 .n{font-size:.78rem;margin-bottom:6px;text-shadow:0 1px 3px #000}
 .empty{padding:50px 20px;text-align:center;color:var(--muted)}
-.sheet{position:absolute;inset-inline:0;bottom:0;max-height:82%;background:var(--sheet);border-top:2px solid var(--cy);border-radius:20px 20px 0 0;padding:16px;display:none;flex-direction:column;gap:10px;z-index:5;box-shadow:0 -10px 40px rgba(0,0,0,.5);overflow-y:auto}
+.sheet{position:absolute;inset-inline:0;bottom:0;max-height:86%;background:var(--sheet);border-top:2px solid var(--cy);border-radius:20px 20px 0 0;padding:16px;display:none;flex-direction:column;gap:10px;z-index:5;box-shadow:0 -10px 40px rgba(0,0,0,.5);overflow-y:auto}
 .sheet.open{display:flex}
 .sheet h3{margin:0;display:flex;justify-content:space-between;align-items:center}
 .x{background:none;border:0;font-size:1.2rem;color:var(--muted);cursor:pointer}
@@ -56,9 +62,20 @@ small{color:var(--muted)}
 .rb.on{border-color:var(--rd);background:rgba(254,44,85,.2)}
 .tag{background:linear-gradient(135deg,var(--cy),var(--rd));color:#000;border-radius:8px;font-size:.7rem;padding:1px 6px;font-weight:800;margin-inline-start:4px}
 input[type=text],textarea,input[type=file]{width:100%;padding:11px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--text);font:inherit}
-.row{display:flex;gap:8px;align-items:center}.row input{flex:1}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.row input{flex:1}
 .err{color:var(--rd);font-size:.85rem;min-height:1em}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:8px;align-items:center;text-align:center}
+.yt-channel{width:100%;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.yt-banner{height:76px;background:linear-gradient(120deg,#1d1b4b,var(--rd) 55%,var(--cy));position:relative}
+.yt-head{padding:0 14px 14px;display:flex;flex-direction:column;gap:8px;margin-top:-32px;position:relative;z-index:2}
+.yt-stats{display:flex;gap:12px;justify-content:center;font-size:.82rem;color:var(--muted);flex-wrap:wrap}
+.yt-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;width:100%;margin-top:6px}
+.yt-tile{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:8px;display:flex;flex-direction:column;gap:6px;cursor:pointer;text-align:start}
+.yt-thumb{width:100%;height:78px;border-radius:8px;object-fit:cover;background:#0b0b10;display:flex;align-items:center;justify-content:center;overflow:hidden;font-size:.78rem;color:var(--muted);padding:6px;text-align:center}
+.chat-box{display:flex;flex-direction:column;gap:8px;max-height:270px;overflow-y:auto;padding:10px;background:var(--bg);border:1px solid var(--line);border-radius:14px}
+.msg{max-width:82%;padding:8px 12px;border-radius:14px;font-size:.9rem;line-height:1.35;overflow-wrap:anywhere}
+.msg.me{align-self:flex-start;background:linear-gradient(135deg,var(--rd),#b81d3d);color:#fff}
+.msg.them{align-self:flex-end;background:var(--card);border:1px solid var(--line);color:var(--text)}
 .ob{position:absolute;inset:0;z-index:9;background:radial-gradient(circle at 20% 10%,rgba(37,244,238,.28),transparent 50%),radial-gradient(circle at 80% 90%,rgba(254,44,85,.28),transparent 50%),var(--bg);display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center;overflow-y:auto}
 .ob.open{display:flex}
 .ob .logo{font-size:3.4rem}
@@ -74,7 +91,8 @@ input[type=text],textarea,input[type=file]{width:100%;padding:11px;border:1px so
 <header>
 <span class="logo">Litlog</span>
 <div class="hr">
-<button class="ib" id="pplBtn" aria-label="אנשים">👥</button>
+<button class="ib" id="chatHubBtn" aria-label="הודעות">💬</button>
+<button class="ib" id="pplBtn" aria-label="חברים ואנשים">👥</button>
 <button class="plus" id="newBtn" aria-label="העלאה">+</button>
 <button class="avbtn" id="meBtn" aria-label="הפרופיל שלי"></button>
 </div>
@@ -96,21 +114,37 @@ input[type=text],textarea,input[type=file]{width:100%;padding:11px;border:1px so
 <div class="sheet" id="ns">
 <h3><span id="nt">פוסט חדש</span><button class="x" data-close>✕</button></h3>
 <input type="file" id="file" accept="image/*,video/*">
-<small id="nh">סרטונים עד 30 שניות</small>
+<small id="nh">סרטונים עד 30 שניות · עם סאונד מלא</small>
 <textarea id="cap" rows="3" maxlength="300" placeholder="מה תרצה לשתף?"></textarea>
 <div class="err" id="nerr"></div>
 <button class="btn" id="pub">פרסם</button>
 </div>
 
 <div class="sheet" id="ps">
-<h3><span>אנשים ב-Litlog</span><button class="x" data-close>✕</button></h3>
+<h3><span>חברים ואנשים ב-Litlog</span><button class="x" data-close>✕</button></h3>
 <div class="list" id="plist"></div>
 </div>
 
 <div class="sheet" id="us">
-<h3><span id="ut">פרופיל</span><button class="x" data-close>✕</button></h3>
-<div class="card" id="ucard"></div>
+<h3><span id="ut">ערוץ</span><button class="x" data-close>✕</button></h3>
+<div class="yt-channel" id="ucard"></div>
 <div id="uform"></div>
+</div>
+
+<div class="sheet" id="ms">
+<h3><span id="mt">התכתבויות</span><button class="x" data-close>✕</button></h3>
+<div id="mcontacts" class="list"></div>
+<div id="mthreadWrap" style="display:none;flex-direction:column;gap:8px">
+<div class="row" style="justify-content:space-between">
+<b id="mpeerTitle">צ'אט</b>
+<button class="btn s g" id="mback">חזרה לרשימה</button>
+</div>
+<div class="chat-box" id="mthread"></div>
+<div class="row">
+<input type="text" id="minput" placeholder="כתוב הודעה..." maxlength="500">
+<button class="btn s" id="msend">שלח</button>
+</div>
+</div>
 </div>
 
 <div class="ob" id="pm">
@@ -134,7 +168,7 @@ const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
 const $ = id => document.getElementById(id);
 const EMO = { alien: '👽', bird: '🐦' }, EM = ['❤️', '😂', '😮', '🔥', '👏', '🙏'], MAXV = 30;
-const STORE_KEY = 'litlog_local_state_v1';
+const STORE_KEY = 'litlog_local_state_v2';
 
 let uid = localStorage.getItem('litlog_uid');
 if (!uid) {
@@ -150,9 +184,10 @@ let believes = state.believes || [];
 let creacts = state.creacts || [];
 let follows = state.follows || [];
 let friends = state.friends || [];
+let messages = state.messages || [];
 let profs = state.profs || {};
 let chans = state.chans || {};
-let openPost = null, editing = null, ready = false, pick = 'alien', tab = 'foryou', chan = null, lastKey = '', viewUser = null;
+let openPost = null, editing = null, ready = false, pick = 'alien', tab = 'foryou', chan = null, lastKey = '', viewUser = null, chatPeer = null, soundEnabled = true;
 
 function loadLocalState() {
   try {
@@ -165,7 +200,7 @@ function loadLocalState() {
 function saveLocalState() {
   try {
     localStorage.setItem(STORE_KEY, JSON.stringify({
-      likes, comments, believes, creacts, follows, friends, profs, chans
+      likes, comments, believes, creacts, follows, friends, messages, profs, chans
     }));
   } catch (e) {
     console.warn('Local state save warning:', e);
@@ -181,9 +216,12 @@ function avatar(id, size) {
   a.style.cssText = 'width:' + size + 'px;height:' + size + 'px;font-size:' + (size * .55) + 'px;background:' + (p.avatar === 'bird' ? 'linear-gradient(135deg,#fe2c55,#ffb300)' : 'linear-gradient(135deg,#25f4ee,#6b2cff)');
   return a;
 }
-const nameOf = id => (profs[id] && profs[id].name) || (id === uid ? 'אני' : 'משתמש');
-const sheets = ['cs', 'ns', 'ps', 'us'];
-function openSheet(id) { sheets.forEach(s => { const x = $(s); if (x) x.classList.toggle('open', s === id); }); if (id !== 'cs') openPost = null; }
+const nameOf = id => (profs[id] && profs[id].name) || (id === uid ? 'אני' : ('משתמש ' + String(id).slice(-4)));
+const sheets = ['cs', 'ns', 'ps', 'us', 'ms'];
+function openSheet(id) {
+  sheets.forEach(s => { const x = $(s); if (x) x.classList.toggle('open', s === id); });
+  if (id !== 'cs') openPost = null;
+}
 document.querySelectorAll('[data-close]').forEach(b => b.onclick = () => openSheet(null));
 
 function normalizePost(row) {
@@ -191,9 +229,10 @@ function normalizePost(row) {
   const mediaType = mediaUrl
     ? (/\.(mp4|webm|mov|ogg)(\?|$)/i.test(mediaUrl) || row.media_type === 'video' ? 'video' : 'image')
     : null;
+  const authorId = row.owner_uid || row.author_uid || row.author_id || uid;
   return {
     id: String(row.id),
-    authorId: row.author_id || uid,
+    authorId,
     caption: row.text ?? row.caption ?? '',
     mediaUrl,
     mediaType,
@@ -216,17 +255,65 @@ async function fetchPosts() {
   posts = (data || []).map(normalizePost);
 }
 
+async function syncSocialTables() {
+  try {
+    const [fRes, frRes, mRes] = await Promise.all([
+      sb.from('follows').select('*'),
+      sb.from('friendships').select('*'),
+      sb.from('messages').select('*').order('created_at', { ascending: true }).limit(200)
+    ]);
+    if (!fRes.error && Array.isArray(fRes.data)) {
+      follows = fRes.data.map(r => ({ from: r.follower_uid, to: r.following_uid }));
+    }
+    if (!frRes.error && Array.isArray(frRes.data)) {
+      friends = frRes.data.map(r => ({
+        id: r.id,
+        from: r.requester_uid,
+        to: r.addressee_uid,
+        status: r.status || 'pending'
+      }));
+    }
+    if (!mRes.error && Array.isArray(mRes.data)) {
+      const remoteMsgs = mRes.data.map(r => ({
+        id: String(r.id),
+        from: r.sender_uid,
+        to: r.receiver_uid,
+        text: r.body,
+        createdAt: r.created_at ? new Date(r.created_at).getTime() : Date.now()
+      }));
+      if (remoteMsgs.length || messages.length === 0) {
+        messages = remoteMsgs;
+      }
+    }
+    saveLocalState();
+  } catch (e) {
+    console.warn('Social sync fallback to local state:', e);
+  }
+}
+
 async function init() {
   ready = true;
   drawMe();
   if (!profs[uid]) openProfile(true);
-  await fetchPosts();
+  await Promise.all([fetchPosts(), syncSocialTables()]);
   refresh();
 
-  sb.channel('litlog-posts-feed')
+  sb.channel('litlog-realtime-all')
     .on('postgres_changes', { event: '*', schema: 'public', table: 'posts' }, async () => {
       await fetchPosts();
       refresh();
+    })
+    .on('postgres_changes', { event: '*', schema: 'public', table: 'follows' }, async () => {
+      await syncSocialTables();
+      refresh();
+    })
+    .on('postgres_changes', { event: '*', schema: 'public', table: 'friendships' }, async () => {
+      await syncSocialTables();
+      refresh();
+    })
+    .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'messages' }, async () => {
+      await syncSocialTables();
+      if ($('ms').classList.contains('open')) renderMessages();
     })
     .subscribe();
 }
@@ -237,6 +324,7 @@ function refresh() {
   drawBadge();
   if ($('ps').classList.contains('open')) renderPeople();
   if ($('us').classList.contains('open') && viewUser) showUser(viewUser, true);
+  if ($('ms').classList.contains('open')) renderMessages();
 }
 
 function drawMe() {
@@ -277,9 +365,18 @@ function items() {
   return posts.map(p => ({ p }));
 }
 
+function applySoundStateToVideos(activeVideo) {
+  document.querySelectorAll('.post video').forEach(v => {
+    v.muted = !soundEnabled || (activeVideo && v !== activeVideo);
+  });
+  document.querySelectorAll('.snd-badge').forEach(b => {
+    b.textContent = soundEnabled ? '🔊 סאונד פעיל' : '🔇 לחץ לסאונד';
+  });
+}
+
 function renderFeed() {
   const list = items();
-  const key = tab + '|' + chan + '|' + JSON.stringify(list.map(i => [i.p.id, i.p.caption, i.p.mediaUrl, i.p.likesCount, i.by, nameOf(i.p.authorId), (profs[i.p.authorId] || {}).avatar, nameOf(i.by)])) + uid;
+  const key = tab + '|' + chan + '|' + JSON.stringify(list.map(i => [i.p.id, i.p.caption, i.p.mediaUrl, i.p.likesCount, i.p.authorId, i.by, nameOf(i.p.authorId), (profs[i.p.authorId] || {}).avatar, nameOf(i.by)])) + '|' + uid;
   if (key === lastKey) return;
   lastKey = key;
 
@@ -290,7 +387,7 @@ function renderFeed() {
   feed.textContent = '';
 
   if (!list.length) {
-    feed.appendChild(el('div', 'empty', chan ? 'אין עדיין תכנים בערוץ הזה' : tab === 'following' ? 'עוד אין כאן כלום. עקוב אחרי ערוצים דרך כפתור 👥' : 'עדיין אין פוסטים. היה הראשון להעלות!'));
+    feed.appendChild(el('div', 'empty', chan ? 'אין עדיין תכנים בערוץ הזה' : tab === 'following' ? 'עוד אין כאן כלום. עקוב אחרי יוצרים דרך כפתור 👥' : 'עדיין אין פוסטים. היה הראשון להעלות!'));
     return;
   }
 
@@ -301,11 +398,31 @@ function renderFeed() {
         const v = el('video');
         v.src = p.mediaUrl;
         v.controls = true;
-        v.muted = true;
+        v.muted = !soundEnabled;
+        v.volume = 1;
         v.loop = true;
         v.playsInline = true;
-        v.onclick = () => v.paused ? v.play() : v.pause();
+        v.onclick = () => {
+          soundEnabled = true;
+          v.muted = false;
+          if (v.paused) v.play().catch(() => {});
+          applySoundStateToVideos(v);
+        };
+        v.onvolumechange = () => {
+          if (!v.muted) soundEnabled = true;
+          applySoundStateToVideos(v);
+        };
         c.appendChild(v);
+
+        const sbBtn = el('button', 'snd-badge', soundEnabled ? '🔊 סאונד פעיל' : '🔇 לחץ לסאונד');
+        sbBtn.onclick = ev => {
+          ev.stopPropagation();
+          soundEnabled = !soundEnabled;
+          v.muted = !soundEnabled;
+          if (!v.muted && v.paused) v.play().catch(() => {});
+          applySoundStateToVideos(v);
+        };
+        c.appendChild(sbBtn);
       } else {
         const i = el('img');
         i.src = p.mediaUrl;
@@ -332,12 +449,12 @@ function renderFeed() {
     const mk = (ic, attr, fn, nk, initVal) => {
       const b = el('button', 'act', ic);
       b.dataset[attr] = p.id;
-      b.onclick = fn;
+      b.onclick = ev => fn(ev, b, c);
       const n = el('div', 'n', String(initVal ?? 0));
       n.dataset[nk] = p.id;
       a.append(b, n);
     };
-    mk('♥', 'like', () => toggleLike(p), 'ln', p.likesCount);
+    mk('♥', 'like', (ev, b, cardEl) => toggleLike(p, b, cardEl), 'ln', p.likesCount);
     mk('💬', 'cm', () => showComments(p.id), 'cn', comments.filter(cm => cm.postId === p.id).length);
     mk('🙏', 'bel', () => toggleBelieves(p.id), 'bn', believes.filter(bl => bl.postId === p.id).length);
 
@@ -373,18 +490,39 @@ function observe() {
   io = new IntersectionObserver(es => es.forEach(e => {
     const v = e.target.querySelector('video');
     if (!v) return;
-    if (e.isIntersecting) v.play().catch(() => {});
-    else v.pause();
+    if (e.isIntersecting) {
+      v.muted = !soundEnabled;
+      v.play().catch(() => {});
+    } else {
+      v.pause();
+    }
   }), { root: $('feed'), threshold: .6 });
   document.querySelectorAll('.post').forEach(p => io.observe(p));
 }
 
-async function toggleLike(post) {
+function spawnHeartAnimation(btnEl, cardEl) {
+  if (btnEl) {
+    btnEl.classList.remove('pop');
+    void btnEl.offsetWidth;
+    btnEl.classList.add('pop');
+    setTimeout(() => btnEl.classList.remove('pop'), 450);
+  }
+  if (cardEl) {
+    const fh = el('div', 'float-heart', '♥');
+    cardEl.appendChild(fh);
+    setTimeout(() => fh.remove(), 780);
+  }
+}
+
+async function toggleLike(post, btnEl, cardEl) {
   const pid = post.id;
   const idx = likes.findIndex(l => l.postId === pid && l.uid === uid);
   const already = idx >= 0;
   if (already) likes.splice(idx, 1);
-  else likes.push({ postId: pid, uid, createdAt: Date.now() });
+  else {
+    likes.push({ postId: pid, uid, createdAt: Date.now() });
+    spawnHeartAnimation(btnEl, cardEl);
+  }
 
   const nextLikes = Math.max(0, (post.likesCount || 0) + (already ? -1 : 1));
   post.likesCount = nextLikes;
@@ -404,6 +542,8 @@ function toggleBelieves(pid) {
 }
 
 async function deletePost(pid) {
+  const target = posts.find(p => p.id === pid);
+  if (!target || target.authorId !== uid) return;
   posts = posts.filter(p => p.id !== pid);
   lastKey = '';
   renderFeed();
@@ -470,6 +610,7 @@ function openNew() {
   openSheet('ns');
 }
 function editPost(p) {
+  if (p.authorId !== uid) return;
   editing = p.id;
   $('nt').textContent = 'עריכת פוסט';
   $('file').style.display = 'none';
@@ -542,7 +683,8 @@ $('pub').onclick = async () => {
       const payload = {
         text: cap,
         video_url: mediaUrl,
-        likes: 0
+        likes: 0,
+        owner_uid: uid
       };
 
       const { data, error } = await sb.from('posts').insert([payload]).select().single();
@@ -564,21 +706,54 @@ $('pub').onclick = async () => {
 
 function friendBtn(x) {
   const s = fstate(x), f = friends.find(f => (f.from === uid && f.to === x) || (f.from === x && f.to === uid));
-  const save = () => saveLocalState();
-  if (s === 'none') return btn('➕ חבר', 's', () => { friends.push({ id: uid + '_' + x, from: uid, to: x, status: 'pending' }); save(); refresh(); });
+  const save = async () => {
+    saveLocalState();
+    refresh();
+  };
+  if (s === 'none') return btn('➕ חבר', 's', async () => {
+    const rec = { id: uid + '_' + x, from: uid, to: x, status: 'pending' };
+    friends.push(rec);
+    await sb.from('friendships').upsert({ requester_uid: uid, addressee_uid: x, status: 'pending' }, { onConflict: 'requester_uid,addressee_uid' }).catch(() => {});
+    save();
+  });
   if (s === 'sent') { const b = btn('נשלחה בקשה', 's g', () => {}); b.disabled = true; return b; }
-  if (s === 'recv') return btn('אשר חברות', 's', () => { f.status = 'accepted'; save(); refresh(); });
-  return btn('חברים ✓', 's g', () => { friends = friends.filter(item => item !== f); save(); refresh(); });
+  if (s === 'recv') return btn('אשר חברות', 's', async () => {
+    f.status = 'accepted';
+    await sb.from('friendships').update({ status: 'accepted' }).eq('requester_uid', x).eq('addressee_uid', uid).catch(() => {});
+    save();
+  });
+  return btn('חברים ✓', 's g', async () => {
+    friends = friends.filter(item => item !== f);
+    await sb.from('friendships').delete().or(`and(requester_uid.eq.${uid},addressee_uid.eq.${x}),and(requester_uid.eq.${x},addressee_uid.eq.${uid})`).catch(() => {});
+    save();
+  });
 }
 
 function followBtn(x) {
   const on = followingSet().has(x);
-  return btn(on ? 'עוקב ✓' : 'עקוב', 's' + (on ? ' g' : ''), () => {
-    if (on) follows = follows.filter(item => !(item.from === uid && item.to === x));
-    else follows.push({ from: uid, to: x });
+  return btn(on ? 'עוקב ✓' : 'עקוב', 's' + (on ? ' g' : ''), async () => {
+    if (on) {
+      follows = follows.filter(item => !(item.from === uid && item.to === x));
+      await sb.from('follows').delete().eq('follower_uid', uid).eq('following_uid', x).catch(() => {});
+    } else {
+      follows.push({ from: uid, to: x });
+      await sb.from('follows').upsert({ follower_uid: uid, following_uid: x }, { onConflict: 'follower_uid,following_uid' }).catch(() => {});
+    }
     saveLocalState();
     refresh();
   });
+}
+
+function knownUserIds() {
+  const set = new Set([
+    ...Object.keys(profs),
+    ...posts.map(p => p.authorId),
+    ...follows.flatMap(f => [f.from, f.to]),
+    ...friends.flatMap(f => [f.from, f.to]),
+    ...messages.flatMap(m => [m.from, m.to])
+  ]);
+  set.delete(uid);
+  return [...set].filter(Boolean);
 }
 
 function renderPeople() {
@@ -591,21 +766,32 @@ function renderPeople() {
       u.append(
         avatar(r.from, 36),
         el('span', 'grow', nameOf(r.from)),
-        btn('אשר', 's', () => { r.status = 'accepted'; saveLocalState(); refresh(); }),
-        btn('דחה', 's g', () => { friends = friends.filter(x => x !== r); saveLocalState(); refresh(); })
+        btn('אשר', 's', async () => {
+          r.status = 'accepted';
+          await sb.from('friendships').update({ status: 'accepted' }).eq('requester_uid', r.from).eq('addressee_uid', uid).catch(() => {});
+          saveLocalState();
+          refresh();
+        }),
+        btn('דחה', 's g', async () => {
+          friends = friends.filter(x => x !== r);
+          await sb.from('friendships').delete().eq('requester_uid', r.from).eq('addressee_uid', uid).catch(() => {});
+          saveLocalState();
+          refresh();
+        })
       );
       box.appendChild(u);
     });
   }
-  box.appendChild(el('b', '', 'כל המשתמשים'));
-  const ids = Object.keys(profs).filter(i => i !== uid);
+  box.appendChild(el('b', '', 'כל המשתמשים והערוצים'));
+  const ids = knownUserIds();
   if (!ids.length) box.appendChild(el('div', 'empty', 'אין עוד משתמשים. שתף את הדף כדי שחברים יצטרפו.'));
   ids.forEach(i => {
     const u = el('div', 'u'), n = el('span', 'grow', nameOf(i) + (chans[i] ? ' 📺' : ''));
     n.style.cursor = 'pointer'; n.onclick = () => showUser(i);
     u.append(avatar(i, 36), n);
-    if (chans[i]) u.appendChild(followBtn(i));
+    u.appendChild(followBtn(i));
     u.appendChild(friendBtn(i));
+    u.appendChild(btn('💬', 's g', () => openChatWith(i)));
     box.appendChild(u);
   });
 }
@@ -615,25 +801,82 @@ function showUser(x, silent) {
   viewUser = x;
   const p = profs[x] || {}, ch = chans[x], card = $('ucard'), form = $('uform');
   card.textContent = ''; form.textContent = '';
-  $('ut').textContent = x === uid ? 'הפרופיל שלי' : 'פרופיל';
-  card.append(avatar(x, 72), el('b', '', nameOf(x)));
-  if (p.bio) card.appendChild(el('small', '', p.bio));
-  if (ch) {
-    card.appendChild(el('div', '', '📺 ' + ch.name));
-    if (ch.desc) card.appendChild(el('small', '', ch.desc));
-    card.appendChild(el('small', '', follows.filter(f => f.to === x).length + ' עוקבים'));
-    card.appendChild(btn('צפה בערוץ', 's', () => {
-      chan = x; tab = 'foryou';
-      document.querySelectorAll('.tab').forEach(t => t.classList.remove('on'));
-      openSheet(null); lastKey = ''; renderFeed();
-    }));
-  }
+  $('ut').textContent = x === uid ? 'הערוץ והפרופיל שלי' : 'ערוץ היוצר';
+
+  const banner = el('div', 'yt-banner');
+  const head = el('div', 'yt-head');
+  const avEl = avatar(x, 68);
+  avEl.style.alignSelf = 'center';
+  const titleEl = el('b', '', (ch ? ch.name : nameOf(x)));
+  titleEl.style.fontSize = '1.1rem';
+  const handleEl = el('small', '', '@' + nameOf(x) + (x === uid ? ' (אתה)' : ''));
+  const bioEl = el('small', '', p.bio || (ch && ch.desc) || 'ערוץ ב-Litlog');
+
+  const followersCount = follows.filter(f => f.to === x).length;
+  const friendsCount = friends.filter(f => f.status === 'accepted' && (f.from === x || f.to === x)).length;
+  const userPosts = posts.filter(item => item.authorId === x);
+  const stats = el('div', 'yt-stats');
+  stats.append(
+    el('span', '', userPosts.length + ' פוסטים'),
+    el('span', '', followersCount + ' עוקבים'),
+    el('span', '', friendsCount + ' חברים')
+  );
+
+  head.append(avEl, titleEl, handleEl, bioEl, stats);
+
+  const actionRow = el('div', 'row');
+  actionRow.style.justifyContent = 'center';
   if (x === uid) {
-    card.appendChild(btn('ערוך פרופיל', 's g', () => openProfile(false)));
+    actionRow.appendChild(btn('ערוך פרופיל', 's g', () => openProfile(false)));
+    actionRow.appendChild(btn('הודעות', 's g', () => openMessagesHub()));
+  } else {
+    actionRow.appendChild(followBtn(x));
+    actionRow.appendChild(friendBtn(x));
+    actionRow.appendChild(btn('💬 הודעה', 's', () => openChatWith(x)));
+  }
+  head.appendChild(actionRow);
+
+  const gridTitle = el('b', '', 'תכנים בערוץ');
+  gridTitle.style.marginTop = '4px';
+  head.appendChild(gridTitle);
+
+  const grid = el('div', 'yt-grid');
+  if (!userPosts.length) {
+    grid.appendChild(el('small', '', 'אין עדיין פוסטים בערוץ הזה'));
+  } else {
+    userPosts.forEach(item => {
+      const tile = el('div', 'yt-tile');
+      if (item.mediaUrl && item.mediaType === 'image') {
+        const img = el('img', 'yt-thumb');
+        img.src = item.mediaUrl;
+        tile.appendChild(img);
+      } else if (item.mediaUrl && item.mediaType === 'video') {
+        const vidThumb = el('div', 'yt-thumb', '🎬 סרטון');
+        tile.appendChild(vidThumb);
+      } else {
+        const txtThumb = el('div', 'yt-thumb', item.caption || 'פוסט');
+        tile.appendChild(txtThumb);
+      }
+      tile.appendChild(el('small', '', (item.caption || 'ללא כיתוב').slice(0, 36)));
+      tile.onclick = () => {
+        chan = x;
+        tab = 'foryou';
+        document.querySelectorAll('.tab').forEach(t => t.classList.remove('on'));
+        openSheet(null);
+        lastKey = '';
+        renderFeed();
+      };
+      grid.appendChild(tile);
+    });
+  }
+  head.appendChild(grid);
+  card.append(banner, head);
+
+  if (x === uid) {
     const n = el('input'), d = el('input');
     n.type = d.type = 'text'; n.placeholder = 'שם הערוץ'; d.placeholder = 'על מה הערוץ?';
     n.maxLength = 30; d.maxLength = 80; n.value = ch ? ch.name : ''; d.value = ch ? (ch.desc || '') : '';
-    form.append(el('b', '', ch ? 'עריכת הערוץ' : 'פתיחת ערוץ'), n, d, btn(ch ? 'שמור ערוץ' : 'פתח ערוץ', '', () => {
+    form.append(el('b', '', ch ? 'הגדרות ערוץ' : 'פתיחת ערוץ'), n, d, btn(ch ? 'שמור ערוץ' : 'פתח ערוץ', '', () => {
       if (n.value.trim()) {
         chans[uid] = { name: n.value.trim(), desc: d.value.trim() };
         saveLocalState();
@@ -641,15 +884,104 @@ function showUser(x, silent) {
       }
     }));
     form.style.cssText = 'display:flex;flex-direction:column;gap:8px';
-  } else {
-    const r = el('div', 'row');
-    if (ch) r.appendChild(followBtn(x));
-    r.appendChild(friendBtn(x));
-    card.appendChild(r);
   }
   if (!silent) openSheet('us');
 }
 $('meBtn').onclick = () => { if (ready) showUser(uid); };
+
+function openMessagesHub() {
+  chatPeer = null;
+  $('mcontacts').style.display = '';
+  $('mthreadWrap').style.display = 'none';
+  $('mt').textContent = 'התכתבויות';
+  renderContactsList();
+  openSheet('ms');
+}
+
+function openChatWith(peerId) {
+  if (!peerId || peerId === uid) return;
+  chatPeer = peerId;
+  $('mcontacts').style.display = 'none';
+  $('mthreadWrap').style.display = 'flex';
+  $('mt').textContent = 'צ׳אט עם ' + nameOf(peerId);
+  $('mpeerTitle').textContent = nameOf(peerId);
+  renderMessages();
+  openSheet('ms');
+}
+
+function renderContactsList() {
+  const box = $('mcontacts');
+  box.textContent = '';
+  const peers = knownUserIds();
+  if (!peers.length) {
+    box.appendChild(el('div', 'empty', 'אין עדיין אנשי קשר להתכתבות'));
+    return;
+  }
+  peers.forEach(peerId => {
+    const thread = messages.filter(m => (m.from === uid && m.to === peerId) || (m.from === peerId && m.to === uid));
+    const last = thread[thread.length - 1];
+    const row = el('div', 'u');
+    const infoCol = el('div', 'grow');
+    infoCol.append(
+      el('div', '', nameOf(peerId) + (fstate(peerId) === 'friends' ? ' · חבר ✓' : '')),
+      el('small', '', last ? last.text : 'לחץ לפתיחת צ׳אט')
+    );
+    infoCol.style.cursor = 'pointer';
+    infoCol.onclick = () => openChatWith(peerId);
+    row.append(avatar(peerId, 36), infoCol, btn('פתח', 's', () => openChatWith(peerId)));
+    box.appendChild(row);
+  });
+}
+
+function renderMessages() {
+  if (!chatPeer) {
+    renderContactsList();
+    return;
+  }
+  const box = $('mthread');
+  box.textContent = '';
+  const thread = messages
+    .filter(m => (m.from === uid && m.to === chatPeer) || (m.from === chatPeer && m.to === uid))
+    .sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+
+  if (!thread.length) {
+    box.appendChild(el('div', 'empty', 'התחל שיחה עם ' + nameOf(chatPeer)));
+    return;
+  }
+  thread.forEach(m => {
+    const bubble = el('div', 'msg ' + (m.from === uid ? 'me' : 'them'), m.text);
+    box.appendChild(bubble);
+  });
+  box.scrollTop = box.scrollHeight;
+}
+
+$('mback').onclick = () => {
+  chatPeer = null;
+  $('mcontacts').style.display = '';
+  $('mthreadWrap').style.display = 'none';
+  $('mt').textContent = 'התכתבויות';
+  renderContactsList();
+};
+
+$('msend').onclick = async () => {
+  const inp = $('minput');
+  const txt = inp.value.trim();
+  if (!txt || !chatPeer) return;
+  inp.value = '';
+  const msgObj = { id: 'm_' + Date.now(), from: uid, to: chatPeer, text: txt, createdAt: Date.now() };
+  messages.push(msgObj);
+  saveLocalState();
+  renderMessages();
+
+  const { error } = await sb.from('messages').insert([{
+    sender_uid: uid,
+    receiver_uid: chatPeer,
+    body: txt
+  }]);
+  if (error) console.warn('Supabase message send warning:', error.message);
+};
+
+$('chatHubBtn').onclick = () => { if (ready) openMessagesHub(); };
 
 function setPick(a) { pick = a; document.querySelectorAll('.opt').forEach(o => o.classList.toggle('sel', o.dataset.a === a)); }
 document.querySelectorAll('.opt').forEach(o => o.onclick = () => setPick(o.dataset.a));
@@ -680,5 +1012,3 @@ init();
 </script>
 </body>
 </html>
-
-
