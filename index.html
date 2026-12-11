@@ -195,6 +195,10 @@ header{
   box-shadow:0 0 16px rgba(254,44,85,.5);
   display:flex;align-items:center;gap:4px;
 }
+.live-pill.on-air{
+  background:linear-gradient(90deg,#19d686,#00b4d8);
+  box-shadow:0 0 16px rgba(25,214,134,.55);
+}
 .bdg{
   position:absolute;top:-4px;inset-inline-start:-4px;
   background:var(--rd);color:#fff;border-radius:10px;
@@ -390,7 +394,7 @@ header{
 .n{font-size:.78rem;margin-bottom:6px;text-shadow:0 1px 3px #000}
 .empty{padding:42px 20px;text-align:center;color:var(--muted)}
 .sheet{
-  position:absolute;inset-inline:0;bottom:0;max-height:90%;
+  position:absolute;inset-inline:0;bottom:0;max-height:92%;
   background:var(--sheet);border-top:2px solid var(--cy);
   border-radius:22px 22px 0 0;padding:16px;display:none;
   flex-direction:column;gap:10px;z-index:6;
@@ -420,10 +424,6 @@ input[type=text],input[type=datetime-local],select,textarea,input[type=file]{
 .yt-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;width:100%;margin-top:6px}
 .yt-tile{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:8px;display:flex;flex-direction:column;gap:6px;cursor:pointer;text-align:start}
 .yt-thumb{width:100%;height:78px;border-radius:8px;object-fit:cover;background:#0b0b10;display:flex;align-items:center;justify-content:center;overflow:hidden;font-size:.78rem;color:var(--muted);padding:6px;text-align:center}
-.chat-box{display:flex;flex-direction:column;gap:8px;max-height:250px;overflow-y:auto;padding:10px;background:var(--bg);border:1px solid var(--line);border-radius:14px}
-.msg{max-width:84%;padding:8px 12px;border-radius:14px;font-size:.9rem;line-height:1.35;overflow-wrap:anywhere}
-.msg.me{align-self:flex-start;background:linear-gradient(135deg,var(--rd),var(--pu));color:#fff}
-.msg.them{align-self:flex-end;background:var(--card2);border:1px solid var(--line);color:var(--text)}
 .live-stage{background:radial-gradient(circle at top,#28104f,#080810);border:1px solid rgba(254,44,85,.65);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:10px;color:#fff}
 .live-badge{display:inline-flex;align-items:center;gap:6px;background:var(--rd);color:#fff;font-weight:900;font-size:.78rem;padding:3px 10px;border-radius:999px;align-self:flex-start}
 .live-on-air-card{
@@ -434,6 +434,17 @@ input[type=text],input[type=datetime-local],select,textarea,input[type=file]{
   display:flex;
   flex-direction:column;
   gap:8px;
+}
+.live-entry-box{
+  background:linear-gradient(135deg,rgba(254,44,85,.16),rgba(37,244,238,.12));
+  border:1px solid rgba(254,44,85,.5);
+  border-radius:14px;
+  padding:10px 12px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  flex-wrap:wrap;
 }
 
 /* Onboarding + Saved Accounts */
@@ -483,7 +494,6 @@ input[type=text],input[type=datetime-local],select,textarea,input[type=file]{
 </div>
 <div class="hr">
 <button class="live-pill" id="liveBtn" aria-label="לייב">🔴 LIVE</button>
-<button class="ib" id="chatHubBtn" aria-label="הודעות">💬</button>
 <button class="ib" id="pplBtn" aria-label="חברים ואנשים">👥</button>
 <button class="plus" id="newBtn" aria-label="העלאה">+</button>
 <button class="avbtn" id="meBtn" aria-label="הפרופיל שלי"></button>
@@ -543,22 +553,6 @@ input[type=text],input[type=datetime-local],select,textarea,input[type=file]{
 <div id="uform"></div>
 </div>
 
-<div class="sheet" id="ms">
-<h3><span id="mt">התכתבויות</span><button class="x" data-close>✕</button></h3>
-<div id="mcontacts" class="list"></div>
-<div id="mthreadWrap" style="display:none;flex-direction:column;gap:8px">
-<div class="row" style="justify-content:space-between">
-<b id="mpeerTitle">צ'אט</b>
-<button class="btn s g" id="mback">חזרה לרשימה</button>
-</div>
-<div class="chat-box" id="mthread"></div>
-<div class="row">
-<input type="text" id="minput" placeholder="כתוב הודעה..." maxlength="500">
-<button class="btn s" id="msend">שלח</button>
-</div>
-</div>
-</div>
-
 <div class="sheet" id="ls">
 <h3><span>שידור לייב ב-Litlog</span><button class="x" data-close>✕</button></h3>
 <div class="live-stage" id="liveStage">
@@ -568,7 +562,7 @@ input[type=text],input[type=datetime-local],select,textarea,input[type=file]{
 <video id="liveCam" playsinline autoplay muted style="display:none;width:100%;max-height:220px;border-radius:12px;background:#000;object-fit:contain"></video>
 
 <div id="liveSetupBox" style="display:flex;flex-direction:column;gap:8px">
-  <input type="text" id="liveTopic" placeholder="כותרת הלייב (למשל: לייב גיימינג / שיחה פתוחה)..." maxlength="70">
+  <input type="text" id="liveTopic" placeholder="כותרת הלייב (למשל: לייב גיימינג / יצירה ולייב)..." maxlength="70">
   <div class="row">
     <input type="datetime-local" id="liveSchedule" title="זמן הלייב">
     <select id="liveSourceType">
@@ -582,6 +576,7 @@ input[type=text],input[type=datetime-local],select,textarea,input[type=file]{
 <div class="row">
   <button class="btn s" id="startLiveBtn">🔴 פתח לייב עכשיו</button>
   <button class="btn s g" id="stopLiveBtn" style="display:none">סיים לייב</button>
+  <button class="btn s g" id="goToLiveCatBtn">🔴 לייבים ויצירה בפיד</button>
 </div>
 
 <div id="liveActiveControls" style="display:none;flex-direction:column;gap:8px" class="live-on-air-card">
@@ -594,12 +589,6 @@ input[type=text],input[type=datetime-local],select,textarea,input[type=file]{
     <select id="inviteUserSelect"></select>
     <button class="btn s" id="inviteUserBtn">הכנס ללייב</button>
   </div>
-</div>
-
-<div class="chat-box" id="liveChat" style="max-height:150px"></div>
-<div class="row">
-  <input type="text" id="liveMsgIn" placeholder="כתוב בצ׳אט הלייב..." maxlength="240">
-  <button class="btn s" id="liveMsgSend">שלח</button>
 </div>
 </div>
 <div class="list" id="liveRoomsList"></div>
@@ -652,8 +641,8 @@ const EMO = { alien: '👽', bird: '🐦' };
 const EM = ['❤️', '😂', '😮', '🔥', '👏', '🙏'];
 const CATEGORIES = ['הכל', 'גיימינג', 'אמונה והשראה', 'יצירה ולייב', 'חברים וצחוק', 'כללי'];
 const MAXV = 30;
-const STORE_KEY = 'litlog_local_state_v6';
-const SAVED_ACCOUNTS_KEY = 'litlog_saved_accounts_v1';
+const STORE_KEY = 'litlog_local_state_v7';
+const SAVED_ACCOUNTS_KEY = 'litlog_saved_accounts_v2';
 
 // Run opening splash animation
 setTimeout(() => {
@@ -676,15 +665,15 @@ let believes = state.believes || [];
 let creacts = state.creacts || [];
 let follows = state.follows || [];
 let friends = state.friends || [];
-let messages = state.messages || [];
 let profs = state.profs || {};
 let chans = state.chans || {};
 let liveRooms = state.liveRooms || [];
-let liveMessages = state.liveMessages || [];
 let postMeta = state.postMeta || {};
 let openPost = null, editing = null, ready = false, pick = 'alien', devicePick = localStorage.getItem('litlog_device') || 'mobile';
 let tab = 'foryou', activeCategory = 'הכל', chan = null, lastKey = '';
-let viewUser = null, chatPeer = null, soundEnabled = true, activeLiveRoomHost = null, liveStream = null;
+let viewUser = null, soundEnabled = true, activeLiveRoomHost = null, liveStream = null;
+
+function normId(v) { return String(v || '').trim(); }
 
 function loadLocalState() {
   try { return JSON.parse(localStorage.getItem(STORE_KEY) || '{}'); } catch { return {}; }
@@ -692,7 +681,7 @@ function loadLocalState() {
 function saveLocalState() {
   try {
     localStorage.setItem(STORE_KEY, JSON.stringify({
-      likes, comments, believes, creacts, follows, friends, messages, profs, chans, liveRooms, liveMessages, postMeta
+      likes, comments, believes, creacts, follows, friends, profs, chans, liveRooms, postMeta
     }));
   } catch (e) { console.warn('Local state save warning:', e); }
 }
@@ -719,13 +708,16 @@ const hue = s => { let h = 0; for (const c of String(s)) h = (h * 31 + c.charCod
 function el(t, cls, txt) { const e = document.createElement(t); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
 function btn(txt, cls, fn) { const b = el('button', 'btn ' + cls, txt); b.onclick = fn; return b; }
 function avatar(id, size) {
-  const p = profs[id] || {};
+  const p = profs[normId(id)] || {};
   const a = el('span', 'av', EMO[p.avatar] || '🙂');
   a.style.cssText = 'width:' + size + 'px;height:' + size + 'px;font-size:' + (size * .55) + 'px;background:' + (p.avatar === 'bird' ? 'linear-gradient(135deg,#fe2c55,#ffb300)' : 'linear-gradient(135deg,#25f4ee,#6b2cff)');
   return a;
 }
-const nameOf = id => (profs[id] && profs[id].name) || (id === uid ? 'אני' : ('משתמש ' + String(id).slice(-4)));
-const sheets = ['cs', 'ns', 'ps', 'us', 'ms', 'ls'];
+const nameOf = id => {
+  const nid = normId(id);
+  return (profs[nid] && profs[nid].name) || (nid === normId(uid) ? 'אני' : ('משתמש ' + nid.slice(-6)));
+};
+const sheets = ['cs', 'ns', 'ps', 'us', 'ls'];
 function openSheet(id) {
   sheets.forEach(s => { const x = $(s); if (x) x.classList.toggle('open', s === id); });
   if (id !== 'cs') openPost = null;
@@ -782,7 +774,7 @@ function normalizePost(row) {
   const mediaType = mediaUrl
     ? (/\.(mp4|webm|mov|ogg)(\?|$)/i.test(mediaUrl) || row.media_type === 'video' ? 'video' : 'image')
     : null;
-  const authorId = row.owner_uid || row.author_uid || row.author_id || uid;
+  const authorId = normId(row.owner_uid || row.author_uid || row.author_id || uid);
   const idStr = String(row.id);
   const parsed = parseEncodedPostText(row.text ?? row.caption ?? '', idStr);
   return {
@@ -813,46 +805,51 @@ async function fetchPosts() {
   posts = (data || []).map(normalizePost);
 }
 
+// Merge remote and local state without wiping out local changes when remote is empty
 async function syncAllTables() {
   try {
-    const [fRes, frRes, mRes, cRes] = await Promise.all([
+    const [fRes, frRes, cRes] = await Promise.all([
       sb.from('follows').select('*'),
       sb.from('friendships').select('*'),
-      sb.from('messages').select('*').order('created_at', { ascending: true }).limit(400),
       sb.from('comments').select('*').order('created_at', { ascending: true }).limit(500)
     ]);
 
-    if (!fRes.error && Array.isArray(fRes.data)) {
-      follows = fRes.data.map(r => ({ from: r.follower_uid, to: r.following_uid }));
+    if (!fRes.error && Array.isArray(fRes.data) && fRes.data.length > 0) {
+      const remoteFollows = fRes.data.map(r => ({ from: normId(r.follower_uid), to: normId(r.following_uid) }));
+      const merged = new Map();
+      [...follows, ...remoteFollows].forEach(item => {
+        if (item.from && item.to) merged.set(item.from + '::' + item.to, item);
+      });
+      follows = [...merged.values()];
     }
-    if (!frRes.error && Array.isArray(frRes.data)) {
-      friends = frRes.data.map(r => ({
+
+    if (!frRes.error && Array.isArray(frRes.data) && frRes.data.length > 0) {
+      const remoteFriends = frRes.data.map(r => ({
         id: r.id,
-        from: r.requester_uid,
-        to: r.addressee_uid,
+        from: normId(r.requester_uid),
+        to: normId(r.addressee_uid),
         status: r.status || 'pending'
       }));
+      const mergedFr = new Map();
+      [...friends, ...remoteFriends].forEach(item => {
+        if (item.from && item.to) mergedFr.set(item.from + '::' + item.to, item);
+      });
+      friends = [...mergedFr.values()];
     }
-    if (!mRes.error && Array.isArray(mRes.data)) {
-      const remoteMsgs = mRes.data.map(r => ({
-        id: String(r.id),
-        from: r.sender_uid,
-        to: r.receiver_uid,
-        text: r.body,
-        createdAt: r.created_at ? new Date(r.created_at).getTime() : Date.now()
-      }));
-      if (remoteMsgs.length) messages = remoteMsgs;
-    }
-    if (!cRes.error && Array.isArray(cRes.data)) {
+
+    if (!cRes.error && Array.isArray(cRes.data) && cRes.data.length > 0) {
       const remoteComments = cRes.data.map(r => ({
         id: String(r.id),
         postId: String(r.post_id),
-        authorId: r.author_uid,
+        authorId: normId(r.author_uid),
         text: r.text,
         createdAt: r.created_at ? new Date(r.created_at).getTime() : Date.now()
       }));
-      if (remoteComments.length) comments = remoteComments;
+      const cMap = new Map();
+      [...comments, ...remoteComments].forEach(cm => cMap.set(String(cm.id), cm));
+      comments = [...cMap.values()];
     }
+
     saveLocalState();
   } catch (e) {
     console.warn('Sync warning:', e);
@@ -863,11 +860,11 @@ async function init() {
   ready = true;
   drawMe();
   renderCategoryBar();
-  if (!profs[uid]) openProfile(true);
+  if (!profs[normId(uid)]) openProfile(true);
   await Promise.all([fetchPosts(), syncAllTables()]);
   refresh();
 
-  sb.channel('litlog-realtime-hub-v6')
+  sb.channel('litlog-realtime-hub-v7')
     .on('postgres_changes', { event: '*', schema: 'public', table: 'posts' }, async () => {
       await fetchPosts();
       refresh();
@@ -880,10 +877,6 @@ async function init() {
       await syncAllTables();
       refresh();
     })
-    .on('postgres_changes', { event: '*', schema: 'public', table: 'messages' }, async () => {
-      await syncAllTables();
-      if ($('ms').classList.contains('open')) renderMessages();
-    })
     .on('postgres_changes', { event: '*', schema: 'public', table: 'comments' }, async () => {
       await syncAllTables();
       updateCounts();
@@ -894,16 +887,24 @@ async function init() {
   setInterval(async () => {
     await Promise.all([fetchPosts(), syncAllTables()]);
     refresh();
-  }, 4500);
+  }, 8000);
+}
+
+function updateLiveHeaderButton() {
+  const b = $('liveBtn');
+  if (!b) return;
+  const hosting = liveRooms.some(r => normId(r.hostId) === normId(uid));
+  b.classList.toggle('on-air', hosting);
+  b.textContent = hosting ? '🟢 בשידור' : '🔴 LIVE';
 }
 
 function refresh() {
+  updateLiveHeaderButton();
   renderFeed();
   updateCounts();
   drawBadge();
   if ($('ps').classList.contains('open')) renderPeople();
   if ($('us').classList.contains('open') && viewUser) showUser(viewUser, true);
-  if ($('ms').classList.contains('open')) renderMessages();
   if ($('cs').classList.contains('open')) renderComments();
   if ($('ls').classList.contains('open')) renderLiveHub();
 }
@@ -915,14 +916,18 @@ function drawMe() {
   b.appendChild(avatar(uid, 36));
 }
 
-const followingSet = () => new Set(follows.filter(f => f.from === uid).map(f => f.to));
+const followingSet = () => new Set(
+  follows.filter(f => normId(f.from) === normId(uid)).map(f => normId(f.to))
+);
+
 const fstate = x => {
-  const f = friends.find(f => (f.from === uid && f.to === x) || (f.from === x && f.to === uid));
-  return f ? (f.status === 'accepted' ? 'friends' : f.from === uid ? 'sent' : 'recv') : 'none';
+  const nx = normId(x), nuid = normId(uid);
+  const f = friends.find(f => (normId(f.from) === nuid && normId(f.to) === nx) || (normId(f.from) === nx && normId(f.to) === nuid));
+  return f ? (f.status === 'accepted' ? 'friends' : normId(f.from) === nuid ? 'sent' : 'recv') : 'none';
 };
 
 function drawBadge() {
-  const n = friends.filter(f => f.to === uid && f.status === 'pending').length;
+  const n = friends.filter(f => normId(f.to) === normId(uid) && f.status === 'pending').length;
   const b = $('pplBtn');
   if (!b) return;
   b.querySelector('.bdg')?.remove();
@@ -932,14 +937,23 @@ function drawBadge() {
 function items() {
   let base = [];
   if (chan) {
-    base = posts.filter(p => p.authorId === chan).map(p => ({ p }))
-      .concat(believes.filter(b => b.uid === chan).map(b => ({ p: posts.find(p => p.id === b.postId), by: chan })).filter(i => i.p));
+    const nchan = normId(chan);
+    base = posts.filter(p => normId(p.authorId) === nchan).map(p => ({ p }))
+      .concat(believes.filter(b => normId(b.uid) === nchan).map(b => ({ p: posts.find(p => p.id === b.postId), by: b.uid })).filter(i => i.p));
   } else if (tab === 'following') {
     const F = followingSet(), out = [], seen = new Set();
-    posts.forEach(p => { if (F.has(p.authorId)) { out.push({ p }); seen.add(p.id); } });
-    believes.filter(b => F.has(b.uid)).forEach(b => {
+    posts.forEach(p => {
+      if (F.has(normId(p.authorId))) {
+        out.push({ p });
+        seen.add(p.id);
+      }
+    });
+    believes.filter(b => F.has(normId(b.uid))).forEach(b => {
       const p = posts.find(p => p.id === b.postId);
-      if (p && !seen.has(p.id)) { out.push({ p, by: b.uid }); seen.add(p.id); }
+      if (p && !seen.has(p.id)) {
+        out.push({ p, by: b.uid });
+        seen.add(p.id);
+      }
     });
     base = out;
   } else {
@@ -963,7 +977,8 @@ function applySoundStateToVideos(activeVideo) {
 
 function renderFeed() {
   const list = items();
-  const key = tab + '|' + activeCategory + '|' + chan + '|' + JSON.stringify(list.map(i => [i.p.id, i.p.caption, i.p.category, i.p.cardType, i.p.beliefText, i.p.mediaUrl, i.p.likesCount, i.p.authorId, i.by, nameOf(i.p.authorId), (profs[i.p.authorId] || {}).avatar, nameOf(i.by)])) + '|' + uid + '|' + follows.length + '|' + comments.length;
+  const followListKey = [...followingSet()].sort().join(',');
+  const key = tab + '|' + activeCategory + '|' + normId(chan) + '|' + followListKey + '|' + JSON.stringify(list.map(i => [i.p.id, i.p.caption, i.p.category, i.p.cardType, i.p.beliefText, i.p.mediaUrl, i.p.likesCount, normId(i.p.authorId), i.by, nameOf(i.p.authorId), (profs[normId(i.p.authorId)] || {}).avatar, nameOf(i.by)])) + '|' + normId(uid) + '|' + comments.length;
   if (key === lastKey) return;
   lastKey = key;
 
@@ -973,8 +988,18 @@ function renderFeed() {
   const feed = $('feed');
   feed.textContent = '';
 
+  if (activeCategory === 'יצירה ולייב' && !chan) {
+    const liveBox = el('div', 'live-entry-box');
+    const activeCount = liveRooms.length;
+    liveBox.append(
+      el('div', 'grow', '🔴 אזור יצירה ולייב · ' + (activeCount ? (activeCount + ' שידורים פעילים כעת') : 'אין שידור חי פעיל כרגע')),
+      btn('פתח / היכנס ללייב', 's', () => openLiveHub())
+    );
+    feed.appendChild(liveBox);
+  }
+
   if (!list.length) {
-    feed.appendChild(el('div', 'empty', chan ? 'אין עדיין תכנים בערוץ הזה' : tab === 'following' ? 'עוד אין כאן פוסטים ממי שאתה עוקב אחריו. לחץ על "עקוב" בפוסטים או ב-👥!' : 'אין פוסטים בקטגוריה הזו עדיין. לחץ על + כדי להעלות!'));
+    feed.appendChild(el('div', 'empty', chan ? 'אין עדיין תכנים בערוץ הזה' : tab === 'following' ? 'עוד אין כאן פוסטים ממי שאתה עוקב אחריו. לחץ על "+ עקוב" בפוסטים או ב-👥!' : 'אין פוסטים בקטגוריה הזו עדיין. לחץ על + כדי להעלות!'));
     return;
   }
 
@@ -1035,19 +1060,19 @@ function renderFeed() {
     }
 
     const info = el('div', 'info');
-    const isFollowingAuthor = followingSet().has(p.authorId);
-    if (isFollowingAuthor && p.authorId !== uid) {
+    const isFollowingAuthor = followingSet().has(normId(p.authorId));
+    if (isFollowingAuthor && normId(p.authorId) !== normId(uid)) {
       info.appendChild(el('div', 'follow-glow-banner', '✨ עוקב אחרי ' + nameOf(p.authorId)));
     }
     if (by) info.appendChild(el('div', 'by', '🙏 ' + nameOf(by) + ' מאמין בתוכן הזה'));
 
     const w = el('div', 'who');
     const whoClick = el('span', 'who-click');
-    whoClick.append(avatar(p.authorId, 32), el('span', '', nameOf(p.authorId) + (chans[p.authorId] ? ' 📺' : '')));
+    whoClick.append(avatar(p.authorId, 32), el('span', '', nameOf(p.authorId) + (chans[normId(p.authorId)] ? ' 📺' : '')));
     whoClick.onclick = () => showUser(p.authorId);
     w.appendChild(whoClick);
 
-    if (p.authorId !== uid) {
+    if (normId(p.authorId) !== normId(uid)) {
       const fBtn = el('button', 'follow-pill-btn' + (isFollowingAuthor ? ' on' : ''), isFollowingAuthor ? '✓ עוקב' : '+ עקוב');
       fBtn.type = 'button';
       fBtn.onclick = async ev => {
@@ -1076,7 +1101,7 @@ function renderFeed() {
     mk('💬', 'cm', () => showComments(p.id), 'cn', comments.filter(cm => String(cm.postId) === String(p.id)).length);
     mk('🙏', 'bel', () => toggleBelieves(p.id), 'bn', believes.filter(bl => String(bl.postId) === String(p.id)).length);
 
-    if (p.authorId === uid) {
+    if (normId(p.authorId) === normId(uid)) {
       const e = el('button', 'act', '✏️');
       e.onclick = () => editPost(p);
       const d = el('button', 'act', '🗑');
@@ -1090,20 +1115,23 @@ function renderFeed() {
 }
 
 async function toggleFollowUser(targetId) {
-  if (!targetId || targetId === uid) return;
-  const on = followingSet().has(targetId);
+  const nTarget = normId(targetId);
+  const nUid = normId(uid);
+  if (!nTarget || nTarget === nUid) return;
+
+  const on = followingSet().has(nTarget);
   if (on) {
-    follows = follows.filter(item => !(item.from === uid && item.to === targetId));
+    follows = follows.filter(item => !(normId(item.from) === nUid && normId(item.to) === nTarget));
     lastKey = '';
     saveLocalState();
     refresh();
-    await sb.from('follows').delete().eq('follower_uid', uid).eq('following_uid', targetId).catch(() => {});
+    await sb.from('follows').delete().eq('follower_uid', nUid).eq('following_uid', nTarget).catch(() => {});
   } else {
-    follows.push({ from: uid, to: targetId });
+    follows.push({ from: nUid, to: nTarget });
     lastKey = '';
     saveLocalState();
     refresh();
-    await sb.from('follows').upsert({ follower_uid: uid, following_uid: targetId }, { onConflict: 'follower_uid,following_uid' }).catch(() => {});
+    await sb.from('follows').upsert({ follower_uid: nUid, following_uid: nTarget }, { onConflict: 'follower_uid,following_uid' }).catch(() => {});
   }
 }
 
@@ -1116,8 +1144,8 @@ function updateCounts() {
   });
   q('[data-cn]', n => n.textContent = comments.filter(c => String(c.postId) === String(n.dataset.cn)).length);
   q('[data-bn]', n => n.textContent = believes.filter(b => String(b.postId) === String(n.dataset.bn)).length);
-  q('[data-like]', b => b.classList.toggle('on', likes.some(l => l.postId === b.dataset.like && l.uid === uid)));
-  q('[data-bel]', b => b.classList.toggle('on', believes.some(l => l.postId === b.dataset.bel && l.uid === uid)));
+  q('[data-like]', b => b.classList.toggle('on', likes.some(l => l.postId === b.dataset.like && normId(l.uid) === normId(uid))));
+  q('[data-bel]', b => b.classList.toggle('on', believes.some(l => l.postId === b.dataset.bel && normId(l.uid) === normId(uid))));
 }
 
 let io;
@@ -1152,11 +1180,11 @@ function spawnHeartAnimation(btnEl, cardEl) {
 
 async function toggleLike(post, btnEl, cardEl) {
   const pid = post.id;
-  const idx = likes.findIndex(l => l.postId === pid && l.uid === uid);
+  const idx = likes.findIndex(l => l.postId === pid && normId(l.uid) === normId(uid));
   const already = idx >= 0;
   if (already) likes.splice(idx, 1);
   else {
-    likes.push({ postId: pid, uid, createdAt: Date.now() });
+    likes.push({ postId: pid, uid: normId(uid), createdAt: Date.now() });
     spawnHeartAnimation(btnEl, cardEl);
   }
 
@@ -1170,16 +1198,16 @@ async function toggleLike(post, btnEl, cardEl) {
 }
 
 function toggleBelieves(pid) {
-  const idx = believes.findIndex(b => b.postId === pid && b.uid === uid);
+  const idx = believes.findIndex(b => b.postId === pid && normId(b.uid) === normId(uid));
   if (idx >= 0) believes.splice(idx, 1);
-  else believes.push({ postId: pid, uid, createdAt: Date.now() });
+  else believes.push({ postId: pid, uid: normId(uid), createdAt: Date.now() });
   saveLocalState();
   updateCounts();
 }
 
 async function deletePost(pid) {
   const target = posts.find(p => p.id === pid);
-  if (!target || target.authorId !== uid) return;
+  if (!target || normId(target.authorId) !== normId(uid)) return;
   posts = posts.filter(p => p.id !== pid);
   lastKey = '';
   renderFeed();
@@ -1209,23 +1237,23 @@ function showComments(pid) {
 function renderComments() {
   if (!openPost) return;
   const box = $('clist'); box.textContent = '';
-  const bl = new Set(believes.filter(b => String(b.postId) === String(openPost)).map(b => b.uid));
+  const bl = new Set(believes.filter(b => String(b.postId) === String(openPost)).map(b => normId(b.uid)));
   const list = comments.filter(c => String(c.postId) === String(openPost));
   $('ct').textContent = 'תגובות (' + list.length + ') · 🙏 ' + bl.size + ' מאמינים';
   if (!list.length) box.appendChild(el('div', 'empty', 'אין תגובות עדיין'));
   list.forEach(c => {
     const d = el('div', 'c'); d.appendChild(avatar(c.authorId, 32));
     const b = el('div', 'grow'), h = el('small', '', nameOf(c.authorId));
-    if (bl.has(c.authorId)) h.appendChild(el('span', 'tag', '🙏 מאמין'));
+    if (bl.has(normId(c.authorId))) h.appendChild(el('span', 'tag', '🙏 מאמין'));
     b.append(h, el('div', '', c.text));
     const rx = el('div', 'rx');
     EM.forEach(e => {
-      const all = creacts.filter(r => r.cid === c.id && r.emoji === e), mine = all.some(r => r.uid === uid);
+      const all = creacts.filter(r => r.cid === c.id && r.emoji === e), mine = all.some(r => normId(r.uid) === normId(uid));
       const rb = el('button', 'rb' + (mine ? ' on' : ''), e + (all.length ? ' ' + all.length : ''));
       rb.onclick = () => {
-        const i = creacts.findIndex(r => r.cid === c.id && r.uid === uid && r.emoji === e);
+        const i = creacts.findIndex(r => r.cid === c.id && normId(r.uid) === normId(uid) && r.emoji === e);
         if (i >= 0) creacts.splice(i, 1);
-        else creacts.push({ cid: c.id, uid, emoji: e });
+        else creacts.push({ cid: c.id, uid: normId(uid), emoji: e });
         saveLocalState();
         renderComments();
       };
@@ -1239,12 +1267,12 @@ $('csend').onclick = async () => {
   const t = $('cin').value.trim(); if (!t || !openPost) return;
   const targetPost = String(openPost);
   $('cin').value = '';
-  const newComment = { id: 'c_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6), postId: targetPost, authorId: uid, text: t, createdAt: Date.now() };
+  const newComment = { id: 'c_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6), postId: targetPost, authorId: normId(uid), text: t, createdAt: Date.now() };
   comments.push(newComment);
   saveLocalState();
   updateCounts();
   renderComments();
-  await sb.from('comments').insert([{ post_id: targetPost, author_uid: uid, text: t }]).catch(() => {});
+  await sb.from('comments').insert([{ post_id: targetPost, author_uid: normId(uid), text: t }]).catch(() => {});
 };
 
 $('postMode').onchange = () => {
@@ -1270,7 +1298,7 @@ function openNew() {
   openSheet('ns');
 }
 function editPost(p) {
-  if (p.authorId !== uid) return;
+  if (normId(p.authorId) !== normId(uid)) return;
   editing = p.id;
   $('nt').textContent = 'עריכת פוסט';
   $('postMode').value = p.cardType || 'standard';
@@ -1312,7 +1340,7 @@ $('file').onchange = checkFile;
 
 async function uploadMediaToSupabase(file) {
   const ext = (file.name.split('.').pop() || 'mp4').toLowerCase();
-  const filePath = `${uid}/${Date.now()}_${Math.random().toString(36).slice(2, 8)}.${ext}`;
+  const filePath = `${normId(uid)}/${Date.now()}_${Math.random().toString(36).slice(2, 8)}.${ext}`;
   const { error } = await sb.storage
     .from('videos')
     .upload(filePath, file, {
@@ -1349,7 +1377,7 @@ $('pub').onclick = async () => {
           return;
         }
         const encoded = buildEncodedText(cap, category, 'black_belief', beliefText || cap);
-        const { data, error } = await sb.from('posts').insert([{ text: encoded, video_url: null, likes: 0, owner_uid: uid }]).select().single();
+        const { data, error } = await sb.from('posts').insert([{ text: encoded, video_url: null, likes: 0, owner_uid: normId(uid) }]).select().single();
         if (error) throw new Error('שגיאה בשמירת כרטיס האמונה: ' + error.message);
         if (data) {
           postMeta[String(data.id)] = { category, cardType: 'black_belief', beliefText: beliefText || cap };
@@ -1371,7 +1399,7 @@ $('pub').onclick = async () => {
           text: encoded,
           video_url: mediaUrl,
           likes: 0,
-          owner_uid: uid
+          owner_uid: normId(uid)
         };
 
         const { data, error } = await sb.from('posts').insert([payload]).select().single();
@@ -1395,32 +1423,33 @@ $('pub').onclick = async () => {
 };
 
 function friendBtn(x) {
-  const s = fstate(x), f = friends.find(f => (f.from === uid && f.to === x) || (f.from === x && f.to === uid));
+  const s = fstate(x), nuid = normId(uid), nx = normId(x);
+  const f = friends.find(f => (normId(f.from) === nuid && normId(f.to) === nx) || (normId(f.from) === nx && normId(f.to) === nuid));
   const save = async () => {
     saveLocalState();
     refresh();
   };
   if (s === 'none') return btn('➕ חבר', 's', async () => {
-    const rec = { id: uid + '_' + x, from: uid, to: x, status: 'pending' };
+    const rec = { id: nuid + '_' + nx, from: nuid, to: nx, status: 'pending' };
     friends.push(rec);
-    await sb.from('friendships').upsert({ requester_uid: uid, addressee_uid: x, status: 'pending' }, { onConflict: 'requester_uid,addressee_uid' }).catch(() => {});
+    await sb.from('friendships').upsert({ requester_uid: nuid, addressee_uid: nx, status: 'pending' }, { onConflict: 'requester_uid,addressee_uid' }).catch(() => {});
     save();
   });
   if (s === 'sent') { const b = btn('נשלחה בקשה', 's g', () => {}); b.disabled = true; return b; }
   if (s === 'recv') return btn('אשר חברות', 's', async () => {
     f.status = 'accepted';
-    await sb.from('friendships').update({ status: 'accepted' }).eq('requester_uid', x).eq('addressee_uid', uid).catch(() => {});
+    await sb.from('friendships').update({ status: 'accepted' }).eq('requester_uid', nx).eq('addressee_uid', nuid).catch(() => {});
     save();
   });
   return btn('חברים ✓', 's g', async () => {
     friends = friends.filter(item => item !== f);
-    await sb.from('friendships').delete().or(`and(requester_uid.eq.${uid},addressee_uid.eq.${x}),and(requester_uid.eq.${x},addressee_uid.eq.${uid})`).catch(() => {});
+    await sb.from('friendships').delete().or(`and(requester_uid.eq.${nuid},addressee_uid.eq.${nx}),and(requester_uid.eq.${nx},addressee_uid.eq.${nuid})`).catch(() => {});
     save();
   });
 }
 
 function followBtn(x) {
-  const on = followingSet().has(x);
+  const on = followingSet().has(normId(x));
   const b = el('button', 'follow-pill-btn' + (on ? ' on' : ''), on ? '✓ עוקב' : '+ עקוב');
   b.type = 'button';
   b.onclick = () => toggleFollowUser(x);
@@ -1429,19 +1458,19 @@ function followBtn(x) {
 
 function knownUserIds() {
   const set = new Set([
-    ...Object.keys(profs),
-    ...posts.map(p => p.authorId),
-    ...follows.flatMap(f => [f.from, f.to]),
-    ...friends.flatMap(f => [f.from, f.to]),
-    ...messages.flatMap(m => [m.from, m.to])
+    ...Object.keys(profs).map(normId),
+    ...savedAccounts.map(a => normId(a.uid)),
+    ...posts.map(p => normId(p.authorId)),
+    ...follows.flatMap(f => [normId(f.from), normId(f.to)]),
+    ...friends.flatMap(f => [normId(f.from), normId(f.to)])
   ]);
-  set.delete(uid);
+  set.delete(normId(uid));
   return [...set].filter(Boolean);
 }
 
 function renderPeople() {
   const box = $('plist'); box.textContent = '';
-  const reqs = friends.filter(f => f.to === uid && f.status === 'pending');
+  const reqs = friends.filter(f => normId(f.to) === normId(uid) && f.status === 'pending');
   if (reqs.length) {
     box.appendChild(el('b', '', 'בקשות חברות (' + reqs.length + ')'));
     reqs.forEach(r => {
@@ -1451,13 +1480,13 @@ function renderPeople() {
         el('span', 'grow', nameOf(r.from)),
         btn('אשר', 's', async () => {
           r.status = 'accepted';
-          await sb.from('friendships').update({ status: 'accepted' }).eq('requester_uid', r.from).eq('addressee_uid', uid).catch(() => {});
+          await sb.from('friendships').update({ status: 'accepted' }).eq('requester_uid', normId(r.from)).eq('addressee_uid', normId(uid)).catch(() => {});
           saveLocalState();
           refresh();
         }),
         btn('דחה', 's g', async () => {
           friends = friends.filter(x => x !== r);
-          await sb.from('friendships').delete().eq('requester_uid', r.from).eq('addressee_uid', uid).catch(() => {});
+          await sb.from('friendships').delete().eq('requester_uid', normId(r.from)).eq('addressee_uid', normId(uid)).catch(() => {});
           saveLocalState();
           refresh();
         })
@@ -1474,31 +1503,30 @@ function renderPeople() {
     u.append(avatar(i, 36), n);
     u.appendChild(followBtn(i));
     u.appendChild(friendBtn(i));
-    u.appendChild(btn('💬', 's g', () => openChatWith(i)));
     box.appendChild(u);
   });
 }
 $('pplBtn').onclick = () => { if (ready) { renderPeople(); openSheet('ps'); } };
 
 function showUser(x, silent) {
-  viewUser = x;
-  const p = profs[x] || {}, ch = chans[x], card = $('ucard'), form = $('uform');
+  viewUser = normId(x);
+  const p = profs[viewUser] || {}, ch = chans[viewUser], card = $('ucard'), form = $('uform');
   card.textContent = ''; form.textContent = '';
-  $('ut').textContent = x === uid ? 'הערוץ והפרופיל שלי' : 'ערוץ היוצר';
+  $('ut').textContent = viewUser === normId(uid) ? 'הערוץ והפרופיל שלי' : 'ערוץ היוצר';
 
   const banner = el('div', 'yt-banner');
   const head = el('div', 'yt-head');
-  const avEl = avatar(x, 68);
+  const avEl = avatar(viewUser, 68);
   avEl.style.alignSelf = 'center';
-  const titleEl = el('b', '', (ch ? ch.name : nameOf(x)));
+  const titleEl = el('b', '', (ch ? ch.name : nameOf(viewUser)));
   titleEl.style.fontSize = '1.1rem';
-  const handleEl = el('small', '', '@' + nameOf(x) + (x === uid ? ' (אתה)' : ''));
+  const handleEl = el('small', '', '@' + nameOf(viewUser) + (viewUser === normId(uid) ? ' (אתה)' : ''));
   const bioEl = el('small', '', p.bio || (ch && ch.desc) || 'ערוץ ב-Litlog');
 
-  const followersCount = follows.filter(f => f.to === x).length;
-  const followingCount = follows.filter(f => f.from === x).length;
-  const friendsCount = friends.filter(f => f.status === 'accepted' && (f.from === x || f.to === x)).length;
-  const userPosts = posts.filter(item => item.authorId === x);
+  const followersCount = follows.filter(f => normId(f.to) === viewUser).length;
+  const followingCount = follows.filter(f => normId(f.from) === viewUser).length;
+  const friendsCount = friends.filter(f => f.status === 'accepted' && (normId(f.from) === viewUser || normId(f.to) === viewUser)).length;
+  const userPosts = posts.filter(item => normId(item.authorId) === viewUser);
   const stats = el('div', 'yt-stats');
   stats.append(
     el('span', '', userPosts.length + ' פוסטים'),
@@ -1511,14 +1539,12 @@ function showUser(x, silent) {
 
   const actionRow = el('div', 'row');
   actionRow.style.justifyContent = 'center';
-  if (x === uid) {
+  if (viewUser === normId(uid)) {
     actionRow.appendChild(btn('ערוך פרופיל / החלף משתמש', 's g', () => openProfile(false)));
-    actionRow.appendChild(btn('הודעות', 's g', () => openMessagesHub()));
     actionRow.appendChild(btn('🔴 לייב', 's', () => openLiveHub()));
   } else {
-    actionRow.appendChild(followBtn(x));
-    actionRow.appendChild(friendBtn(x));
-    actionRow.appendChild(btn('💬 הודעה', 's', () => openChatWith(x)));
+    actionRow.appendChild(followBtn(viewUser));
+    actionRow.appendChild(friendBtn(viewUser));
   }
   head.appendChild(actionRow);
 
@@ -1545,7 +1571,7 @@ function showUser(x, silent) {
       }
       tile.appendChild(el('small', '', (item.beliefText || item.caption || 'ללא כיתוב').slice(0, 36)));
       tile.onclick = () => {
-        chan = x;
+        chan = viewUser;
         tab = 'foryou';
         document.querySelectorAll('.tab').forEach(t => t.classList.remove('on'));
         openSheet(null);
@@ -1558,13 +1584,13 @@ function showUser(x, silent) {
   head.appendChild(grid);
   card.append(banner, head);
 
-  if (x === uid) {
+  if (viewUser === normId(uid)) {
     const n = el('input'), d = el('input');
     n.type = d.type = 'text'; n.placeholder = 'שם הערוץ'; d.placeholder = 'על מה הערוץ?';
     n.maxLength = 30; d.maxLength = 80; n.value = ch ? ch.name : ''; d.value = ch ? (ch.desc || '') : '';
     form.append(el('b', '', ch ? 'הגדרות ערוץ' : 'פתיחת ערוץ'), n, d, btn(ch ? 'שמור ערוץ' : 'פתח ערוץ', '', () => {
       if (n.value.trim()) {
-        chans[uid] = { name: n.value.trim(), desc: d.value.trim() };
+        chans[normId(uid)] = { name: n.value.trim(), desc: d.value.trim() };
         saveLocalState();
         refresh();
       }
@@ -1575,126 +1601,42 @@ function showUser(x, silent) {
 }
 $('meBtn').onclick = () => { if (ready) showUser(uid); };
 
-function openMessagesHub() {
-  chatPeer = null;
-  $('mcontacts').style.display = '';
-  $('mthreadWrap').style.display = 'none';
-  $('mt').textContent = 'התכתבויות';
-  renderContactsList();
-  openSheet('ms');
-}
-
-function openChatWith(peerId) {
-  if (!peerId || peerId === uid) return;
-  chatPeer = peerId;
-  $('mcontacts').style.display = 'none';
-  $('mthreadWrap').style.display = 'flex';
-  $('mt').textContent = 'צ׳אט עם ' + nameOf(peerId);
-  $('mpeerTitle').textContent = nameOf(peerId);
-  renderMessages();
-  openSheet('ms');
-}
-
-function renderContactsList() {
-  const box = $('mcontacts');
-  box.textContent = '';
-  const peers = knownUserIds();
-  if (!peers.length) {
-    box.appendChild(el('div', 'empty', 'אין עדיין אנשי קשר להתכתבות'));
-    return;
-  }
-  peers.forEach(peerId => {
-    const thread = messages.filter(m => (m.from === uid && m.to === peerId) || (m.from === peerId && m.to === uid));
-    const last = thread[thread.length - 1];
-    const row = el('div', 'u');
-    const infoCol = el('div', 'grow');
-    infoCol.append(
-      el('div', '', nameOf(peerId) + (fstate(peerId) === 'friends' ? ' · חבר ✓' : '')),
-      el('small', '', last ? last.text : 'לחץ לפתיחת צ׳אט')
-    );
-    infoCol.style.cursor = 'pointer';
-    infoCol.onclick = () => openChatWith(peerId);
-    row.append(avatar(peerId, 36), infoCol, btn('פתח', 's', () => openChatWith(peerId)));
-    box.appendChild(row);
-  });
-}
-
-function renderMessages() {
-  if (!chatPeer) {
-    renderContactsList();
-    return;
-  }
-  const box = $('mthread');
-  box.textContent = '';
-  const thread = messages
-    .filter(m => (m.from === uid && m.to === chatPeer) || (m.from === chatPeer && m.to === uid))
-    .sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
-
-  if (!thread.length) {
-    box.appendChild(el('div', 'empty', 'התחל שיחה עם ' + nameOf(chatPeer)));
-    return;
-  }
-  thread.forEach(m => {
-    const bubble = el('div', 'msg ' + (m.from === uid ? 'me' : 'them'), m.text);
-    box.appendChild(bubble);
-  });
-  box.scrollTop = box.scrollHeight;
-}
-
-$('mback').onclick = () => {
-  chatPeer = null;
-  $('mcontacts').style.display = '';
-  $('mthreadWrap').style.display = 'none';
-  $('mt').textContent = 'התכתבויות';
-  renderContactsList();
-};
-
-$('msend').onclick = async () => {
-  const inp = $('minput');
-  const txt = inp.value.trim();
-  if (!txt || !chatPeer) return;
-  const targetPeer = chatPeer;
-  inp.value = '';
-  const msgObj = { id: 'm_' + Date.now(), from: uid, to: targetPeer, text: txt, createdAt: Date.now() };
-  messages.push(msgObj);
-  saveLocalState();
-  renderMessages();
-
-  const { error } = await sb.from('messages').insert([{
-    sender_uid: uid,
-    receiver_uid: targetPeer,
-    body: txt
-  }]);
-  if (error) console.warn('Supabase message send warning:', error.message);
-};
-
-$('chatHubBtn').onclick = () => { if (ready) openMessagesHub(); };
-
-// Live Studio (Full Live View, Inviting/Adding Other Users, Active Rooms)
+// Live Studio (Active Live Rooms, Joining Live, Adding Users, Category Shortcut)
 function openLiveHub() {
   renderLiveHub();
   openSheet('ls');
 }
 $('liveBtn').onclick = () => { if (ready) openLiveHub(); };
 
+$('goToLiveCatBtn').onclick = () => {
+  activeCategory = 'יצירה ולייב';
+  tab = 'foryou';
+  document.querySelectorAll('.tab').forEach(t => t.classList.toggle('on', t.dataset.t === 'foryou'));
+  lastKey = '';
+  renderCategoryBar();
+  renderFeed();
+  openSheet(null);
+};
+
 $('startLiveBtn').onclick = async () => {
-  const topic = ($('liveTopic').value || '').trim() || ('לייב של ' + nameOf(uid));
+  const nUid = normId(uid);
+  const topic = ($('liveTopic').value || '').trim() || ('לייב של ' + nameOf(nUid));
   const schedVal = $('liveSchedule').value || '';
   const srcType = $('liveSourceType').value || 'screen';
 
   liveRooms = [
     {
-      hostId: uid,
-      hostName: nameOf(uid),
+      hostId: nUid,
+      hostName: nameOf(nUid),
       topic,
       schedule: schedVal,
       srcType,
-      participants: [uid],
+      participants: [nUid],
       startedAt: Date.now()
     },
-    ...liveRooms.filter(r => r.hostId !== uid)
+    ...liveRooms.filter(r => normId(r.hostId) !== nUid)
   ];
-  activeLiveRoomHost = uid;
+  activeLiveRoomHost = nUid;
   saveLocalState();
 
   try {
@@ -1715,17 +1657,11 @@ $('startLiveBtn').onclick = async () => {
     $('liveCam').style.display = 'none';
   }
 
-  liveMessages.push({
-    id: 'lm_' + Date.now(),
-    sender: 'מערכת',
-    text: '🔴 ' + nameOf(uid) + ' פתח שידור חי: "' + topic + '"',
-    createdAt: Date.now()
-  });
-  saveLocalState();
-  renderLiveHub();
+  refresh();
 };
 
 $('stopLiveBtn').onclick = () => {
+  const nUid = normId(uid);
   if (liveStream) {
     liveStream.getTracks().forEach(t => t.stop());
     liveStream = null;
@@ -1733,48 +1669,35 @@ $('stopLiveBtn').onclick = () => {
   const v = $('liveCam');
   v.srcObject = null;
   v.style.display = 'none';
-  if (activeLiveRoomHost === uid) {
-    liveRooms = liveRooms.filter(r => r.hostId !== uid);
+  if (normId(activeLiveRoomHost) === nUid) {
+    liveRooms = liveRooms.filter(r => normId(r.hostId) !== nUid);
   }
   activeLiveRoomHost = null;
   saveLocalState();
-  renderLiveHub();
+  refresh();
 };
 
 $('inviteUserBtn').onclick = () => {
   const sel = $('inviteUserSelect');
-  const targetUser = sel ? sel.value : '';
+  const targetUser = normId(sel ? sel.value : '');
   if (!targetUser || !activeLiveRoomHost) return;
-  const room = liveRooms.find(r => r.hostId === activeLiveRoomHost);
+  const room = liveRooms.find(r => normId(r.hostId) === normId(activeLiveRoomHost));
   if (!room) return;
-  room.participants = room.participants || [room.hostId];
+  room.participants = (room.participants || [normId(room.hostId)]).map(normId);
   if (!room.participants.includes(targetUser)) {
     room.participants.push(targetUser);
-    liveMessages.push({
-      id: 'lm_' + Date.now(),
-      sender: 'מערכת',
-      text: '✨ ' + nameOf(targetUser) + ' הצטרף לשידור החי!',
-      createdAt: Date.now()
-    });
     saveLocalState();
     renderLiveHub();
   }
 };
 
-$('liveMsgSend').onclick = () => {
-  const txt = ($('liveMsgIn').value || '').trim();
-  if (!txt) return;
-  $('liveMsgIn').value = '';
-  liveMessages.push({ id: 'lm_' + Date.now(), sender: nameOf(uid), text: txt, createdAt: Date.now() });
-  saveLocalState();
-  renderLiveHub();
-};
-
 function renderLiveHub() {
-  const currentRoom = liveRooms.find(r => r.hostId === activeLiveRoomHost) || liveRooms.find(r => r.hostId === uid);
+  const nUid = normId(uid);
+  const currentRoom = liveRooms.find(r => normId(r.hostId) === normId(activeLiveRoomHost)) || liveRooms.find(r => normId(r.hostId) === nUid);
+
   if (currentRoom) {
-    activeLiveRoomHost = currentRoom.hostId;
-    const isHost = currentRoom.hostId === uid;
+    activeLiveRoomHost = normId(currentRoom.hostId);
+    const isHost = normId(currentRoom.hostId) === nUid;
     const timeLabel = currentRoom.schedule ? (' · 🕒 ' + currentRoom.schedule.replace('T', ' ')) : '';
     $('liveTitle').textContent = (isHost ? '🔴 אתה משדר בלייב: ' : '🔴 צופה בלייב: ') + currentRoom.topic;
     $('liveSub').textContent = 'מארח: ' + (currentRoom.hostName || nameOf(currentRoom.hostId)) + timeLabel;
@@ -1784,7 +1707,7 @@ function renderLiveHub() {
     $('stopLiveBtn').textContent = isHost ? 'סיים לייב' : 'צא מהלייב';
     $('liveActiveControls').style.display = 'flex';
 
-    const parts = currentRoom.participants || [currentRoom.hostId];
+    const parts = (currentRoom.participants || [normId(currentRoom.hostId)]).map(normId);
     $('liveViewersCount').textContent = String(parts.length);
     const pList = $('liveParticipantsList');
     pList.textContent = '';
@@ -1795,7 +1718,7 @@ function renderLiveHub() {
 
     const invSel = $('inviteUserSelect');
     invSel.textContent = '';
-    const candidates = knownUserIds().filter(id => !parts.includes(id));
+    const candidates = knownUserIds().filter(id => !parts.includes(normId(id)));
     if (!candidates.length) {
       const op = el('option', '', 'אין משתמשים נוספים להוספה');
       op.value = '';
@@ -1805,7 +1728,7 @@ function renderLiveHub() {
       $('inviteUserBtn').disabled = false;
       candidates.forEach(cid => {
         const op = el('option', '', nameOf(cid));
-        op.value = cid;
+        op.value = normId(cid);
         invSel.appendChild(op);
       });
     }
@@ -1818,17 +1741,6 @@ function renderLiveHub() {
     $('liveActiveControls').style.display = 'none';
   }
 
-  const chat = $('liveChat');
-  chat.textContent = '';
-  if (!liveMessages.length) {
-    chat.appendChild(el('small', '', 'אין עדיין הודעות בצ׳אט הלייב — היכנס וכתוב הודעה!'));
-  } else {
-    liveMessages.slice(-30).forEach(m => {
-      chat.appendChild(el('div', 'msg them', m.sender + ': ' + m.text));
-    });
-    chat.scrollTop = chat.scrollHeight;
-  }
-
   const roomsBox = $('liveRoomsList');
   roomsBox.textContent = '';
   if (!liveRooms.length) {
@@ -1836,24 +1748,19 @@ function renderLiveHub() {
   } else {
     roomsBox.appendChild(el('b', '', '🔴 שידורים פעילים עכשיו (' + liveRooms.length + ')'));
     liveRooms.forEach(r => {
+      const rHost = normId(r.hostId);
       const row = el('div', 'u');
       const timeLabel = r.schedule ? (' · 🕒 ' + r.schedule.replace('T', ' ')) : '';
       const countLabel = ' · 👥 ' + ((r.participants && r.participants.length) || 1);
       row.append(
-        avatar(r.hostId, 34),
-        el('div', 'grow', r.topic + ' (' + (r.hostName || nameOf(r.hostId)) + timeLabel + countLabel + ')'),
-        btn(activeLiveRoomHost === r.hostId ? 'בתוך הלייב ✓' : 'היכנס ללייב', 's', () => {
-          r.participants = r.participants || [r.hostId];
-          if (!r.participants.includes(uid)) {
-            r.participants.push(uid);
-            liveMessages.push({
-              id: 'lm_' + Date.now(),
-              sender: 'מערכת',
-              text: '👋 ' + nameOf(uid) + ' נכנס לשידור החי!',
-              createdAt: Date.now()
-            });
+        avatar(rHost, 34),
+        el('div', 'grow', r.topic + ' (' + (r.hostName || nameOf(rHost)) + timeLabel + countLabel + ')'),
+        btn(normId(activeLiveRoomHost) === rHost ? 'בתוך הלייב ✓' : 'היכנס ללייב', 's', () => {
+          r.participants = (r.participants || [rHost]).map(normId);
+          if (!r.participants.includes(nUid)) {
+            r.participants.push(nUid);
           }
-          activeLiveRoomHost = r.hostId;
+          activeLiveRoomHost = rHost;
           saveLocalState();
           renderLiveHub();
         })
@@ -1879,16 +1786,17 @@ function renderSavedAccounts() {
   }
   wrap.style.display = 'flex';
   savedAccounts.forEach(acc => {
+    const accUid = normId(acc.uid);
     const row = el('div', 'u');
     const av = el('span', 'av', EMO[acc.avatar] || '👽');
     av.style.cssText = 'width:32px;height:32px;font-size:1.1rem;background:' + (acc.avatar === 'bird' ? 'linear-gradient(135deg,#fe2c55,#ffb300)' : 'linear-gradient(135deg,#25f4ee,#6b2cff)');
     const info = el('div', 'grow');
     info.append(
-      el('div', '', acc.name + (acc.uid === uid ? ' (מחובר כעת)' : '')),
+      el('div', '', acc.name + (accUid === normId(uid) ? ' (מחובר כעת)' : '')),
       el('small', '', acc.device === 'desktop' ? '💻 מחשב' : '📱 טלפון')
     );
     row.append(av, info, btn('התחבר', 's', () => {
-      uid = acc.uid;
+      uid = accUid;
       localStorage.setItem('litlog_uid', uid);
       profs[uid] = { name: acc.name, bio: acc.bio || '', avatar: acc.avatar || 'alien' };
       applyDeviceMode(acc.device || 'mobile');
@@ -1903,7 +1811,8 @@ function renderSavedAccounts() {
 }
 
 function openProfile(first) {
-  const p = profs[uid] || {};
+  const nUid = normId(uid);
+  const p = profs[nUid] || {};
   applyDeviceMode(devicePick);
   setPick(p.avatar || 'alien');
   $('pn').value = p.name || '';
@@ -1919,12 +1828,13 @@ $('pcancel').onclick = () => $('pm').classList.remove('open');
 $('psave').onclick = () => {
   const n = $('pn').value.trim();
   if (!n) { $('perr').textContent = 'בחר כינוי'; return; }
+  const nUid = normId(uid);
   const bioVal = $('pb').value.trim();
-  profs[uid] = { name: n, bio: bioVal, avatar: pick };
+  profs[nUid] = { name: n, bio: bioVal, avatar: pick };
 
   if ($('saveUserCheck') && $('saveUserCheck').checked) {
-    const idx = savedAccounts.findIndex(a => a.uid === uid);
-    const entry = { uid, name: n, bio: bioVal, avatar: pick, device: devicePick };
+    const idx = savedAccounts.findIndex(a => normId(a.uid) === nUid);
+    const entry = { uid: nUid, name: n, bio: bioVal, avatar: pick, device: devicePick };
     if (idx >= 0) savedAccounts[idx] = entry;
     else savedAccounts.unshift(entry);
     saveSavedAccounts();
