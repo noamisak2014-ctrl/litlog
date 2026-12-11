@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Litlog</title>
+<meta name="claude:search" content="Litlog היא רשת חברתית בעברית בסגנון טיקטוק. פיד FOR YOU ופיד עוקבים, סרטונים עד 30 שניות, ערוצים ועוקבים, בקשות חברות, אמונה בתוכן של אחרים, תגובות עם אימוג׳ים, ובחירה להיות חייזר או ציפור.">
+<style>
+:root{--bg:#050507;--card:#15151f;--text:#fff;--muted:#9b9bb0;--cy:#25f4ee;--rd:#fe2c55;--line:#272735;--sheet:#14141c}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#f4f4f8;--card:#fff;--text:#111;--muted:#666680;--line:#dcdce6;--sheet:#fff}}
+:root[data-theme="light"]{--bg:#f4f4f8;--card:#fff;--text:#111;--muted:#666680;--line:#dcdce6;--sheet:#fff}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+.app{height:100%;max-width:480px;margin:0 auto;display:flex;flex-direction:column;position:relative;overflow:hidden}
+header{display:flex;align-items:center;justify-content:space-between;padding:8px 12px 0}
+.logo{font:900 1.8rem "Segoe UI",Arial,sans-serif;letter-spacing:-1.5px;color:#fff;text-shadow:2px 2px 0 var(--rd),-2px -2px 0 var(--cy);direction:ltr;unicode-bidi:isolate}
+.hr{display:flex;gap:10px;align-items:center}
+.ib{position:relative;border:0;background:var(--card);color:var(--text);width:38px;height:38px;border-radius:50%;font-size:1.15rem;cursor:pointer;border:1px solid var(--line)}
+.bdg{position:absolute;top:-4px;inset-inline-start:-4px;background:var(--rd);color:#fff;border-radius:10px;font-size:.7rem;padding:1px 6px;font-weight:800}
+.plus{border:0;width:46px;height:32px;border-radius:9px;background:#fff;color:#000;font-size:1.4rem;font-weight:800;cursor:pointer;box-shadow:-3px 0 0 var(--cy),3px 0 0 var(--rd)}
+.avbtn{border:0;padding:0;background:none;cursor:pointer}
+.av{border-radius:50%;display:flex;align-items:center;justify-content:center;flex:none;border:2px solid #fff}
+.tabs{display:flex;justify-content:center;gap:26px;padding:6px 0 8px;border-bottom:1px solid var(--line)}
+.tab{background:none;border:0;color:var(--muted);font:800 .95rem system-ui;letter-spacing:.5px;cursor:pointer;padding:4px 2px;border-bottom:3px solid transparent;direction:ltr}
+.tab.on{color:var(--text);border-image:linear-gradient(90deg,var(--cy),var(--rd)) 1}
+.chip{display:none;margin:6px auto 0;background:var(--card);border:1px solid var(--cy);border-radius:16px;padding:4px 12px;font-size:.85rem;cursor:pointer;color:var(--text)}
+.btn{border:0;border-radius:12px;padding:10px 16px;background:var(--rd);color:#fff;font-weight:800;cursor:pointer;font-size:.95rem;box-shadow:-3px 0 0 var(--cy)}
+.btn.s{padding:6px 12px;font-size:.82rem;box-shadow:-2px 0 0 var(--cy)}
+.btn.g{background:var(--card);color:var(--text);box-shadow:none;border:1px solid var(--line)}
+.btn:disabled{opacity:.55}
+#feed{flex:1;overflow-y:auto;scroll-snap-type:y mandatory}
+.post{height:100%;scroll-snap-align:start;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#000;color:#fff}
+.post video,.post img{width:100%;height:100%;object-fit:contain}
+.post .bg{position:absolute;inset:0}
+.post .txt{position:relative;padding:28px;font-size:1.6rem;font-weight:800;text-align:center;overflow-wrap:anywhere}
+.info{position:absolute;bottom:0;inset-inline:0;padding:60px 14px 18px;background:linear-gradient(transparent,rgba(0,0,0,.85));padding-inline-end:76px}
+.who{display:flex;align-items:center;gap:8px;font-weight:800;margin-bottom:6px;cursor:pointer}
+.by{font-size:.8rem;color:var(--cy);margin-bottom:4px}
+.acts{position:absolute;bottom:22px;inset-inline-end:10px;display:flex;flex-direction:column;gap:4px;align-items:center}
+.act{background:rgba(255,255,255,.14);backdrop-filter:blur(6px);border:0;border-radius:50%;width:46px;height:46px;color:#fff;font-size:1.2rem;cursor:pointer}
+.act.on{background:var(--rd);box-shadow:-2px 0 0 var(--cy)}
+.n{font-size:.78rem;margin-bottom:6px;text-shadow:0 1px 3px #000}
+.empty{padding:50px 20px;text-align:center;color:var(--muted)}
+.sheet{position:absolute;inset-inline:0;bottom:0;max-height:82%;background:var(--sheet);border-top:2px solid var(--cy);border-radius:20px 20px 0 0;padding:16px;display:none;flex-direction:column;gap:10px;z-index:5;box-shadow:0 -10px 40px rgba(0,0,0,.5);overflow-y:auto}
+.sheet.open{display:flex}
+.sheet h3{margin:0;display:flex;justify-content:space-between;align-items:center}
+.x{background:none;border:0;font-size:1.2rem;color:var(--muted);cursor:pointer}
+.list{display:flex;flex-direction:column;gap:10px}
+.c,.u{display:flex;gap:8px;align-items:center}
+.c{align-items:flex-start}.grow{flex:1;min-width:0}
+small{color:var(--muted)}
+.rx{display:flex;gap:4px;flex-wrap:wrap;margin-top:4px}
+.rb{border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:12px;padding:2px 7px;font-size:.85rem;cursor:pointer}
+.rb.on{border-color:var(--rd);background:rgba(254,44,85,.2)}
+.tag{background:linear-gradient(135deg,var(--cy),var(--rd));color:#000;border-radius:8px;font-size:.7rem;padding:1px 6px;font-weight:800;margin-inline-start:4px}
+input[type=text],textarea,input[type=file]{width:100%;padding:11px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--text);font:inherit}
+.row{display:flex;gap:8px;align-items:center}.row input{flex:1}
+.err{color:var(--rd);font-size:.85rem;min-height:1em}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:8px;align-items:center;text-align:center}
+.ob{position:absolute;inset:0;z-index:9;background:radial-gradient(circle at 20% 10%,rgba(37,244,238,.28),transparent 50%),radial-gradient(circle at 80% 90%,rgba(254,44,85,.28),transparent 50%),var(--bg);display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center;overflow-y:auto}
+.ob.open{display:flex}
+.ob .logo{font-size:3.4rem}
+.pick{display:flex;gap:14px;width:100%}
+.opt{flex:1;border:2px solid var(--line);background:var(--card);border-radius:20px;padding:18px 8px;cursor:pointer;color:var(--text);font:inherit;font-weight:800;display:flex;flex-direction:column;align-items:center;gap:8px}
+.opt .av{width:84px;height:84px;font-size:2.8rem}
+.opt.sel{border-color:var(--cy);box-shadow:-4px 0 0 var(--cy),4px 0 0 var(--rd)}
+.ob input,.ob textarea{max-width:340px}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+<span class="logo">Litlog</span>
+<div class="hr"><claude-share style="--claude-height:38px;--claude-radius:19px"></claude-share><button class="ib" id="pplBtn" aria-label="אנשים">👥</button><button class="plus" id="newBtn" aria-label="העלאה">+</button><button class="avbtn" id="meBtn" aria-label="הפרופיל שלי"></button></div>
+</header>
+<div class="tabs"><button class="tab on" data-t="foryou">FOR YOU</button><button class="tab" data-t="following">FOLLOWING</button></div>
+<button class="chip" id="chip"></button>
+<div id="feed"><div class="empty" id="status">טוען...</div></div>
+
+<div class="sheet" id="cs">
+<h3><span id="ct">תגובות</span><button class="x" data-close>✕</button></h3>
+<div class="list" id="clist"></div>
+<div class="row" id="emrow" style="flex-wrap:wrap"></div>
+<div class="row"><input type="text" id="cin" placeholder="כתוב תגובה..." maxlength="200"><button class="btn s" id="csend">שלח</button></div>
+</div>
+
+<div class="sheet" id="ns">
+<h3><span id="nt">פוסט חדש</span><button class="x" data-close>✕</button></h3>
+<input type="file" id="file" accept="image/*,video/*">
+<small id="nh">סרטונים עד 30 שניות</small>
+<textarea id="cap" rows="3" maxlength="300" placeholder="מה תרצה לשתף?"></textarea>
+<div class="err" id="nerr"></div>
+<button class="btn" id="pub">פרסם</button>
+</div>
+
+<div class="sheet" id="ps">
+<h3><span>אנשים ב-Litlog</span><button class="x" data-close>✕</button></h3>
+<div class="list" id="plist"></div>
+</div>
+
+<div class="sheet" id="us">
+<h3><span id="ut">פרופיל</span><button class="x" data-close>✕</button></h3>
+<div class="card" id="ucard"></div>
+<div id="uform"></div>
+</div>
+
+<div class="ob" id="pm">
+<span class="logo">Litlog</span>
+<h2 id="pt" style="margin:0">מי אתה?</h2>
+<div class="pick">
+<button class="opt" data-a="alien"><span class="av" style="background:linear-gradient(135deg,#25f4ee,#6b2cff)">👽</span>חייזר</button>
+<button class="opt" data-a="bird"><span class="av" style="background:linear-gradient(135deg,#fe2c55,#ffb300)">🐦</span>ציפור</button>
+</div>
+<input type="text" id="pn" placeholder="כינוי" maxlength="20">
+<textarea id="pb" rows="2" placeholder="קצת עליך (לא חובה)" maxlength="80"></textarea>
+<div class="err" id="perr"></div>
+<div class="row"><button class="btn" id="psave">בוא נתחיל</button><button class="btn g" id="pcancel" style="display:none">ביטול</button></div>
+</div>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const EMO={alien:'👽',bird:'🐦'},EM=['❤️','😂','😮','🔥','👏','🙏'],MAXV=30;
+let db,assets,uid=null,posts=[],likes=[],comments=[],believes=[],creacts=[],follows=[],friends=[],profs={},chans={};
+let openPost=null,editing=null,ready=false,loaded=false,pick='alien',tab='foryou',chan=null,lastKey='';
+const hue=s=>{let h=0;for(const c of String(s))h=(h*31+c.charCodeAt(0))%360;return h};
+function el(t,cls,txt){const e=document.createElement(t);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
+function btn(txt,cls,fn){const b=el('button','btn '+cls,txt);b.onclick=fn;return b}
+function avatar(id,size){
+  const p=profs[id]||{};
+  const a=el('span','av',EMO[p.avatar]||'🙂');
+  a.style.cssText='width:'+size+'px;height:'+size+'px;font-size:'+(size*.55)+'px;background:'+(p.avatar==='bird'?'linear-gradient(135deg,#fe2c55,#ffb300)':'linear-gradient(135deg,#25f4ee,#6b2cff)');
+  return a;
+}
+const nameOf=id=>(profs[id]&&profs[id].name)||(id===uid?'אני':'משתמש');
+const sheets=['cs','ns','ps','us'];
+function openSheet(id){sheets.forEach(s=>$(s).classList.toggle('open',s===id));if(id!=='cs')openPost=null}
+document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>openSheet(null));
+
+async function init(){
+  const t=setTimeout(()=>{if(!ready)$('status').textContent='לא הצלחנו להתחבר. נסה לרענן את הדף.'},10000);
+  try{
+    if(!window.claude)throw 0;
+    const user=await claude.use('user');
+    [db,assets]=await Promise.all([claude.use('db'),claude.use('assets')]);
+    if(!db)throw 0;
+    if(user){const me=await user.me();uid=me.id}
+  }catch(e){$('status').textContent='כדי להשתמש ב-Litlog צריך להיכנס לחשבון Claude.';return}
+  if(!uid)uid='anon';
+  ready=true;clearTimeout(t);
+  const sub=(c,fn,q)=>(q||db.collection(c)).onSnapshot(s=>fn(s.docs),()=>{});
+  sub('profiles',ds=>{profs={};ds.forEach(d=>profs[d.id]=d.data());if(!loaded){loaded=true;if(!profs[uid])openProfile(true)}drawMe();refresh()});
+  sub('channels',ds=>{chans={};ds.forEach(d=>chans[d.id]=d.data());refresh()});
+  sub('follows',ds=>{follows=ds.map(d=>d.data());refresh()});
+  sub('friends',ds=>{friends=ds.map(d=>({id:d.id,...d.data()}));refresh()});
+  sub('believes',ds=>{believes=ds.map(d=>d.data());refresh()});
+  sub('creacts',ds=>{creacts=ds.map(d=>d.data());renderComments()});
+  sub('likes',ds=>{likes=ds.map(d=>d.data());updateCounts()});
+  sub('comments',ds=>{comments=ds.map(d=>({id:d.id,...d.data()}));updateCounts();renderComments()},db.collection('comments').orderBy('createdAt','asc'));
+  sub('posts',ds=>{posts=ds.map(d=>({id:d.id,...d.data()}));refresh()},db.collection('posts').orderBy('createdAt','desc').limit(60));
+}
+function refresh(){renderFeed();updateCounts();drawBadge();if($('ps').classList.contains('open'))renderPeople();if($('us').classList.contains('open')&&viewUser)showUser(viewUser,true)}
+function drawMe(){const b=$('meBtn');b.textContent='';b.appendChild(avatar(uid,36))}
+const followingSet=()=>new Set(follows.filter(f=>f.from===uid).map(f=>f.to));
+const fstate=x=>{const f=friends.find(f=>(f.from===uid&&f.to===x)||(f.from===x&&f.to===uid));return f?(f.status==='accepted'?'friends':f.from===uid?'sent':'recv'):'none'};
+function drawBadge(){
+  const n=friends.filter(f=>f.to===uid&&f.status==='pending').length,b=$('pplBtn');
+  b.querySelector('.bdg')?.remove();if(n){b.appendChild(el('span','bdg',n))}
+}
+
+function items(){
+  if(chan)return posts.filter(p=>p.authorId===chan).map(p=>({p}))
+    .concat(believes.filter(b=>b.uid===chan).map(b=>({p:posts.find(p=>p.id===b.postId),by:chan})).filter(i=>i.p));
+  if(tab==='following'){
+    const F=followingSet(),out=[],seen=new Set();
+    posts.forEach(p=>{if(F.has(p.authorId)){out.push({p});seen.add(p.id)}});
+    believes.filter(b=>F.has(b.uid)).forEach(b=>{const p=posts.find(p=>p.id===b.postId);if(p&&!seen.has(p.id)){out.push({p,by:b.uid});seen.add(p.id)}});
+    return out;
+  }
+  return posts.map(p=>({p}));
+}
+function renderFeed(){
+  const list=items();
+  const key=tab+'|'+chan+'|'+JSON.stringify(list.map(i=>[i.p.id,i.p.caption,i.by,nameOf(i.p.authorId),(profs[i.p.authorId]||{}).avatar,nameOf(i.by)]))+uid;
+  if(key===lastKey)return;lastKey=key;
+  $('chip').style.display=chan?'block':'none';if(chan)$('chip').textContent='ערוץ: '+nameOf(chan)+' ✕';
+  const feed=$('feed');feed.textContent='';
+  if(!list.length){feed.appendChild(el('div','empty',chan?'אין עדיין תכנים בערוץ הזה':tab==='following'?'עוד אין כאן כלום. עקוב אחרי ערוצים דרך כפתור 👥':'עדיין אין פוסטים. היה הראשון להעלות!'));return}
+  list.forEach(({p,by})=>{
+    const c=el('div','post');
+    if(p.mediaId){
+      const src='/_blob/'+p.mediaId;
+      if(p.mediaType==='video'){const v=el('video');v.src=src;v.muted=true;v.loop=true;v.playsInline=true;v.onclick=()=>v.paused?v.play():v.pause();c.appendChild(v)}
+      else{const i=el('img');i.src=src;i.alt='';c.appendChild(i)}
+    }else{
+      const bg=el('div','bg'),h=hue(p.id);bg.style.background='linear-gradient(135deg,hsl('+h+',75%,42%),hsl('+((h+70)%360)+',75%,35%))';c.appendChild(bg);
+      c.appendChild(el('div','txt',p.caption||''));
+    }
+    const info=el('div','info');
+    if(by)info.appendChild(el('div','by','🙏 '+nameOf(by)+' מאמין בתוכן הזה'));
+    const w=el('div','who');w.append(avatar(p.authorId,30),el('span','',nameOf(p.authorId)+(chans[p.authorId]?' 📺':'')));w.onclick=()=>showUser(p.authorId);info.appendChild(w);
+    if(p.mediaId&&p.caption)info.appendChild(el('span','',p.caption));
+    c.appendChild(info);
+    const a=el('div','acts');
+    const mk=(ic,attr,fn,nk)=>{const b=el('button','act',ic);b.dataset[attr]=p.id;b.onclick=fn;const n=el('div','n','0');n.dataset[nk]=p.id;a.append(b,n)};
+    mk('♥','like',()=>toggle('likes',p.id,'postId'),'ln');
+    mk('💬','cm',()=>showComments(p.id),'cn');
+    mk('🙏','bel',()=>toggle('believes',p.id,'postId'),'bn');
+    if(p.authorId===uid){
+      const e=el('button','act','✏️');e.onclick=()=>editPost(p);
+      const d=el('button','act','🗑');d.onclick=()=>db.doc('posts/'+p.id).delete().catch(()=>{});
+      a.append(e,d);
+    }
+    c.appendChild(a);feed.appendChild(c);
+  });
+  observe();
+}
+function updateCounts(){
+  const q=(s,f)=>document.querySelectorAll(s).forEach(f);
+  q('[data-ln]',n=>n.textContent=likes.filter(l=>l.postId===n.dataset.ln).length);
+  q('[data-cn]',n=>n.textContent=comments.filter(c=>c.postId===n.dataset.cn).length);
+  q('[data-bn]',n=>n.textContent=believes.filter(b=>b.postId===n.dataset.bn).length);
+  q('[data-like]',b=>b.classList.toggle('on',likes.some(l=>l.postId===b.dataset.like&&l.uid===uid)));
+  q('[data-bel]',b=>b.classList.toggle('on',believes.some(l=>l.postId===b.dataset.bel&&l.uid===uid)));
+}
+let io;
+function observe(){
+  if(io)io.disconnect();
+  io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target.querySelector('video');if(!v)return;if(e.isIntersecting)v.play().catch(()=>{});else v.pause()}),{root:$('feed'),threshold:.6});
+  document.querySelectorAll('.post').forEach(p=>io.observe(p));
+}
+async function toggle(col,pid,key){
+  const arr=col==='likes'?likes:believes,ref=db.doc(col+'/'+pid+'_'+uid);
+  try{if(arr.some(l=>l.postId===pid&&l.uid===uid))await ref.delete();else await ref.set({[key]:pid,uid,createdAt:Date.now()})}catch(e){}
+}
+document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{tab=t.dataset.t;chan=null;document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x===t));renderFeed()});
+$('chip').onclick=()=>{chan=null;renderFeed()};
+
+function showComments(pid){openPost=pid;openSheet('cs');openPost=pid;renderComments()}
+function renderComments(){
+  if(!openPost)return;
+  const box=$('clist');box.textContent='';
+  const bl=new Set(believes.filter(b=>b.postId===openPost).map(b=>b.uid));
+  $('ct').textContent='תגובות · 🙏 '+bl.size+' מאמינים';
+  const list=comments.filter(c=>c.postId===openPost);
+  if(!list.length)box.appendChild(el('div','empty','אין תגובות עדיין'));
+  list.forEach(c=>{
+    const d=el('div','c');d.appendChild(avatar(c.authorId,32));
+    const b=el('div','grow'),h=el('small','',nameOf(c.authorId));if(bl.has(c.authorId))h.appendChild(el('span','tag','🙏 מאמין'));
+    b.append(h,el('div','',c.text));
+    const rx=el('div','rx');
+    EM.forEach(e=>{
+      const all=creacts.filter(r=>r.cid===c.id&&r.emoji===e),mine=all.some(r=>r.uid===uid);
+      const rb=el('button','rb'+(mine?' on':''),e+(all.length?' '+all.length:''));
+      rb.onclick=async()=>{const ref=db.doc('creacts/'+c.id+'_'+uid);try{if(mine)await ref.delete();else await ref.set({cid:c.id,uid,emoji:e})}catch(x){}};
+      rx.appendChild(rb);
+    });
+    b.appendChild(rx);d.appendChild(b);box.appendChild(d);
+  });
+}
+$('emrow').append(...EM.map(e=>{const b=el('button','rb',e);b.onclick=()=>{$('cin').value+=e;$('cin').focus()};return b}));
+$('csend').onclick=async()=>{
+  const t=$('cin').value.trim();if(!t||!openPost)return;$('cin').value='';
+  try{await db.collection('comments').add({postId:openPost,authorId:uid,text:t,createdAt:Date.now()})}catch(e){}
+};
+
+function openNew(){editing=null;$('nt').textContent='פוסט חדש';$('file').style.display='';$('nh').style.display='';$('cap').value='';$('file').value='';$('pub').textContent='פרסם';$('nerr').textContent='';openSheet('ns')}
+function editPost(p){editing=p.id;$('nt').textContent='עריכת פוסט';$('file').style.display='none';$('nh').style.display='none';$('cap').value=p.caption||'';$('pub').textContent='שמור שינויים';$('nerr').textContent='';openSheet('ns')}
+$('newBtn').onclick=()=>{if(ready)openNew()};
+function vidDur(f){return new Promise(r=>{const v=document.createElement('video');v.preload='metadata';v.onloadedmetadata=()=>{URL.revokeObjectURL(v.src);r(v.duration)};v.onerror=()=>r(0);v.src=URL.createObjectURL(f)})}
+async function checkFile(){
+  const f=$('file').files[0];$('nerr').textContent='';
+  if(f&&f.type.startsWith('video')){const d=await vidDur(f);if(d>MAXV+.5){$('nerr').textContent='הסרטון ארוך מדי ('+Math.round(d)+' שניות). המקסימום הוא '+MAXV+' שניות.';$('file').value='';return false}}
+  return true;
+}
+$('file').onchange=checkFile;
+$('pub').onclick=async()=>{
+  const cap=$('cap').value.trim(),err=$('nerr');err.textContent='';
+  $('pub').disabled=true;
+  try{
+    if(editing){await db.doc('posts/'+editing).update({caption:cap,editedAt:Date.now()})}
+    else{
+      if(!(await checkFile())){$('pub').disabled=false;return}
+      const f=$('file').files[0];
+      if(!f&&!cap){err.textContent='הוסף קובץ או טקסט';$('pub').disabled=false;return}
+      const data={authorId:uid,caption:cap,createdAt:Date.now()};
+      if(f){
+        if(!assets){err.textContent='העלאת קבצים לא זמינה כרגע. אפשר לפרסם טקסט בלבד.';$('pub').disabled=false;return}
+        const r=await assets.upload(f);data.mediaId=r.id;data.mediaType=f.type.startsWith('video')?'video':'image';
+      }
+      await db.collection('posts').add(data);
+    }
+    openSheet(null);
+  }catch(e){err.textContent=(e&&e.message)||'הפעולה נכשלה'}
+  $('pub').disabled=false;
+};
+
+function friendBtn(x){
+  const s=fstate(x),f=friends.find(f=>(f.from===uid&&f.to===x)||(f.from===x&&f.to===uid));
+  if(s==='none')return btn('➕ חבר','s',()=>db.doc('friends/'+uid+'_'+x).set({from:uid,to:x,status:'pending'}).catch(()=>{}));
+  if(s==='sent'){const b=btn('נשלחה בקשה','s g',()=>{});b.disabled=true;return b}
+  if(s==='recv')return btn('אשר חברות','s',()=>db.doc('friends/'+f.id).update({status:'accepted'}).catch(()=>{}));
+  return btn('חברים ✓','s g',()=>db.doc('friends/'+f.id).delete().catch(()=>{}));
+}
+function followBtn(x){
+  const on=followingSet().has(x);
+  return btn(on?'עוקב ✓':'עקוב','s'+(on?' g':''),()=>{const r=db.doc('follows/'+uid+'_'+x);(on?r.delete():r.set({from:uid,to:x})).catch(()=>{})});
+}
+function renderPeople(){
+  const box=$('plist');box.textContent='';
+  const reqs=friends.filter(f=>f.to===uid&&f.status==='pending');
+  if(reqs.length){box.appendChild(el('b','','בקשות חברות'));reqs.forEach(r=>{
+    const u=el('div','u');u.append(avatar(r.from,36),el('span','grow',nameOf(r.from)),btn('אשר','s',()=>db.doc('friends/'+r.id).update({status:'accepted'}).catch(()=>{})),btn('דחה','s g',()=>db.doc('friends/'+r.id).delete().catch(()=>{})));box.appendChild(u)})}
+  box.appendChild(el('b','','כל המשתמשים'));
+  const ids=Object.keys(profs).filter(i=>i!==uid);
+  if(!ids.length)box.appendChild(el('div','empty','אין עוד משתמשים. שתף את הדף כדי שחברים יצטרפו.'));
+  ids.forEach(i=>{
+    const u=el('div','u'),n=el('span','grow',nameOf(i)+(chans[i]?' 📺':''));n.style.cursor='pointer';n.onclick=()=>showUser(i);
+    u.append(avatar(i,36),n);if(chans[i])u.appendChild(followBtn(i));u.appendChild(friendBtn(i));box.appendChild(u);
+  });
+}
+$('pplBtn').onclick=()=>{if(ready){renderPeople();openSheet('ps')}};
+
+let viewUser=null;
+function showUser(x,silent){
+  viewUser=x;const p=profs[x]||{},ch=chans[x],card=$('ucard'),form=$('uform');
+  card.textContent='';form.textContent='';
+  $('ut').textContent=x===uid?'הפרופיל שלי':'פרופיל';
+  card.append(avatar(x,72),el('b','',nameOf(x)));
+  if(p.bio)card.appendChild(el('small','',p.bio));
+  if(ch){card.appendChild(el('div','','📺 '+ch.name));if(ch.desc)card.appendChild(el('small','',ch.desc));
+    card.appendChild(el('small','',follows.filter(f=>f.to===x).length+' עוקבים'));
+    card.appendChild(btn('צפה בערוץ','s',()=>{chan=x;tab='foryou';document.querySelectorAll('.tab').forEach(t=>t.classList.remove('on'));openSheet(null);renderFeed()}))}
+  if(x===uid){
+    card.appendChild(btn('ערוך פרופיל','s g',()=>openProfile(false)));
+    const n=el('input'),d=el('input');n.type=d.type='text';n.placeholder='שם הערוץ';d.placeholder='על מה הערוץ?';n.maxLength=30;d.maxLength=80;n.value=ch?ch.name:'';d.value=ch?(ch.desc||''):'';
+    form.append(el('b','',ch?'עריכת הערוץ':'פתיחת ערוץ'),n,d,btn(ch?'שמור ערוץ':'פתח ערוץ','',()=>{if(n.value.trim())db.doc('channels/'+uid).set({name:n.value.trim(),desc:d.value.trim()}).catch(()=>{})}));
+    form.style.cssText='display:flex;flex-direction:column;gap:8px';
+  }else{const r=el('div','row');if(ch)r.appendChild(followBtn(x));r.appendChild(friendBtn(x));card.appendChild(r)}
+  if(!silent)openSheet('us');
+}
+$('meBtn').onclick=()=>{if(ready)showUser(uid)};
+
+function setPick(a){pick=a;document.querySelectorAll('.opt').forEach(o=>o.classList.toggle('sel',o.dataset.a===a))}
+document.querySelectorAll('.opt').forEach(o=>o.onclick=()=>setPick(o.dataset.a));
+function openProfile(first){
+  const p=profs[uid]||{};
+  setPick(p.avatar||'alien');$('pn').value=p.name||'';$('pb').value=p.bio||'';$('perr').textContent='';
+  $('pt').textContent=first?'מי אתה?':'עריכת פרופיל';
+  $('psave').textContent=first?'בוא נתחיל':'שמור';
+  $('pcancel').style.display=first?'none':'';
+  $('pm').classList.add('open');
+}
+$('pcancel').onclick=()=>$('pm').classList.remove('open');
+$('psave').onclick=async()=>{
+  const n=$('pn').value.trim();
+  if(!n){$('perr').textContent='בחר כינוי';return}
+  try{await db.doc('profiles/'+uid).set({name:n,bio:$('pb').value.trim(),avatar:pick});$('pm').classList.remove('open')}
+  catch(e){$('perr').textContent='לא הצלחנו לשמור. ייתכן שחסרה לך הרשאה'}
+};
+init();
+</script>
+</body>
+</html>
