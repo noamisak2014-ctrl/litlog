@@ -7,34 +7,18 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 :root{
-  --bg:#06060a;
-  --card:#141422;
+  --bg:#06060b;
+  --card:#121220;
+  --card2:#19192c;
   --text:#ffffff;
-  --muted:#a1a1bd;
+  --muted:#a6a6c4;
   --cy:#25f4ee;
   --rd:#fe2c55;
   --pu:#8a4fff;
   --gold:#ffb800;
-  --line:#28283e;
-  --sheet:#12121e;
-}
-@media (prefers-color-scheme:light){
-  :root:not([data-theme="dark"]){
-    --bg:#f4f4fa;
-    --card:#ffffff;
-    --text:#111118;
-    --muted:#5f5f78;
-    --line:#dcdce8;
-    --sheet:#ffffff;
-  }
-}
-:root[data-theme="light"]{
-  --bg:#f4f4fa;
-  --card:#ffffff;
-  --text:#111118;
-  --muted:#5f5f78;
-  --line:#dcdce8;
-  --sheet:#ffffff;
+  --ok:#19d686;
+  --line:rgba(255,255,255,.11);
+  --sheet:#10101c;
 }
 :root{
   box-sizing:border-box;
@@ -45,9 +29,9 @@
 html,body{height:100%;margin:0}
 body{
   background:
-    radial-gradient(circle at 12% 8%, rgba(37,244,238,.16), transparent 42%),
-    radial-gradient(circle at 88% 92%, rgba(254,44,85,.18), transparent 45%),
-    radial-gradient(circle at 80% 18%, rgba(138,79,255,.14), transparent 40%),
+    radial-gradient(circle at 12% 8%, rgba(37,244,238,.18), transparent 42%),
+    radial-gradient(circle at 88% 92%, rgba(254,44,85,.2), transparent 45%),
+    radial-gradient(circle at 80% 18%, rgba(138,79,255,.16), transparent 40%),
     var(--bg);
   color:var(--text);
   font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
@@ -55,14 +39,14 @@ body{
 .app{
   height:100%;
   width:100%;
-  max-width:480px;
+  max-width:490px;
   margin:0 auto;
   display:flex;
   flex-direction:column;
   position:relative;
   overflow:hidden;
-  background:var(--bg);
-  box-shadow:0 0 50px rgba(0,0,0,.45);
+  background:linear-gradient(180deg, rgba(16,16,29,.98), rgba(7,7,13,.99));
+  box-shadow:0 0 60px rgba(0,0,0,.65), 0 0 0 1px var(--line);
 }
 @media (max-width:600px){
   .app{max-width:100%;box-shadow:none}
@@ -71,11 +55,11 @@ header{
   display:flex;
   align-items:center;
   justify-content:space-between;
-  padding:8px 12px 2px;
+  padding:10px 12px 4px;
   gap:6px;
 }
 .logo{
-  font:900 1.75rem "Segoe UI",Arial,sans-serif;
+  font:900 1.8rem "Segoe UI",Arial,sans-serif;
   letter-spacing:-1.5px;
   color:#fff;
   text-shadow:2px 2px 0 var(--rd),-2px -2px 0 var(--cy);
@@ -83,30 +67,30 @@ header{
   unicode-bidi:isolate;
   flex-shrink:0;
 }
-.hr{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.hr{display:flex;gap:7px;align-items:center;flex-wrap:wrap}
 .ib{
   position:relative;
   border:1px solid var(--line);
-  background:linear-gradient(145deg,var(--card),rgba(138,79,255,.12));
+  background:linear-gradient(145deg,var(--card2),rgba(138,79,255,.16));
   color:var(--text);
   width:36px;height:36px;
   border-radius:50%;
   font-size:1.05rem;
   cursor:pointer;
   display:flex;align-items:center;justify-content:center;
-  transition:transform .15s ease,border-color .2s;
+  transition:transform .15s ease,border-color .2s,box-shadow .2s;
 }
-.ib:hover{transform:translateY(-1px);border-color:var(--cy)}
+.ib:hover{transform:translateY(-1px);border-color:var(--cy);box-shadow:0 0 14px rgba(37,244,238,.25)}
 .live-pill{
   border:0;
   border-radius:999px;
-  padding:6px 10px;
+  padding:6px 11px;
   font-size:.76rem;
   font-weight:900;
   color:#fff;
   cursor:pointer;
   background:linear-gradient(90deg,var(--rd),#ff6a00);
-  box-shadow:0 0 12px rgba(254,44,85,.45);
+  box-shadow:0 0 16px rgba(254,44,85,.5);
   display:flex;align-items:center;gap:4px;
 }
 .bdg{
@@ -115,40 +99,82 @@ header{
   font-size:.68rem;padding:1px 5px;font-weight:900;
 }
 .plus{
-  border:0;width:44px;height:32px;border-radius:9px;
-  background:#fff;color:#000;font-size:1.35rem;font-weight:800;
+  border:0;width:44px;height:32px;border-radius:10px;
+  background:#fff;color:#000;font-size:1.35rem;font-weight:900;
   cursor:pointer;box-shadow:-3px 0 0 var(--cy),3px 0 0 var(--rd);
 }
 .avbtn{border:0;padding:0;background:none;cursor:pointer;flex-shrink:0}
 .av{
   border-radius:50%;display:flex;align-items:center;justify-content:center;
-  flex:none;border:2px solid #fff;overflow:hidden;
+  flex:none;border:2px solid rgba(255,255,255,.85);overflow:hidden;
+  box-shadow:0 2px 10px rgba(0,0,0,.35);
 }
 .tabs{
   display:flex;justify-content:center;gap:26px;
-  padding:6px 0 8px;border-bottom:1px solid var(--line);
+  padding:6px 0 6px;border-bottom:1px solid var(--line);
 }
 .tab{
   background:none;border:0;color:var(--muted);
   font:800 .95rem system-ui;letter-spacing:.5px;cursor:pointer;
-  padding:4px 2px;border-bottom:3px solid transparent;direction:ltr;
+  padding:4px 4px;border-bottom:3px solid transparent;direction:ltr;
+  transition:color .2s;
 }
-.tab.on{color:var(--text);border-image:linear-gradient(90deg,var(--cy),var(--rd)) 1}
+.tab.on{color:#fff;border-image:linear-gradient(90deg,var(--cy),var(--rd)) 1}
+.catbar{
+  display:flex;gap:6px;padding:7px 10px;overflow-x:auto;
+  border-bottom:1px solid var(--line);background:rgba(255,255,255,.02);
+  scrollbar-width:none;
+}
+.catbar::-webkit-scrollbar{display:none}
+.catpill{
+  border:1px solid var(--line);background:var(--card);color:var(--muted);
+  border-radius:999px;padding:4px 11px;font-size:.78rem;font-weight:800;
+  cursor:pointer;white-space:nowrap;transition:all .16s ease;
+}
+.catpill.on{
+  color:#06060b;
+  background:linear-gradient(90deg,var(--cy),#9bfcf8);
+  border-color:transparent;
+  box-shadow:0 0 12px rgba(37,244,238,.35);
+}
 .chip{
   display:none;margin:6px auto 0;
-  background:linear-gradient(90deg,rgba(37,244,238,.14),rgba(254,44,85,.14));
+  background:linear-gradient(90deg,rgba(37,244,238,.16),rgba(254,44,85,.16));
   border:1px solid var(--cy);border-radius:16px;
-  padding:4px 12px;font-size:.85rem;cursor:pointer;color:var(--text);font-weight:700;
+  padding:4px 12px;font-size:.85rem;cursor:pointer;color:#fff;font-weight:700;
 }
 .btn{
   border:0;border-radius:12px;padding:10px 16px;
   background:linear-gradient(135deg,var(--rd),var(--pu));
   color:#fff;font-weight:800;cursor:pointer;font-size:.92rem;
-  box-shadow:-2px 0 0 var(--cy);
+  box-shadow:-2px 0 0 var(--cy), 0 6px 18px rgba(138,79,255,.28);
+  transition:transform .14s ease,opacity .2s;
 }
-.btn.s{padding:6px 11px;font-size:.8rem;box-shadow:-2px 0 0 var(--cy)}
-.btn.g{background:var(--card);color:var(--text);box-shadow:none;border:1px solid var(--line)}
-.btn:disabled{opacity:.55;cursor:not-allowed}
+.btn:hover{transform:translateY(-1px)}
+.btn.s{padding:6px 11px;font-size:.8rem;border-radius:10px;box-shadow:-2px 0 0 var(--cy)}
+.btn.g{background:var(--card2);color:var(--text);box-shadow:none;border:1px solid var(--line)}
+.btn.yt-sub{
+  background:linear-gradient(90deg,#ff2a55,#ff5e3a);
+  color:#fff;border-radius:999px;padding:6px 13px;font-size:.78rem;font-weight:900;
+  box-shadow:0 0 14px rgba(255,42,85,.42);border:0;cursor:pointer;
+}
+.btn.yt-sub.on{
+  background:rgba(255,255,255,.14);
+  color:#fff;border:1px solid rgba(37,244,238,.65);
+  box-shadow:0 0 12px rgba(37,244,238,.22);
+}
+.btn:disabled{opacity:.55;cursor:not-allowed;transform:none}
+
+.follow-glow-banner{
+  margin-bottom:6px;
+  display:inline-flex;align-items:center;gap:6px;
+  padding:4px 11px;border-radius:999px;
+  background:linear-gradient(90deg,rgba(37,244,238,.22),rgba(138,79,255,.28),rgba(254,44,85,.24));
+  border:1px solid rgba(37,244,238,.6);
+  box-shadow:0 0 14px rgba(37,244,238,.25);
+  font-size:.78rem;font-weight:900;color:#fff;
+}
+
 #feed{flex:1;overflow-y:auto;scroll-snap-type:y mandatory}
 .post{
   height:100%;scroll-snap-align:start;position:relative;
@@ -157,24 +183,58 @@ header{
 }
 .post video,.post img{width:100%;height:100%;object-fit:contain}
 .post .bg{position:absolute;inset:0}
+.post .black-card{
+  position:relative;z-index:2;
+  width:88%;max-width:400px;
+  background:linear-gradient(160deg,#08080c,#141420);
+  border:1px solid rgba(37,244,238,.35);
+  box-shadow:0 18px 45px rgba(0,0,0,.85), 0 0 25px rgba(138,79,255,.22);
+  border-radius:22px;
+  padding:26px 22px;
+  text-align:center;
+}
+.black-card-badge{
+  display:inline-block;
+  font-size:.74rem;font-weight:900;
+  color:var(--cy);
+  background:rgba(37,244,238,.12);
+  border:1px solid rgba(37,244,238,.35);
+  border-radius:999px;
+  padding:3px 10px;
+  margin-bottom:12px;
+}
+.black-card-title{
+  font-size:1.35rem;font-weight:900;line-height:1.45;
+  color:#fff;overflow-wrap:anywhere;
+}
+.black-card-sub{
+  margin-top:10px;font-size:.86rem;color:var(--muted);overflow-wrap:anywhere;
+}
 .post .txt{
-  position:relative;padding:28px;font-size:1.6rem;font-weight:800;
-  text-align:center;overflow-wrap:anywhere;text-shadow:0 2px 14px rgba(0,0,0,.6);
+  position:relative;padding:28px;font-size:1.55rem;font-weight:800;
+  text-align:center;overflow-wrap:anywhere;text-shadow:0 2px 14px rgba(0,0,0,.7);
 }
 .info{
   position:absolute;bottom:0;inset-inline:0;
-  padding:60px 14px 18px;
-  background:linear-gradient(transparent,rgba(0,0,0,.88));
+  padding:66px 14px 18px;
+  background:linear-gradient(transparent,rgba(0,0,0,.92));
   padding-inline-end:76px;
 }
-.who{display:flex;align-items:center;gap:8px;font-weight:800;margin-bottom:6px;cursor:pointer}
-.by{font-size:.8rem;color:var(--cy);margin-bottom:4px}
+.who{display:flex;align-items:center;gap:8px;font-weight:800;margin-bottom:6px;flex-wrap:wrap}
+.who-click{display:inline-flex;align-items:center;gap:8px;cursor:pointer}
+.by{font-size:.8rem;color:var(--cy);margin-bottom:4px;font-weight:700}
+.cat-tag{
+  display:inline-block;font-size:.72rem;font-weight:800;
+  padding:2px 8px;border-radius:999px;
+  background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);
+  color:#fff;margin-bottom:6px;margin-inline-end:6px;
+}
 .acts{
   position:absolute;bottom:22px;inset-inline-end:10px;
   display:flex;flex-direction:column;gap:4px;align-items:center;
 }
 .act{
-  background:rgba(255,255,255,.15);backdrop-filter:blur(6px);
+  background:rgba(255,255,255,.16);backdrop-filter:blur(6px);
   border:0;border-radius:50%;width:46px;height:46px;
   color:#fff;font-size:1.2rem;cursor:pointer;
   transition:transform .18s cubic-bezier(.34,1.56,.64,1),background .2s;
@@ -200,32 +260,35 @@ header{
 }
 .snd-badge{
   position:absolute;top:14px;inset-inline-start:14px;z-index:4;
-  background:rgba(0,0,0,.65);border:1px solid rgba(37,244,238,.5);
+  background:rgba(0,0,0,.68);border:1px solid rgba(37,244,238,.55);
   color:#fff;border-radius:999px;padding:6px 12px;font-size:.82rem;
   font-weight:700;cursor:pointer;backdrop-filter:blur(6px);
 }
 .n{font-size:.78rem;margin-bottom:6px;text-shadow:0 1px 3px #000}
 .empty{padding:42px 20px;text-align:center;color:var(--muted)}
 .sheet{
-  position:absolute;inset-inline:0;bottom:0;max-height:88%;
+  position:absolute;inset-inline:0;bottom:0;max-height:90%;
   background:var(--sheet);border-top:2px solid var(--cy);
-  border-radius:20px 20px 0 0;padding:16px;display:none;
+  border-radius:22px 22px 0 0;padding:16px;display:none;
   flex-direction:column;gap:10px;z-index:5;
-  box-shadow:0 -10px 40px rgba(0,0,0,.55);overflow-y:auto;
+  box-shadow:0 -12px 45px rgba(0,0,0,.72);overflow-y:auto;
 }
 .sheet.open{display:flex}
 .sheet h3{margin:0;display:flex;justify-content:space-between;align-items:center}
-.x{background:none;border:0;font-size:1.2rem;color:var(--muted);cursor:pointer}
+.x{background:none;border:0;font-size:1.25rem;color:var(--muted);cursor:pointer}
 .list{display:flex;flex-direction:column;gap:10px}
 .c,.u{display:flex;gap:8px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px}
 .c{align-items:flex-start}.grow{flex:1;min-width:0}
 small{color:var(--muted)}
 .rx{display:flex;gap:4px;flex-wrap:wrap;margin-top:4px}
 .rb{border:1px solid var(--line);background:var(--bg);color:var(--text);border-radius:12px;padding:2px 7px;font-size:.85rem;cursor:pointer}
-.rb.on{border-color:var(--rd);background:rgba(254,44,85,.2)}
+.rb.on{border-color:var(--rd);background:rgba(254,44,85,.22)}
 .tag{background:linear-gradient(135deg,var(--cy),var(--rd));color:#000;border-radius:8px;font-size:.7rem;padding:1px 6px;font-weight:800;margin-inline-start:4px}
-input[type=text],textarea,input[type=file]{width:100%;padding:11px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--text);font:inherit}
-.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.row input{flex:1}
+input[type=text],input[type=datetime-local],select,textarea,input[type=file]{
+  width:100%;padding:11px;border:1px solid var(--line);border-radius:12px;
+  background:var(--bg);color:var(--text);font:inherit;
+}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.row input,.row select{flex:1}
 .err{color:var(--rd);font-size:.85rem;min-height:1em}
 .yt-channel{width:100%;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
 .yt-banner{height:78px;background:linear-gradient(120deg,#1d1b4b,var(--rd) 55%,var(--cy));position:relative}
@@ -234,11 +297,11 @@ input[type=text],textarea,input[type=file]{width:100%;padding:11px;border:1px so
 .yt-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;width:100%;margin-top:6px}
 .yt-tile{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:8px;display:flex;flex-direction:column;gap:6px;cursor:pointer;text-align:start}
 .yt-thumb{width:100%;height:78px;border-radius:8px;object-fit:cover;background:#0b0b10;display:flex;align-items:center;justify-content:center;overflow:hidden;font-size:.78rem;color:var(--muted);padding:6px;text-align:center}
-.chat-box{display:flex;flex-direction:column;gap:8px;max-height:270px;overflow-y:auto;padding:10px;background:var(--bg);border:1px solid var(--line);border-radius:14px}
-.msg{max-width:82%;padding:8px 12px;border-radius:14px;font-size:.9rem;line-height:1.35;overflow-wrap:anywhere}
+.chat-box{display:flex;flex-direction:column;gap:8px;max-height:250px;overflow-y:auto;padding:10px;background:var(--bg);border:1px solid var(--line);border-radius:14px}
+.msg{max-width:84%;padding:8px 12px;border-radius:14px;font-size:.9rem;line-height:1.35;overflow-wrap:anywhere}
 .msg.me{align-self:flex-start;background:linear-gradient(135deg,var(--rd),var(--pu));color:#fff}
-.msg.them{align-self:flex-end;background:var(--card);border:1px solid var(--line);color:var(--text)}
-.live-stage{background:radial-gradient(circle at top,#2b1055,#090910);border:1px solid var(--rd);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:10px;color:#fff}
+.msg.them{align-self:flex-end;background:var(--card2);border:1px solid var(--line);color:var(--text)}
+.live-stage{background:radial-gradient(circle at top,#28104f,#080810);border:1px solid rgba(254,44,85,.65);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:10px;color:#fff}
 .live-badge{display:inline-flex;align-items:center;gap:6px;background:var(--rd);color:#fff;font-weight:900;font-size:.78rem;padding:3px 10px;border-radius:999px;align-self:flex-start}
 .ob{position:absolute;inset:0;z-index:9;background:radial-gradient(circle at 20% 10%,rgba(37,244,238,.28),transparent 50%),radial-gradient(circle at 80% 90%,rgba(254,44,85,.28),transparent 50%),var(--bg);display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center;overflow-y:auto}
 .ob.open{display:flex}
@@ -262,10 +325,13 @@ input[type=text],textarea,input[type=file]{width:100%;padding:11px;border:1px so
 <button class="avbtn" id="meBtn" aria-label="הפרופיל שלי"></button>
 </div>
 </header>
+
 <div class="tabs">
 <button class="tab on" data-t="foryou">FOR YOU</button>
 <button class="tab" data-t="following">FOLLOWING</button>
 </div>
+
+<div class="catbar" id="catBar"></div>
 <button class="chip" id="chip"></button>
 <div id="feed"><div class="empty" id="status">טוען...</div></div>
 
@@ -278,6 +344,23 @@ input[type=text],textarea,input[type=file]{width:100%;padding:11px;border:1px so
 
 <div class="sheet" id="ns">
 <h3><span id="nt">פוסט חדש</span><button class="x" data-close>✕</button></h3>
+<div class="row">
+<select id="postMode">
+<option value="standard">פוסט רגיל / מדיה</option>
+<option value="black_belief">🖤 מסך שחור: באיזה תוכן אתה מאמין?</option>
+</select>
+<select id="postCat">
+<option value="כללי">✨ כללי</option>
+<option value="גיימינג">🎮 גיימינג</option>
+<option value="אמונה והשראה">🖤 אמונה והשראה</option>
+<option value="יצירה ולייב">🔴 יצירה ולייב</option>
+<option value="חברים וצחוק">😂 חברים וצחוק</option>
+</select>
+</div>
+<div id="blackCardBox" style="display:none;flex-direction:column;gap:8px;background:#09090f;border:1px solid rgba(37,244,238,.4);border-radius:14px;padding:12px">
+<b style="color:var(--cy)">🖤 כרטיס מסך שחור — באיזה תוכן אתה מאמין?</b>
+<input type="text" id="beliefBoxInput" placeholder="כתוב כאן באיזה תוכן / רעיון / יוצר אתה מאמין..." maxlength="160">
+</div>
 <input type="file" id="file" accept="image/*,video/*">
 <small id="nh">סרטונים עד 30 שניות · עם סאונד מלא</small>
 <textarea id="cap" rows="3" maxlength="300" placeholder="מה תרצה לשתף?"></textarea>
@@ -317,14 +400,22 @@ input[type=text],textarea,input[type=file]{width:100%;padding:11px;border:1px so
 <div class="live-stage" id="liveStage">
 <span class="live-badge">🔴 LIVE STUDIO</span>
 <b id="liveTitle">פתח שידור לייב חדש או הצטרף לשידור פעיל</b>
-<small id="liveSub" style="color:#d0d0e8">שתף מצלמה/סרטון או שדר חדר לייב עם צ'אט בזמן אמת</small>
-<video id="liveCam" playsinline autoplay muted style="display:none;width:100%;max-height:190px;border-radius:12px;background:#000;object-fit:cover"></video>
+<small id="liveSub" style="color:#d6d6f0">תן כותרת, קבע זמן, שתף מסך/מצלמה ושוחח בצ'אט החי</small>
+<video id="liveCam" playsinline autoplay muted style="display:none;width:100%;max-height:210px;border-radius:12px;background:#000;object-fit:contain"></video>
+<input type="text" id="liveTopic" placeholder="כותרת הלייב (למשל: לייב לגברים / גיימינג)..." maxlength="70">
 <div class="row">
-<input type="text" id="liveTopic" placeholder="נושא הלייב (למשל: צ'אט עם חברים)..." maxlength="60">
+<input type="datetime-local" id="liveSchedule" title="זמן הלייב">
+<select id="liveSourceType">
+<option value="screen">🖥️ שיתוף מסך</option>
+<option value="camera">📷 מצלמה</option>
+<option value="room">🎙️ חדר לייב בלבד</option>
+</select>
+</div>
+<div class="row">
 <button class="btn s" id="startLiveBtn">פתח לייב</button>
 <button class="btn s g" id="stopLiveBtn" style="display:none">סיים לייב</button>
 </div>
-<div class="chat-box" id="liveChat" style="max-height:140px"></div>
+<div class="chat-box" id="liveChat" style="max-height:150px"></div>
 <div class="row">
 <input type="text" id="liveMsgIn" placeholder="כתוב בצ'אט הלייב..." maxlength="240">
 <button class="btn s" id="liveMsgSend">שלח</button>
@@ -353,8 +444,11 @@ const SUPABASE_ANON_KEY = 'sb_publishable_ZlU1tdeuphZcLdgk1CHCfw_F5F6kjMp';
 const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
 const $ = id => document.getElementById(id);
-const EMO = { alien: '👽', bird: '🐦' }, EM = ['❤️', '😂', '😮', '🔥', '👏', '🙏'], MAXV = 30;
-const STORE_KEY = 'litlog_local_state_v3';
+const EMO = { alien: '👽', bird: '🐦' };
+const EM = ['❤️', '😂', '😮', '🔥', '👏', '🙏'];
+const CATEGORIES = ['הכל', 'גיימינג', 'אמונה והשראה', 'יצירה ולייב', 'חברים וצחוק', 'כללי'];
+const MAXV = 30;
+const STORE_KEY = 'litlog_local_state_v5';
 
 let uid = localStorage.getItem('litlog_uid');
 if (!uid) {
@@ -375,7 +469,10 @@ let profs = state.profs || {};
 let chans = state.chans || {};
 let liveRooms = state.liveRooms || [];
 let liveMessages = state.liveMessages || [];
-let openPost = null, editing = null, ready = false, pick = 'alien', tab = 'foryou', chan = null, lastKey = '', viewUser = null, chatPeer = null, soundEnabled = true, isHostingLive = false, camStream = null;
+let postMeta = state.postMeta || {};
+let openPost = null, editing = null, ready = false, pick = 'alien';
+let tab = 'foryou', activeCategory = 'הכל', chan = null, lastKey = '';
+let viewUser = null, chatPeer = null, soundEnabled = true, isHostingLive = false, liveStream = null;
 
 function loadLocalState() {
   try {
@@ -388,7 +485,7 @@ function loadLocalState() {
 function saveLocalState() {
   try {
     localStorage.setItem(STORE_KEY, JSON.stringify({
-      likes, comments, believes, creacts, follows, friends, messages, profs, chans, liveRooms, liveMessages
+      likes, comments, believes, creacts, follows, friends, messages, profs, chans, liveRooms, liveMessages, postMeta
     }));
   } catch (e) {
     console.warn('Local state save warning:', e);
@@ -412,16 +509,67 @@ function openSheet(id) {
 }
 document.querySelectorAll('[data-close]').forEach(b => b.onclick = () => openSheet(null));
 
+function renderCategoryBar() {
+  const bar = $('catBar');
+  if (!bar) return;
+  bar.textContent = '';
+  CATEGORIES.forEach(cat => {
+    const pill = el('button', 'catpill' + (activeCategory === cat ? ' on' : ''), cat);
+    pill.onclick = () => {
+      activeCategory = cat;
+      lastKey = '';
+      renderCategoryBar();
+      renderFeed();
+    };
+    bar.appendChild(pill);
+  });
+}
+
+function parseEncodedPostText(rawText, postId) {
+  const txt = rawText || '';
+  const localMeta = postMeta[postId] || {};
+  // Support optional encoded JSON tag at end: [[META:{"cat":"...","cardType":"black_belief","belief":"..."}]]
+  const match = txt.match(/\[\[META:(.*?)\]\]\s*$/);
+  if (match) {
+    try {
+      const parsed = JSON.parse(match[1]);
+      const cleanText = txt.replace(/\[\[META:.*?\]\]\s*$/, '').trim();
+      return {
+        cleanText,
+        category: parsed.cat || localMeta.category || 'כללי',
+        cardType: parsed.cardType || localMeta.cardType || 'standard',
+        beliefText: parsed.belief || localMeta.beliefText || ''
+      };
+    } catch {}
+  }
+  return {
+    cleanText: txt,
+    category: localMeta.category || 'כללי',
+    cardType: localMeta.cardType || 'standard',
+    beliefText: localMeta.beliefText || ''
+  };
+}
+
+function buildEncodedText(cleanText, category, cardType, beliefText) {
+  const payload = JSON.stringify({ cat: category || 'כללי', cardType: cardType || 'standard', belief: beliefText || '' });
+  return `${(cleanText || '').trim()} [[META:${payload}]]`.trim();
+}
+
 function normalizePost(row) {
   const mediaUrl = row.video_url || row.media_url || row.mediaUrl || null;
   const mediaType = mediaUrl
     ? (/\.(mp4|webm|mov|ogg)(\?|$)/i.test(mediaUrl) || row.media_type === 'video' ? 'video' : 'image')
     : null;
   const authorId = row.owner_uid || row.author_uid || row.author_id || uid;
+  const idStr = String(row.id);
+  const parsed = parseEncodedPostText(row.text ?? row.caption ?? '', idStr);
   return {
-    id: String(row.id),
+    id: idStr,
     authorId,
-    caption: row.text ?? row.caption ?? '',
+    caption: parsed.cleanText,
+    category: parsed.category,
+    cardType: parsed.cardType,
+    beliefText: parsed.beliefText,
     mediaUrl,
     mediaType,
     likesCount: Number(row.likes ?? 0) || 0,
@@ -434,7 +582,7 @@ async function fetchPosts() {
     .from('posts')
     .select('*')
     .order('created_at', { ascending: false })
-    .limit(60);
+    .limit(80);
 
   if (error) {
     console.warn('Supabase posts fetch warning:', error.message);
@@ -448,8 +596,8 @@ async function syncAllTables() {
     const [fRes, frRes, mRes, cRes] = await Promise.all([
       sb.from('follows').select('*'),
       sb.from('friendships').select('*'),
-      sb.from('messages').select('*').order('created_at', { ascending: true }).limit(300),
-      sb.from('comments').select('*').order('created_at', { ascending: true }).limit(400)
+      sb.from('messages').select('*').order('created_at', { ascending: true }).limit(400),
+      sb.from('comments').select('*').order('created_at', { ascending: true }).limit(500)
     ]);
 
     if (!fRes.error && Array.isArray(fRes.data)) {
@@ -492,11 +640,12 @@ async function syncAllTables() {
 async function init() {
   ready = true;
   drawMe();
+  renderCategoryBar();
   if (!profs[uid]) openProfile(true);
   await Promise.all([fetchPosts(), syncAllTables()]);
   refresh();
 
-  sb.channel('litlog-realtime-hub')
+  sb.channel('litlog-realtime-hub-v5')
     .on('postgres_changes', { event: '*', schema: 'public', table: 'posts' }, async () => {
       await fetchPosts();
       refresh();
@@ -509,16 +658,22 @@ async function init() {
       await syncAllTables();
       refresh();
     })
-    .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'messages' }, async () => {
+    .on('postgres_changes', { event: '*', schema: 'public', table: 'messages' }, async () => {
       await syncAllTables();
       if ($('ms').classList.contains('open')) renderMessages();
     })
-    .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'comments' }, async () => {
+    .on('postgres_changes', { event: '*', schema: 'public', table: 'comments' }, async () => {
       await syncAllTables();
       updateCounts();
       if ($('cs').classList.contains('open')) renderComments();
     })
     .subscribe();
+
+  // Polling backup so updates appear across tabs even if realtime replication isn't enabled on every table
+  setInterval(async () => {
+    await Promise.all([fetchPosts(), syncAllTables()]);
+    refresh();
+  }, 4500);
 }
 
 function refresh() {
@@ -554,20 +709,26 @@ function drawBadge() {
 }
 
 function items() {
+  let base = [];
   if (chan) {
-    return posts.filter(p => p.authorId === chan).map(p => ({ p }))
+    base = posts.filter(p => p.authorId === chan).map(p => ({ p }))
       .concat(believes.filter(b => b.uid === chan).map(b => ({ p: posts.find(p => p.id === b.postId), by: chan })).filter(i => i.p));
-  }
-  if (tab === 'following') {
+  } else if (tab === 'following') {
     const F = followingSet(), out = [], seen = new Set();
     posts.forEach(p => { if (F.has(p.authorId)) { out.push({ p }); seen.add(p.id); } });
     believes.filter(b => F.has(b.uid)).forEach(b => {
       const p = posts.find(p => p.id === b.postId);
       if (p && !seen.has(p.id)) { out.push({ p, by: b.uid }); seen.add(p.id); }
     });
-    return out;
+    base = out;
+  } else {
+    base = posts.map(p => ({ p }));
   }
-  return posts.map(p => ({ p }));
+
+  if (activeCategory && activeCategory !== 'הכל') {
+    base = base.filter(({ p }) => (p.category || 'כללי') === activeCategory);
+  }
+  return base;
 }
 
 function applySoundStateToVideos(activeVideo) {
@@ -581,7 +742,7 @@ function applySoundStateToVideos(activeVideo) {
 
 function renderFeed() {
   const list = items();
-  const key = tab + '|' + chan + '|' + JSON.stringify(list.map(i => [i.p.id, i.p.caption, i.p.mediaUrl, i.p.likesCount, i.p.authorId, i.by, nameOf(i.p.authorId), (profs[i.p.authorId] || {}).avatar, nameOf(i.by)])) + '|' + uid + '|' + follows.length;
+  const key = tab + '|' + activeCategory + '|' + chan + '|' + JSON.stringify(list.map(i => [i.p.id, i.p.caption, i.p.category, i.p.cardType, i.p.beliefText, i.p.mediaUrl, i.p.likesCount, i.p.authorId, i.by, nameOf(i.p.authorId), (profs[i.p.authorId] || {}).avatar, nameOf(i.by)])) + '|' + uid + '|' + follows.length + '|' + comments.length;
   if (key === lastKey) return;
   lastKey = key;
 
@@ -592,13 +753,24 @@ function renderFeed() {
   feed.textContent = '';
 
   if (!list.length) {
-    feed.appendChild(el('div', 'empty', chan ? 'אין עדיין תכנים בערוץ הזה' : tab === 'following' ? 'עוד אין כאן פוסטים ממי שאתה עוקב אחריו. לחץ על 👥 כדי לעקוב!' : 'עדיין אין פוסטים. היה הראשון להעלות!'));
+    feed.appendChild(el('div', 'empty', chan ? 'אין עדיין תכנים בערוץ הזה' : tab === 'following' ? 'עוד אין כאן פוסטים ממי שאתה עוקב אחריו. לחץ על "עקוב" בפוסטים או ב-👥!' : 'אין פוסטים בקטגוריה הזו עדיין. לחץ על + כדי להעלות!'));
     return;
   }
 
   list.forEach(({ p, by }) => {
     const c = el('div', 'post');
-    if (p.mediaUrl) {
+    if (p.cardType === 'black_belief') {
+      const bg = el('div', 'bg');
+      bg.style.background = 'radial-gradient(circle at 50% 25%, rgba(37,244,238,.12), rgba(138,79,255,.12) 45%, #040407 85%)';
+      c.appendChild(bg);
+      const card = el('div', 'black-card');
+      card.appendChild(el('div', 'black-card-badge', '🖤 באיזה תוכן אתה מאמין?'));
+      card.appendChild(el('div', 'black-card-title', p.beliefText || p.caption || 'מאמין בתוכן אמיתי ואיכותי'));
+      if (p.caption && p.beliefText) {
+        card.appendChild(el('div', 'black-card-sub', p.caption));
+      }
+      c.appendChild(card);
+    } else if (p.mediaUrl) {
       if (p.mediaType === 'video') {
         const v = el('video');
         v.src = p.mediaUrl;
@@ -636,17 +808,35 @@ function renderFeed() {
       }
     } else {
       const bg = el('div', 'bg'), h = hue(p.id);
-      bg.style.background = 'linear-gradient(135deg,hsl(' + h + ',75%,42%),hsl(' + ((h + 70) % 360) + ',75%,35%))';
+      bg.style.background = 'linear-gradient(135deg,hsl(' + h + ',75%,38%),hsl(' + ((h + 70) % 360) + ',75%,28%))';
       c.appendChild(bg);
       c.appendChild(el('div', 'txt', p.caption || ''));
     }
 
     const info = el('div', 'info');
+    const isFollowingAuthor = followingSet().has(p.authorId);
+    if (isFollowingAuthor && p.authorId !== uid) {
+      info.appendChild(el('div', 'follow-glow-banner', '✨ עוקב אחרי ' + nameOf(p.authorId)));
+    }
     if (by) info.appendChild(el('div', 'by', '🙏 ' + nameOf(by) + ' מאמין בתוכן הזה'));
+
     const w = el('div', 'who');
-    w.append(avatar(p.authorId, 30), el('span', '', nameOf(p.authorId) + (chans[p.authorId] ? ' 📺' : '')));
-    w.onclick = () => showUser(p.authorId);
+    const whoClick = el('span', 'who-click');
+    whoClick.append(avatar(p.authorId, 32), el('span', '', nameOf(p.authorId) + (chans[p.authorId] ? ' 📺' : '')));
+    whoClick.onclick = () => showUser(p.authorId);
+    w.appendChild(whoClick);
+
+    if (p.authorId !== uid) {
+      const fBtn = el('button', 'yt-sub' + (isFollowingAuthor ? ' on' : ''), isFollowingAuthor ? 'עוקב ✓' : 'עקוב');
+      fBtn.onclick = async ev => {
+        ev.stopPropagation();
+        await toggleFollowUser(p.authorId);
+      };
+      w.appendChild(fBtn);
+    }
+
     info.appendChild(w);
+    if (p.category) info.appendChild(el('span', 'cat-tag', '#' + p.category));
     if (p.mediaUrl && p.caption) info.appendChild(el('span', '', p.caption));
     c.appendChild(info);
 
@@ -660,8 +850,8 @@ function renderFeed() {
       a.append(b, n);
     };
     mk('♥', 'like', (ev, b, cardEl) => toggleLike(p, b, cardEl), 'ln', p.likesCount);
-    mk('💬', 'cm', () => showComments(p.id), 'cn', comments.filter(cm => cm.postId === p.id).length);
-    mk('🙏', 'bel', () => toggleBelieves(p.id), 'bn', believes.filter(bl => bl.postId === p.id).length);
+    mk('💬', 'cm', () => showComments(p.id), 'cn', comments.filter(cm => String(cm.postId) === String(p.id)).length);
+    mk('🙏', 'bel', () => toggleBelieves(p.id), 'bn', believes.filter(bl => String(bl.postId) === String(p.id)).length);
 
     if (p.authorId === uid) {
       const e = el('button', 'act', '✏️');
@@ -676,6 +866,20 @@ function renderFeed() {
   observe();
 }
 
+async function toggleFollowUser(targetId) {
+  const on = followingSet().has(targetId);
+  if (on) {
+    follows = follows.filter(item => !(item.from === uid && item.to === targetId));
+    await sb.from('follows').delete().eq('follower_uid', uid).eq('following_uid', targetId).catch(() => {});
+  } else {
+    follows.push({ from: uid, to: targetId });
+    await sb.from('follows').upsert({ follower_uid: uid, following_uid: targetId }, { onConflict: 'follower_uid,following_uid' }).catch(() => {});
+  }
+  lastKey = '';
+  saveLocalState();
+  refresh();
+}
+
 function updateCounts() {
   const q = (s, f) => document.querySelectorAll(s).forEach(f);
   q('[data-ln]', n => {
@@ -683,8 +887,8 @@ function updateCounts() {
     const localCount = likes.filter(l => l.postId === n.dataset.ln).length;
     n.textContent = Math.max(p ? p.likesCount : 0, localCount);
   });
-  q('[data-cn]', n => n.textContent = comments.filter(c => c.postId === n.dataset.cn).length);
-  q('[data-bn]', n => n.textContent = believes.filter(b => b.postId === n.dataset.bn).length);
+  q('[data-cn]', n => n.textContent = comments.filter(c => String(c.postId) === String(n.dataset.cn)).length);
+  q('[data-bn]', n => n.textContent = believes.filter(b => String(b.postId) === String(n.dataset.bn)).length);
   q('[data-like]', b => b.classList.toggle('on', likes.some(l => l.postId === b.dataset.like && l.uid === uid)));
   q('[data-bel]', b => b.classList.toggle('on', believes.some(l => l.postId === b.dataset.bel && l.uid === uid)));
 }
@@ -765,11 +969,20 @@ document.querySelectorAll('.tab').forEach(t => t.onclick = () => {
 });
 $('chip').onclick = () => { chan = null; lastKey = ''; renderFeed(); };
 
-function showComments(pid) { openPost = pid; openSheet('cs'); openPost = pid; renderComments(); }
+function showComments(pid) {
+  openPost = String(pid);
+  openSheet('cs');
+  openPost = String(pid);
+  renderComments();
+  syncAllTables().then(() => {
+    if ($('cs').classList.contains('open')) renderComments();
+  });
+}
+
 function renderComments() {
   if (!openPost) return;
   const box = $('clist'); box.textContent = '';
-  const bl = new Set(believes.filter(b => b.postId === openPost).map(b => b.uid));
+  const bl = new Set(believes.filter(b => String(b.postId) === String(openPost)).map(b => b.uid));
   const list = comments.filter(c => String(c.postId) === String(openPost));
   $('ct').textContent = 'תגובות (' + list.length + ') · 🙏 ' + bl.size + ' מאמינים';
   if (!list.length) box.appendChild(el('div', 'empty', 'אין תגובות עדיין'));
@@ -799,7 +1012,7 @@ $('csend').onclick = async () => {
   const t = $('cin').value.trim(); if (!t || !openPost) return;
   const targetPost = String(openPost);
   $('cin').value = '';
-  const newComment = { id: 'c_' + Date.now(), postId: targetPost, authorId: uid, text: t, createdAt: Date.now() };
+  const newComment = { id: 'c_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6), postId: targetPost, authorId: uid, text: t, createdAt: Date.now() };
   comments.push(newComment);
   saveLocalState();
   updateCounts();
@@ -807,9 +1020,20 @@ $('csend').onclick = async () => {
   await sb.from('comments').insert([{ post_id: targetPost, author_uid: uid, text: t }]).catch(() => {});
 };
 
+$('postMode').onchange = () => {
+  const isBlack = $('postMode').value === 'black_belief';
+  $('blackCardBox').style.display = isBlack ? 'flex' : 'none';
+  $('file').style.display = isBlack ? 'none' : '';
+  $('nh').style.display = isBlack ? 'none' : '';
+  if (isBlack) $('postCat').value = 'אמונה והשראה';
+};
+
 function openNew() {
   editing = null;
   $('nt').textContent = 'פוסט חדש';
+  $('postMode').value = 'standard';
+  $('blackCardBox').style.display = 'none';
+  $('beliefBoxInput').value = '';
   $('file').style.display = '';
   $('nh').style.display = '';
   $('cap').value = '';
@@ -822,6 +1046,10 @@ function editPost(p) {
   if (p.authorId !== uid) return;
   editing = p.id;
   $('nt').textContent = 'עריכת פוסט';
+  $('postMode').value = p.cardType || 'standard';
+  $('postCat').value = p.category || 'כללי';
+  $('beliefBoxInput').value = p.beliefText || '';
+  $('blackCardBox').style.display = p.cardType === 'black_belief' ? 'flex' : 'none';
   $('file').style.display = 'none';
   $('nh').style.display = 'none';
   $('cap').value = p.caption || '';
@@ -872,34 +1100,60 @@ async function uploadMediaToSupabase(file) {
 
 $('pub').onclick = async () => {
   const cap = $('cap').value.trim(), err = $('nerr');
+  const cardType = $('postMode').value;
+  const category = $('postCat').value || 'כללי';
+  const beliefText = ($('beliefBoxInput').value || '').trim();
   err.textContent = '';
   $('pub').disabled = true;
 
   try {
     if (editing) {
-      const { error } = await sb.from('posts').update({ text: cap }).eq('id', editing);
+      const existingPost = posts.find(x => x.id === editing);
+      const encoded = buildEncodedText(cap, category, existingPost ? existingPost.cardType : cardType, existingPost ? existingPost.beliefText : beliefText);
+      const { error } = await sb.from('posts').update({ text: encoded }).eq('id', editing);
       if (error) throw new Error('שגיאה בעדכון הפוסט: ' + error.message);
+      postMeta[editing] = { category, cardType: existingPost ? existingPost.cardType : cardType, beliefText: existingPost ? existingPost.beliefText : beliefText };
+      saveLocalState();
     } else {
-      if (!(await checkFile())) { $('pub').disabled = false; return; }
-      const f = $('file').files[0];
-      if (!f && !cap) { err.textContent = 'הוסף קובץ או טקסט'; $('pub').disabled = false; return; }
+      if (cardType === 'black_belief') {
+        if (!beliefText && !cap) {
+          err.textContent = 'כתוב באיזה תוכן אתה מאמין';
+          $('pub').disabled = false;
+          return;
+        }
+        const encoded = buildEncodedText(cap, category, 'black_belief', beliefText || cap);
+        const { data, error } = await sb.from('posts').insert([{ text: encoded, video_url: null, likes: 0, owner_uid: uid }]).select().single();
+        if (error) throw new Error('שגיאה בשמירת כרטיס האמונה: ' + error.message);
+        if (data) {
+          postMeta[String(data.id)] = { category, cardType: 'black_belief', beliefText: beliefText || cap };
+          saveLocalState();
+          posts = [normalizePost(data), ...posts.filter(x => x.id !== String(data.id))];
+        }
+      } else {
+        if (!(await checkFile())) { $('pub').disabled = false; return; }
+        const f = $('file').files[0];
+        if (!f && !cap) { err.textContent = 'הוסף קובץ או טקסט'; $('pub').disabled = false; return; }
 
-      let mediaUrl = null;
-      if (f) {
-        mediaUrl = await uploadMediaToSupabase(f);
-      }
+        let mediaUrl = null;
+        if (f) {
+          mediaUrl = await uploadMediaToSupabase(f);
+        }
 
-      const payload = {
-        text: cap,
-        video_url: mediaUrl,
-        likes: 0,
-        owner_uid: uid
-      };
+        const encoded = buildEncodedText(cap, category, 'standard', '');
+        const payload = {
+          text: encoded,
+          video_url: mediaUrl,
+          likes: 0,
+          owner_uid: uid
+        };
 
-      const { data, error } = await sb.from('posts').insert([payload]).select().single();
-      if (error) throw new Error('שגיאה בשמירת הפוסט: ' + error.message);
-      if (data) {
-        posts = [normalizePost(data), ...posts.filter(x => x.id !== String(data.id))];
+        const { data, error } = await sb.from('posts').insert([payload]).select().single();
+        if (error) throw new Error('שגיאה בשמירת הפוסט: ' + error.message);
+        if (data) {
+          postMeta[String(data.id)] = { category, cardType: 'standard', beliefText: '' };
+          saveLocalState();
+          posts = [normalizePost(data), ...posts.filter(x => x.id !== String(data.id))];
+        }
       }
     }
 
@@ -940,18 +1194,9 @@ function friendBtn(x) {
 
 function followBtn(x) {
   const on = followingSet().has(x);
-  return btn(on ? 'עוקב ✓' : 'עקוב', 's' + (on ? ' g' : ''), async () => {
-    if (on) {
-      follows = follows.filter(item => !(item.from === uid && item.to === x));
-      await sb.from('follows').delete().eq('follower_uid', uid).eq('following_uid', x).catch(() => {});
-    } else {
-      follows.push({ from: uid, to: x });
-      await sb.from('follows').upsert({ follower_uid: uid, following_uid: x }, { onConflict: 'follower_uid,following_uid' }).catch(() => {});
-    }
-    lastKey = '';
-    saveLocalState();
-    refresh();
-  });
+  const b = el('button', 'yt-sub' + (on ? ' on' : ''), on ? 'עוקב ✓' : 'עקוב');
+  b.onclick = () => toggleFollowUser(x);
+  return b;
 }
 
 function knownUserIds() {
@@ -1059,18 +1304,18 @@ function showUser(x, silent) {
   } else {
     userPosts.forEach(item => {
       const tile = el('div', 'yt-tile');
-      if (item.mediaUrl && item.mediaType === 'image') {
+      if (item.cardType === 'black_belief') {
+        tile.appendChild(el('div', 'yt-thumb', '🖤 ' + (item.beliefText || item.caption || 'אמונה')));
+      } else if (item.mediaUrl && item.mediaType === 'image') {
         const img = el('img', 'yt-thumb');
         img.src = item.mediaUrl;
         tile.appendChild(img);
       } else if (item.mediaUrl && item.mediaType === 'video') {
-        const vidThumb = el('div', 'yt-thumb', '🎬 סרטון');
-        tile.appendChild(vidThumb);
+        tile.appendChild(el('div', 'yt-thumb', '🎬 סרטון'));
       } else {
-        const txtThumb = el('div', 'yt-thumb', item.caption || 'פוסט');
-        tile.appendChild(txtThumb);
+        tile.appendChild(el('div', 'yt-thumb', item.caption || 'פוסט'));
       }
-      tile.appendChild(el('small', '', (item.caption || 'ללא כיתוב').slice(0, 36)));
+      tile.appendChild(el('small', '', (item.beliefText || item.caption || 'ללא כיתוב').slice(0, 36)));
       tile.onclick = () => {
         chan = x;
         tab = 'foryou';
@@ -1197,7 +1442,7 @@ $('msend').onclick = async () => {
 
 $('chatHubBtn').onclick = () => { if (ready) openMessagesHub(); };
 
-// Live Studio
+// Live Studio (Title, Schedule, Screen Share / Camera, Live Chat)
 function openLiveHub() {
   renderLiveHub();
   openSheet('ls');
@@ -1206,24 +1451,35 @@ $('liveBtn').onclick = () => { if (ready) openLiveHub(); };
 
 $('startLiveBtn').onclick = async () => {
   const topic = ($('liveTopic').value || '').trim() || ('לייב של ' + nameOf(uid));
+  const schedVal = $('liveSchedule').value || '';
+  const srcType = $('liveSourceType').value || 'screen';
   isHostingLive = true;
   $('startLiveBtn').style.display = 'none';
   $('stopLiveBtn').style.display = '';
   $('liveTitle').textContent = '🔴 בשידור חי: ' + topic;
-  $('liveSub').textContent = 'השידור שלך פתוח לצופים ולצ׳אט החי';
+  $('liveSub').textContent = schedVal
+    ? ('מארח: ' + nameOf(uid) + ' · זמן מתוזמן: ' + schedVal.replace('T', ' '))
+    : ('מארח: ' + nameOf(uid) + ' · שידור חי פתוח לצופים');
 
   liveRooms = [
-    { hostId: uid, hostName: nameOf(uid), topic, startedAt: Date.now() },
+    { hostId: uid, hostName: nameOf(uid), topic, schedule: schedVal, srcType, startedAt: Date.now() },
     ...liveRooms.filter(r => r.hostId !== uid)
   ];
   saveLocalState();
 
   try {
-    if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
-      camStream = await navigator.mediaDevices.getUserMedia({ video: true, audio: true });
+    if (srcType === 'screen' && navigator.mediaDevices && navigator.mediaDevices.getDisplayMedia) {
+      liveStream = await navigator.mediaDevices.getDisplayMedia({ video: true, audio: true });
       const v = $('liveCam');
-      v.srcObject = camStream;
+      v.srcObject = liveStream;
       v.style.display = 'block';
+    } else if (srcType === 'camera' && navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+      liveStream = await navigator.mediaDevices.getUserMedia({ video: true, audio: true });
+      const v = $('liveCam');
+      v.srcObject = liveStream;
+      v.style.display = 'block';
+    } else {
+      $('liveCam').style.display = 'none';
     }
   } catch {
     $('liveCam').style.display = 'none';
@@ -1236,10 +1492,10 @@ $('stopLiveBtn').onclick = () => {
   $('startLiveBtn').style.display = '';
   $('stopLiveBtn').style.display = 'none';
   $('liveTitle').textContent = 'פתח שידור לייב חדש או הצטרף לשידור פעיל';
-  $('liveSub').textContent = 'שתף מצלמה או שדר חדר לייב עם צ׳אט בזמן אמת';
-  if (camStream) {
-    camStream.getTracks().forEach(t => t.stop());
-    camStream = null;
+  $('liveSub').textContent = 'תן כותרת, קבע זמן, שתף מסך/מצלמה ושוחח בצ׳אט החי';
+  if (liveStream) {
+    liveStream.getTracks().forEach(t => t.stop());
+    liveStream = null;
   }
   const v = $('liveCam');
   v.srcObject = null;
@@ -1262,9 +1518,9 @@ function renderLiveHub() {
   const chat = $('liveChat');
   chat.textContent = '';
   if (!liveMessages.length) {
-    chat.appendChild(el('small', '', 'אין עדיין הודעות בצ׳אט הלייב — היה הראשון לכתוב!'));
+    chat.appendChild(el('small', '', 'אין עדיין הודעות בצ׳אט הלייב — היכנס וכתוב הודעה!'));
   } else {
-    liveMessages.slice(-25).forEach(m => {
+    liveMessages.slice(-30).forEach(m => {
       chat.appendChild(el('div', 'msg them', m.sender + ': ' + m.text));
     });
     chat.scrollTop = chat.scrollHeight;
@@ -1273,17 +1529,19 @@ function renderLiveHub() {
   const roomsBox = $('liveRoomsList');
   roomsBox.textContent = '';
   if (!liveRooms.length) {
-    roomsBox.appendChild(el('small', '', 'אין שידורים פעילים כרגע. לחץ על "פתח לייב" כדי להתחיל שידור!'));
+    roomsBox.appendChild(el('small', '', 'אין שידורים פעילים כרגע. תן שם ללייב ולחץ על "פתח לייב"!'));
   } else {
     roomsBox.appendChild(el('b', '', 'שידורים פעילים'));
     liveRooms.forEach(r => {
       const row = el('div', 'u');
+      const timeLabel = r.schedule ? (' · 🕒 ' + r.schedule.replace('T', ' ')) : '';
       row.append(
         avatar(r.hostId, 34),
-        el('div', 'grow', r.topic + ' (' + (r.hostName || nameOf(r.hostId)) + ')'),
-        btn('צפה', 's', () => {
+        el('div', 'grow', r.topic + ' (' + (r.hostName || nameOf(r.hostId)) + timeLabel + ')'),
+        btn('הצטרף', 's', () => {
           $('liveTitle').textContent = '🔴 צופה בלייב: ' + r.topic;
-          $('liveSub').textContent = 'מארח: ' + (r.hostName || nameOf(r.hostId));
+          $('liveSub').textContent = 'מארח: ' + (r.hostName || nameOf(r.hostId)) + timeLabel + ' · כתוב למטה בצ׳אט';
+          $('liveMsgIn').focus();
         })
       );
       roomsBox.appendChild(row);
