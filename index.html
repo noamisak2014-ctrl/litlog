@@ -17,7 +17,7 @@
   --pu:#8a4fff;
   --gold:#ffb800;
   --ok:#19d686;
-  --line:rgba(255,255,255,.11);
+  --line:rgba(255,255,255,.12);
   --sheet:#10101c;
 }
 :root{
@@ -36,6 +36,78 @@ body{
   color:var(--text);
   font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
 }
+
+/* Splash Intro Animation */
+.splash{
+  position:fixed;inset:0;z-index:99;
+  background:radial-gradient(circle at 50% 35%, #191233 0%, #050509 75%);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;
+  transition:opacity .55s ease, visibility .55s ease;
+}
+.splash.hide{opacity:0;visibility:hidden;pointer-events:none}
+.splash-scene{
+  position:relative;width:240px;height:190px;
+  display:flex;align-items:center;justify-content:center;
+}
+.splash-phone{
+  width:104px;height:164px;border-radius:22px;
+  background:linear-gradient(160deg,#151526,#0b0b14);
+  border:2px solid rgba(37,244,238,.6);
+  box-shadow:0 0 32px rgba(37,244,238,.25), 0 0 40px rgba(254,44,85,.22);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  position:relative;overflow:hidden;
+  animation:phonePulse 2.4s ease-in-out forwards;
+}
+.splash-person{
+  font-size:2.4rem;
+  animation:creatorWave .9s ease-in-out infinite alternate;
+}
+.splash-vid-card{
+  position:absolute;bottom:18px;
+  background:linear-gradient(90deg,var(--rd),var(--pu));
+  color:#fff;font-size:.72rem;font-weight:900;
+  padding:4px 10px;border-radius:999px;
+  box-shadow:0 4px 14px rgba(254,44,85,.5);
+  animation:videoFlyUp 1.5s cubic-bezier(.22,1,.36,1) forwards;
+}
+.splash-big-l{
+  position:absolute;
+  font:900 7.4rem "Segoe UI",Arial,sans-serif;
+  color:#fff;
+  text-shadow:4px 4px 0 var(--rd), -4px -4px 0 var(--cy), 0 0 40px rgba(37,244,238,.55);
+  opacity:0;
+  transform:scale(.3) rotate(-12deg);
+  animation:bigLReveal 1.1s cubic-bezier(.18,1.35,.4,1) 1.05s forwards;
+}
+.splash-caption{
+  font-weight:800;font-size:.95rem;color:var(--cy);letter-spacing:.4px;
+  opacity:0;animation:fadeUp .6s ease 1.25s forwards;
+}
+@keyframes creatorWave{
+  from{transform:translateY(0) scale(1)}
+  to{transform:translateY(-4px) scale(1.06)}
+}
+@keyframes videoFlyUp{
+  0%{transform:translateY(26px) scale(.7);opacity:0}
+  45%{transform:translateY(-10px) scale(1.05);opacity:1}
+  100%{transform:translateY(-64px) scale(.6);opacity:0}
+}
+@keyframes phonePulse{
+  0%{transform:scale(.95);opacity:1}
+  55%{transform:scale(1);opacity:1}
+  100%{transform:scale(.82);opacity:.18}
+}
+@keyframes bigLReveal{
+  0%{opacity:0;transform:scale(.25) rotate(-14deg)}
+  70%{opacity:1;transform:scale(1.08) rotate(3deg)}
+  100%{opacity:1;transform:scale(1) rotate(0deg)}
+}
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(8px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+/* App Shell + Device Mode Differences (Desktop vs Mobile) */
 .app{
   height:100%;
   width:100%;
@@ -47,10 +119,34 @@ body{
   overflow:hidden;
   background:linear-gradient(180deg, rgba(16,16,29,.98), rgba(7,7,13,.99));
   box-shadow:0 0 60px rgba(0,0,0,.65), 0 0 0 1px var(--line);
+  transition:max-width .25s ease, border-radius .25s ease, box-shadow .25s ease;
+}
+body.mode-desktop .app{
+  max-width:760px;
+  margin:12px auto;
+  height:calc(100% - 24px);
+  border-radius:26px;
+  border:1.5px solid rgba(37,244,238,.32);
+  box-shadow:0 24px 80px rgba(0,0,0,.85), 0 0 32px rgba(37,244,238,.12);
+}
+body.mode-desktop header{
+  padding:12px 18px 6px;
+  background:rgba(255,255,255,.025);
+}
+body.mode-desktop .post .info{
+  padding-inline:24px;
+}
+body.mode-mobile .app{
+  max-width:440px;
+  border-radius:0;
+}
+body.mode-mobile header{
+  padding:8px 10px 4px;
 }
 @media (max-width:600px){
-  .app{max-width:100%;box-shadow:none}
+  body.mode-desktop .app, .app{max-width:100%;height:100%;margin:0;border-radius:0;box-shadow:none}
 }
+
 header{
   display:flex;
   align-items:center;
@@ -66,6 +162,12 @@ header{
   direction:ltr;
   unicode-bidi:isolate;
   flex-shrink:0;
+}
+.dev-badge{
+  font-size:.68rem;font-weight:900;
+  padding:2px 7px;border-radius:999px;
+  background:rgba(37,244,238,.12);border:1px solid rgba(37,244,238,.35);
+  color:var(--cy);margin-inline-start:6px;
 }
 .hr{display:flex;gap:7px;align-items:center;flex-wrap:wrap}
 .ib{
@@ -153,26 +255,45 @@ header{
 .btn:hover{transform:translateY(-1px)}
 .btn.s{padding:6px 11px;font-size:.8rem;border-radius:10px;box-shadow:-2px 0 0 var(--cy)}
 .btn.g{background:var(--card2);color:var(--text);box-shadow:none;border:1px solid var(--line)}
-.btn.yt-sub{
-  background:linear-gradient(90deg,#ff2a55,#ff5e3a);
-  color:#fff;border-radius:999px;padding:6px 13px;font-size:.78rem;font-weight:900;
-  box-shadow:0 0 14px rgba(255,42,85,.42);border:0;cursor:pointer;
+
+/* Clean Sleek Follow Button */
+.follow-pill-btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:5px;
+  padding:6px 14px;
+  border-radius:999px;
+  font-size:.8rem;
+  font-weight:800;
+  letter-spacing:.2px;
+  cursor:pointer;
+  border:1px solid rgba(255,255,255,.18);
+  background:linear-gradient(135deg,#fe2c55,#ff5a36);
+  color:#fff;
+  box-shadow:0 4px 14px rgba(254,44,85,.35);
+  transition:transform .15s ease, background .2s ease, box-shadow .2s ease, border-color .2s ease;
+  position:relative;
+  z-index:3;
 }
-.btn.yt-sub.on{
-  background:rgba(255,255,255,.14);
-  color:#fff;border:1px solid rgba(37,244,238,.65);
-  box-shadow:0 0 12px rgba(37,244,238,.22);
+.follow-pill-btn:hover{
+  transform:translateY(-1px) scale(1.03);
+  box-shadow:0 6px 18px rgba(254,44,85,.5);
 }
-.btn:disabled{opacity:.55;cursor:not-allowed;transform:none}
+.follow-pill-btn:active{
+  transform:scale(.95);
+}
+.follow-pill-btn.on{
+  background:rgba(18,22,34,.85);
+  color:var(--cy);
+  border:1px solid rgba(37,244,238,.6);
+  box-shadow:0 0 14px rgba(37,244,238,.22);
+}
 
 .follow-glow-banner{
   margin-bottom:6px;
   display:inline-flex;align-items:center;gap:6px;
   padding:4px 11px;border-radius:999px;
-  background:linear-gradient(90deg,rgba(37,244,238,.22),rgba(138,79,255,.28),rgba(254,44,85,.24));
-  border:1px solid rgba(37,244,238,.6);
-  box-shadow:0 0 14px rgba(37,244,238,.25);
-  font-size:.78rem;font-weight:900;color:#fff;
+  background:linear-gradient(90deg,rgba(37,244,238,.18),rgba(138,79,255,.24));
+  border:1px solid rgba(37,244,238,.55);
+  font-size:.76rem;font-weight:800;color:#e8ffff;
 }
 
 #feed{flex:1;overflow-y:auto;scroll-snap-type:y mandatory}
@@ -219,8 +340,9 @@ header{
   padding:66px 14px 18px;
   background:linear-gradient(transparent,rgba(0,0,0,.92));
   padding-inline-end:76px;
+  z-index:2;
 }
-.who{display:flex;align-items:center;gap:8px;font-weight:800;margin-bottom:6px;flex-wrap:wrap}
+.who{display:flex;align-items:center;gap:10px;font-weight:800;margin-bottom:6px;flex-wrap:wrap}
 .who-click{display:inline-flex;align-items:center;gap:8px;cursor:pointer}
 .by{font-size:.8rem;color:var(--cy);margin-bottom:4px;font-weight:700}
 .cat-tag{
@@ -232,6 +354,7 @@ header{
 .acts{
   position:absolute;bottom:22px;inset-inline-end:10px;
   display:flex;flex-direction:column;gap:4px;align-items:center;
+  z-index:3;
 }
 .act{
   background:rgba(255,255,255,.16);backdrop-filter:blur(6px);
@@ -270,7 +393,7 @@ header{
   position:absolute;inset-inline:0;bottom:0;max-height:90%;
   background:var(--sheet);border-top:2px solid var(--cy);
   border-radius:22px 22px 0 0;padding:16px;display:none;
-  flex-direction:column;gap:10px;z-index:5;
+  flex-direction:column;gap:10px;z-index:6;
   box-shadow:0 -12px 45px rgba(0,0,0,.72);overflow-y:auto;
 }
 .sheet.open{display:flex}
@@ -303,20 +426,61 @@ input[type=text],input[type=datetime-local],select,textarea,input[type=file]{
 .msg.them{align-self:flex-end;background:var(--card2);border:1px solid var(--line);color:var(--text)}
 .live-stage{background:radial-gradient(circle at top,#28104f,#080810);border:1px solid rgba(254,44,85,.65);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:10px;color:#fff}
 .live-badge{display:inline-flex;align-items:center;gap:6px;background:var(--rd);color:#fff;font-weight:900;font-size:.78rem;padding:3px 10px;border-radius:999px;align-self:flex-start}
-.ob{position:absolute;inset:0;z-index:9;background:radial-gradient(circle at 20% 10%,rgba(37,244,238,.28),transparent 50%),radial-gradient(circle at 80% 90%,rgba(254,44,85,.28),transparent 50%),var(--bg);display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center;overflow-y:auto}
+.live-on-air-card{
+  background:linear-gradient(135deg,rgba(254,44,85,.2),rgba(138,79,255,.22));
+  border:1px solid rgba(254,44,85,.7);
+  border-radius:14px;
+  padding:12px;
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+}
+
+/* Onboarding + Saved Accounts */
+.ob{position:absolute;inset:0;z-index:9;background:radial-gradient(circle at 20% 10%,rgba(37,244,238,.28),transparent 50%),radial-gradient(circle at 80% 90%,rgba(254,44,85,.28),transparent 50%),var(--bg);display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:20px;text-align:center;overflow-y:auto}
 .ob.open{display:flex}
-.ob .logo{font-size:3.4rem}
-.pick{display:flex;gap:14px;width:100%}
-.opt{flex:1;border:2px solid var(--line);background:var(--card);border-radius:20px;padding:18px 8px;cursor:pointer;color:var(--text);font:inherit;font-weight:800;display:flex;flex-direction:column;align-items:center;gap:8px}
-.opt .av{width:84px;height:84px;font-size:2.8rem}
-.opt.sel{border-color:var(--cy);box-shadow:-4px 0 0 var(--cy),4px 0 0 var(--rd)}
-.ob input,.ob textarea{max-width:340px}
+.ob .logo{font-size:3.1rem}
+.pick{display:flex;gap:12px;width:100%;max-width:360px}
+.opt{flex:1;border:2px solid var(--line);background:var(--card);border-radius:18px;padding:14px 8px;cursor:pointer;color:var(--text);font:inherit;font-weight:800;display:flex;flex-direction:column;align-items:center;gap:6px}
+.opt .av{width:72px;height:72px;font-size:2.4rem}
+.opt.sel{border-color:var(--cy);box-shadow:-3px 0 0 var(--cy),3px 0 0 var(--rd)}
+.dev-opt{
+  flex:1;border:2px solid var(--line);background:var(--card2);
+  border-radius:14px;padding:10px 8px;cursor:pointer;color:var(--text);
+  font:inherit;font-weight:800;display:flex;align-items:center;justify-content:center;gap:6px;
+}
+.dev-opt.sel{
+  border-color:var(--cy);
+  background:rgba(37,244,238,.12);
+  box-shadow:0 0 14px rgba(37,244,238,.22);
+}
+.saved-accounts-box{
+  width:100%;max-width:360px;background:var(--card);border:1px solid var(--line);
+  border-radius:14px;padding:10px;display:flex;flex-direction:column;gap:8px;text-align:start;
+}
+.ob input,.ob textarea{max-width:360px}
 </style>
 </head>
-<body>
+<body class="mode-mobile">
+
+<!-- Opening Splash Animation -->
+<div class="splash" id="splashScreen">
+  <div class="splash-scene">
+    <div class="splash-phone">
+      <div class="splash-person">🧑‍💻</div>
+      <div class="splash-vid-card">🎬 מעלה סרטון...</div>
+    </div>
+    <div class="splash-big-l">L</div>
+  </div>
+  <div class="splash-caption">Litlog · יוצרים תוכן ביחד</div>
+</div>
+
 <div class="app">
 <header>
-<span class="logo">Litlog</span>
+<div style="display:flex;align-items:center">
+  <span class="logo">Litlog</span>
+  <span class="dev-badge" id="devModeBadge">📱 מובייל</span>
+</div>
 <div class="hr">
 <button class="live-pill" id="liveBtn" aria-label="לייב">🔴 LIVE</button>
 <button class="ib" id="chatHubBtn" aria-label="הודעות">💬</button>
@@ -400,39 +564,79 @@ input[type=text],input[type=datetime-local],select,textarea,input[type=file]{
 <div class="live-stage" id="liveStage">
 <span class="live-badge">🔴 LIVE STUDIO</span>
 <b id="liveTitle">פתח שידור לייב חדש או הצטרף לשידור פעיל</b>
-<small id="liveSub" style="color:#d6d6f0">תן כותרת, קבע זמן, שתף מסך/מצלמה ושוחח בצ'אט החי</small>
-<video id="liveCam" playsinline autoplay muted style="display:none;width:100%;max-height:210px;border-radius:12px;background:#000;object-fit:contain"></video>
-<input type="text" id="liveTopic" placeholder="כותרת הלייב (למשל: לייב לגברים / גיימינג)..." maxlength="70">
-<div class="row">
-<input type="datetime-local" id="liveSchedule" title="זמן הלייב">
-<select id="liveSourceType">
-<option value="screen">🖥️ שיתוף מסך</option>
-<option value="camera">📷 מצלמה</option>
-<option value="room">🎙️ חדר לייב בלבד</option>
-</select>
+<small id="liveSub" style="color:#d6d6f0">תן כותרת, קבע זמן, שתף מסך/מצלמה והכנס משתמשים ללייב</small>
+<video id="liveCam" playsinline autoplay muted style="display:none;width:100%;max-height:220px;border-radius:12px;background:#000;object-fit:contain"></video>
+
+<div id="liveSetupBox" style="display:flex;flex-direction:column;gap:8px">
+  <input type="text" id="liveTopic" placeholder="כותרת הלייב (למשל: לייב גיימינג / שיחה פתוחה)..." maxlength="70">
+  <div class="row">
+    <input type="datetime-local" id="liveSchedule" title="זמן הלייב">
+    <select id="liveSourceType">
+      <option value="screen">🖥️ שיתוף מסך</option>
+      <option value="camera">📷 מצלמה</option>
+      <option value="room">🎙️ חדר לייב בלבד</option>
+    </select>
+  </div>
 </div>
+
 <div class="row">
-<button class="btn s" id="startLiveBtn">פתח לייב</button>
-<button class="btn s g" id="stopLiveBtn" style="display:none">סיים לייב</button>
+  <button class="btn s" id="startLiveBtn">🔴 פתח לייב עכשיו</button>
+  <button class="btn s g" id="stopLiveBtn" style="display:none">סיים לייב</button>
 </div>
+
+<div id="liveActiveControls" style="display:none;flex-direction:column;gap:8px" class="live-on-air-card">
+  <div class="row" style="justify-content:space-between">
+    <b>👥 משתתפים וצופים בלייב (<span id="liveViewersCount">1</span>)</b>
+    <span style="font-size:.76rem;color:var(--ok)">● מחובר לשידור</span>
+  </div>
+  <div id="liveParticipantsList" class="row" style="gap:6px"></div>
+  <div class="row">
+    <select id="inviteUserSelect"></select>
+    <button class="btn s" id="inviteUserBtn">הכנס ללייב</button>
+  </div>
+</div>
+
 <div class="chat-box" id="liveChat" style="max-height:150px"></div>
 <div class="row">
-<input type="text" id="liveMsgIn" placeholder="כתוב בצ'אט הלייב..." maxlength="240">
-<button class="btn s" id="liveMsgSend">שלח</button>
+  <input type="text" id="liveMsgIn" placeholder="כתוב בצ׳אט הלייב..." maxlength="240">
+  <button class="btn s" id="liveMsgSend">שלח</button>
 </div>
 </div>
 <div class="list" id="liveRoomsList"></div>
 </div>
 
+<!-- Onboarding / Device Choice / Avatar / Saved Users -->
 <div class="ob" id="pm">
 <span class="logo">Litlog</span>
-<h2 id="pt" style="margin:0">מי אתה?</h2>
-<div class="pick">
-<button class="opt" data-a="alien"><span class="av" style="background:linear-gradient(135deg,#25f4ee,#6b2cff)">👽</span>חייזר</button>
-<button class="opt" data-a="bird"><span class="av" style="background:linear-gradient(135deg,#fe2c55,#ffb300)">🐦</span>ציפור</button>
+<h2 id="pt" style="margin:0">הגדרת משתמש</h2>
+
+<div id="savedAccountsWrap" class="saved-accounts-box" style="display:none">
+  <b style="font-size:.86rem;color:var(--cy)">💾 משתמשים שמורים במכשיר (כניסה מהירה)</b>
+  <div id="savedAccountsList" class="list"></div>
 </div>
+
+<div style="width:100%;max-width:360px;text-align:start">
+  <small style="display:block;margin-bottom:6px;font-weight:800">1. מאיפה אתה מתחבר?</small>
+  <div class="pick">
+    <button type="button" class="dev-opt" data-dev="mobile">📱 מהטלפון</button>
+    <button type="button" class="dev-opt" data-dev="desktop">💻 מהמחשב</button>
+  </div>
+</div>
+
+<div style="width:100%;max-width:360px;text-align:start">
+  <small style="display:block;margin-bottom:6px;font-weight:800">2. בחר דמות</small>
+  <div class="pick">
+    <button type="button" class="opt" data-a="alien"><span class="av" style="background:linear-gradient(135deg,#25f4ee,#6b2cff)">👽</span>חייזר</button>
+    <button type="button" class="opt" data-a="bird"><span class="av" style="background:linear-gradient(135deg,#fe2c55,#ffb300)">🐦</span>ציפור</button>
+  </div>
+</div>
+
 <input type="text" id="pn" placeholder="כינוי" maxlength="20">
 <textarea id="pb" rows="2" placeholder="קצת עליך (לא חובה)" maxlength="80"></textarea>
+<label style="display:flex;align-items:center;gap:8px;font-size:.86rem;color:var(--text);max-width:360px;cursor:pointer">
+  <input type="checkbox" id="saveUserCheck" checked style="width:18px;height:18px;accent-color:var(--cy)">
+  <span>💾 שמור משתמש זה לכניסה מהירה בעתיד</span>
+</label>
 <div class="err" id="perr"></div>
 <div class="row"><button class="btn" id="psave">בוא נתחיל</button><button class="btn g" id="pcancel" style="display:none">ביטול</button></div>
 </div>
@@ -448,7 +652,14 @@ const EMO = { alien: '👽', bird: '🐦' };
 const EM = ['❤️', '😂', '😮', '🔥', '👏', '🙏'];
 const CATEGORIES = ['הכל', 'גיימינג', 'אמונה והשראה', 'יצירה ולייב', 'חברים וצחוק', 'כללי'];
 const MAXV = 30;
-const STORE_KEY = 'litlog_local_state_v5';
+const STORE_KEY = 'litlog_local_state_v6';
+const SAVED_ACCOUNTS_KEY = 'litlog_saved_accounts_v1';
+
+// Run opening splash animation
+setTimeout(() => {
+  const sp = $('splashScreen');
+  if (sp) sp.classList.add('hide');
+}, 2400);
 
 let uid = localStorage.getItem('litlog_uid');
 if (!uid) {
@@ -457,6 +668,7 @@ if (!uid) {
 }
 
 let state = loadLocalState();
+let savedAccounts = loadSavedAccounts();
 let posts = [];
 let likes = state.likes || [];
 let comments = state.comments || [];
@@ -470,27 +682,38 @@ let chans = state.chans || {};
 let liveRooms = state.liveRooms || [];
 let liveMessages = state.liveMessages || [];
 let postMeta = state.postMeta || {};
-let openPost = null, editing = null, ready = false, pick = 'alien';
+let openPost = null, editing = null, ready = false, pick = 'alien', devicePick = localStorage.getItem('litlog_device') || 'mobile';
 let tab = 'foryou', activeCategory = 'הכל', chan = null, lastKey = '';
-let viewUser = null, chatPeer = null, soundEnabled = true, isHostingLive = false, liveStream = null;
+let viewUser = null, chatPeer = null, soundEnabled = true, activeLiveRoomHost = null, liveStream = null;
 
 function loadLocalState() {
-  try {
-    return JSON.parse(localStorage.getItem(STORE_KEY) || '{}');
-  } catch {
-    return {};
-  }
+  try { return JSON.parse(localStorage.getItem(STORE_KEY) || '{}'); } catch { return {}; }
 }
-
 function saveLocalState() {
   try {
     localStorage.setItem(STORE_KEY, JSON.stringify({
       likes, comments, believes, creacts, follows, friends, messages, profs, chans, liveRooms, liveMessages, postMeta
     }));
-  } catch (e) {
-    console.warn('Local state save warning:', e);
-  }
+  } catch (e) { console.warn('Local state save warning:', e); }
 }
+
+function loadSavedAccounts() {
+  try { return JSON.parse(localStorage.getItem(SAVED_ACCOUNTS_KEY) || '[]'); } catch { return []; }
+}
+function saveSavedAccounts() {
+  try { localStorage.setItem(SAVED_ACCOUNTS_KEY, JSON.stringify(savedAccounts)); } catch {}
+}
+
+function applyDeviceMode(mode) {
+  devicePick = mode === 'desktop' ? 'desktop' : 'mobile';
+  localStorage.setItem('litlog_device', devicePick);
+  document.body.classList.toggle('mode-desktop', devicePick === 'desktop');
+  document.body.classList.toggle('mode-mobile', devicePick === 'mobile');
+  const badge = $('devModeBadge');
+  if (badge) badge.textContent = devicePick === 'desktop' ? '💻 מחשב' : '📱 מובייל';
+  document.querySelectorAll('.dev-opt').forEach(b => b.classList.toggle('sel', b.dataset.dev === devicePick));
+}
+applyDeviceMode(devicePick);
 
 const hue = s => { let h = 0; for (const c of String(s)) h = (h * 31 + c.charCodeAt(0)) % 360; return h; };
 function el(t, cls, txt) { const e = document.createElement(t); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
@@ -528,7 +751,6 @@ function renderCategoryBar() {
 function parseEncodedPostText(rawText, postId) {
   const txt = rawText || '';
   const localMeta = postMeta[postId] || {};
-  // Support optional encoded JSON tag at end: [[META:{"cat":"...","cardType":"black_belief","belief":"..."}]]
   const match = txt.match(/\[\[META:(.*?)\]\]\s*$/);
   if (match) {
     try {
@@ -645,7 +867,7 @@ async function init() {
   await Promise.all([fetchPosts(), syncAllTables()]);
   refresh();
 
-  sb.channel('litlog-realtime-hub-v5')
+  sb.channel('litlog-realtime-hub-v6')
     .on('postgres_changes', { event: '*', schema: 'public', table: 'posts' }, async () => {
       await fetchPosts();
       refresh();
@@ -669,7 +891,6 @@ async function init() {
     })
     .subscribe();
 
-  // Polling backup so updates appear across tabs even if realtime replication isn't enabled on every table
   setInterval(async () => {
     await Promise.all([fetchPosts(), syncAllTables()]);
     refresh();
@@ -827,8 +1048,10 @@ function renderFeed() {
     w.appendChild(whoClick);
 
     if (p.authorId !== uid) {
-      const fBtn = el('button', 'yt-sub' + (isFollowingAuthor ? ' on' : ''), isFollowingAuthor ? 'עוקב ✓' : 'עקוב');
+      const fBtn = el('button', 'follow-pill-btn' + (isFollowingAuthor ? ' on' : ''), isFollowingAuthor ? '✓ עוקב' : '+ עקוב');
+      fBtn.type = 'button';
       fBtn.onclick = async ev => {
+        ev.preventDefault();
         ev.stopPropagation();
         await toggleFollowUser(p.authorId);
       };
@@ -867,17 +1090,21 @@ function renderFeed() {
 }
 
 async function toggleFollowUser(targetId) {
+  if (!targetId || targetId === uid) return;
   const on = followingSet().has(targetId);
   if (on) {
     follows = follows.filter(item => !(item.from === uid && item.to === targetId));
+    lastKey = '';
+    saveLocalState();
+    refresh();
     await sb.from('follows').delete().eq('follower_uid', uid).eq('following_uid', targetId).catch(() => {});
   } else {
     follows.push({ from: uid, to: targetId });
+    lastKey = '';
+    saveLocalState();
+    refresh();
     await sb.from('follows').upsert({ follower_uid: uid, following_uid: targetId }, { onConflict: 'follower_uid,following_uid' }).catch(() => {});
   }
-  lastKey = '';
-  saveLocalState();
-  refresh();
 }
 
 function updateCounts() {
@@ -1194,7 +1421,8 @@ function friendBtn(x) {
 
 function followBtn(x) {
   const on = followingSet().has(x);
-  const b = el('button', 'yt-sub' + (on ? ' on' : ''), on ? 'עוקב ✓' : 'עקוב');
+  const b = el('button', 'follow-pill-btn' + (on ? ' on' : ''), on ? '✓ עוקב' : '+ עקוב');
+  b.type = 'button';
   b.onclick = () => toggleFollowUser(x);
   return b;
 }
@@ -1284,7 +1512,7 @@ function showUser(x, silent) {
   const actionRow = el('div', 'row');
   actionRow.style.justifyContent = 'center';
   if (x === uid) {
-    actionRow.appendChild(btn('ערוך פרופיל', 's g', () => openProfile(false)));
+    actionRow.appendChild(btn('ערוך פרופיל / החלף משתמש', 's g', () => openProfile(false)));
     actionRow.appendChild(btn('הודעות', 's g', () => openMessagesHub()));
     actionRow.appendChild(btn('🔴 לייב', 's', () => openLiveHub()));
   } else {
@@ -1442,7 +1670,7 @@ $('msend').onclick = async () => {
 
 $('chatHubBtn').onclick = () => { if (ready) openMessagesHub(); };
 
-// Live Studio (Title, Schedule, Screen Share / Camera, Live Chat)
+// Live Studio (Full Live View, Inviting/Adding Other Users, Active Rooms)
 function openLiveHub() {
   renderLiveHub();
   openSheet('ls');
@@ -1453,18 +1681,20 @@ $('startLiveBtn').onclick = async () => {
   const topic = ($('liveTopic').value || '').trim() || ('לייב של ' + nameOf(uid));
   const schedVal = $('liveSchedule').value || '';
   const srcType = $('liveSourceType').value || 'screen';
-  isHostingLive = true;
-  $('startLiveBtn').style.display = 'none';
-  $('stopLiveBtn').style.display = '';
-  $('liveTitle').textContent = '🔴 בשידור חי: ' + topic;
-  $('liveSub').textContent = schedVal
-    ? ('מארח: ' + nameOf(uid) + ' · זמן מתוזמן: ' + schedVal.replace('T', ' '))
-    : ('מארח: ' + nameOf(uid) + ' · שידור חי פתוח לצופים');
 
   liveRooms = [
-    { hostId: uid, hostName: nameOf(uid), topic, schedule: schedVal, srcType, startedAt: Date.now() },
+    {
+      hostId: uid,
+      hostName: nameOf(uid),
+      topic,
+      schedule: schedVal,
+      srcType,
+      participants: [uid],
+      startedAt: Date.now()
+    },
     ...liveRooms.filter(r => r.hostId !== uid)
   ];
+  activeLiveRoomHost = uid;
   saveLocalState();
 
   try {
@@ -1484,15 +1714,18 @@ $('startLiveBtn').onclick = async () => {
   } catch {
     $('liveCam').style.display = 'none';
   }
+
+  liveMessages.push({
+    id: 'lm_' + Date.now(),
+    sender: 'מערכת',
+    text: '🔴 ' + nameOf(uid) + ' פתח שידור חי: "' + topic + '"',
+    createdAt: Date.now()
+  });
+  saveLocalState();
   renderLiveHub();
 };
 
 $('stopLiveBtn').onclick = () => {
-  isHostingLive = false;
-  $('startLiveBtn').style.display = '';
-  $('stopLiveBtn').style.display = 'none';
-  $('liveTitle').textContent = 'פתח שידור לייב חדש או הצטרף לשידור פעיל';
-  $('liveSub').textContent = 'תן כותרת, קבע זמן, שתף מסך/מצלמה ושוחח בצ׳אט החי';
   if (liveStream) {
     liveStream.getTracks().forEach(t => t.stop());
     liveStream = null;
@@ -1500,9 +1733,32 @@ $('stopLiveBtn').onclick = () => {
   const v = $('liveCam');
   v.srcObject = null;
   v.style.display = 'none';
-  liveRooms = liveRooms.filter(r => r.hostId !== uid);
+  if (activeLiveRoomHost === uid) {
+    liveRooms = liveRooms.filter(r => r.hostId !== uid);
+  }
+  activeLiveRoomHost = null;
   saveLocalState();
   renderLiveHub();
+};
+
+$('inviteUserBtn').onclick = () => {
+  const sel = $('inviteUserSelect');
+  const targetUser = sel ? sel.value : '';
+  if (!targetUser || !activeLiveRoomHost) return;
+  const room = liveRooms.find(r => r.hostId === activeLiveRoomHost);
+  if (!room) return;
+  room.participants = room.participants || [room.hostId];
+  if (!room.participants.includes(targetUser)) {
+    room.participants.push(targetUser);
+    liveMessages.push({
+      id: 'lm_' + Date.now(),
+      sender: 'מערכת',
+      text: '✨ ' + nameOf(targetUser) + ' הצטרף לשידור החי!',
+      createdAt: Date.now()
+    });
+    saveLocalState();
+    renderLiveHub();
+  }
 };
 
 $('liveMsgSend').onclick = () => {
@@ -1515,6 +1771,53 @@ $('liveMsgSend').onclick = () => {
 };
 
 function renderLiveHub() {
+  const currentRoom = liveRooms.find(r => r.hostId === activeLiveRoomHost) || liveRooms.find(r => r.hostId === uid);
+  if (currentRoom) {
+    activeLiveRoomHost = currentRoom.hostId;
+    const isHost = currentRoom.hostId === uid;
+    const timeLabel = currentRoom.schedule ? (' · 🕒 ' + currentRoom.schedule.replace('T', ' ')) : '';
+    $('liveTitle').textContent = (isHost ? '🔴 אתה משדר בלייב: ' : '🔴 צופה בלייב: ') + currentRoom.topic;
+    $('liveSub').textContent = 'מארח: ' + (currentRoom.hostName || nameOf(currentRoom.hostId)) + timeLabel;
+    $('liveSetupBox').style.display = 'none';
+    $('startLiveBtn').style.display = 'none';
+    $('stopLiveBtn').style.display = '';
+    $('stopLiveBtn').textContent = isHost ? 'סיים לייב' : 'צא מהלייב';
+    $('liveActiveControls').style.display = 'flex';
+
+    const parts = currentRoom.participants || [currentRoom.hostId];
+    $('liveViewersCount').textContent = String(parts.length);
+    const pList = $('liveParticipantsList');
+    pList.textContent = '';
+    parts.forEach(pid => {
+      const chip = el('span', 'cat-tag', (EMO[(profs[pid] || {}).avatar] || '🙂') + ' ' + nameOf(pid));
+      pList.appendChild(chip);
+    });
+
+    const invSel = $('inviteUserSelect');
+    invSel.textContent = '';
+    const candidates = knownUserIds().filter(id => !parts.includes(id));
+    if (!candidates.length) {
+      const op = el('option', '', 'אין משתמשים נוספים להוספה');
+      op.value = '';
+      invSel.appendChild(op);
+      $('inviteUserBtn').disabled = true;
+    } else {
+      $('inviteUserBtn').disabled = false;
+      candidates.forEach(cid => {
+        const op = el('option', '', nameOf(cid));
+        op.value = cid;
+        invSel.appendChild(op);
+      });
+    }
+  } else {
+    $('liveTitle').textContent = 'פתח שידור לייב חדש או הצטרף לשידור פעיל';
+    $('liveSub').textContent = 'תן כותרת, קבע זמן, שתף מסך/מצלמה והכנס משתמשים ללייב';
+    $('liveSetupBox').style.display = 'flex';
+    $('startLiveBtn').style.display = '';
+    $('stopLiveBtn').style.display = 'none';
+    $('liveActiveControls').style.display = 'none';
+  }
+
   const chat = $('liveChat');
   chat.textContent = '';
   if (!liveMessages.length) {
@@ -1529,19 +1832,30 @@ function renderLiveHub() {
   const roomsBox = $('liveRoomsList');
   roomsBox.textContent = '';
   if (!liveRooms.length) {
-    roomsBox.appendChild(el('small', '', 'אין שידורים פעילים כרגע. תן שם ללייב ולחץ על "פתח לייב"!'));
+    roomsBox.appendChild(el('small', '', 'אין שידורים פעילים כרגע. תן שם ללייב ולחץ על "פתח לייב עכשיו"!'));
   } else {
-    roomsBox.appendChild(el('b', '', 'שידורים פעילים'));
+    roomsBox.appendChild(el('b', '', '🔴 שידורים פעילים עכשיו (' + liveRooms.length + ')'));
     liveRooms.forEach(r => {
       const row = el('div', 'u');
       const timeLabel = r.schedule ? (' · 🕒 ' + r.schedule.replace('T', ' ')) : '';
+      const countLabel = ' · 👥 ' + ((r.participants && r.participants.length) || 1);
       row.append(
         avatar(r.hostId, 34),
-        el('div', 'grow', r.topic + ' (' + (r.hostName || nameOf(r.hostId)) + timeLabel + ')'),
-        btn('הצטרף', 's', () => {
-          $('liveTitle').textContent = '🔴 צופה בלייב: ' + r.topic;
-          $('liveSub').textContent = 'מארח: ' + (r.hostName || nameOf(r.hostId)) + timeLabel + ' · כתוב למטה בצ׳אט';
-          $('liveMsgIn').focus();
+        el('div', 'grow', r.topic + ' (' + (r.hostName || nameOf(r.hostId)) + timeLabel + countLabel + ')'),
+        btn(activeLiveRoomHost === r.hostId ? 'בתוך הלייב ✓' : 'היכנס ללייב', 's', () => {
+          r.participants = r.participants || [r.hostId];
+          if (!r.participants.includes(uid)) {
+            r.participants.push(uid);
+            liveMessages.push({
+              id: 'lm_' + Date.now(),
+              sender: 'מערכת',
+              text: '👋 ' + nameOf(uid) + ' נכנס לשידור החי!',
+              createdAt: Date.now()
+            });
+          }
+          activeLiveRoomHost = r.hostId;
+          saveLocalState();
+          renderLiveHub();
         })
       );
       roomsBox.appendChild(row);
@@ -1549,24 +1863,73 @@ function renderLiveHub() {
   }
 }
 
+// Device Pick + Avatar Pick + Saved Accounts
+document.querySelectorAll('.dev-opt').forEach(b => b.onclick = () => applyDeviceMode(b.dataset.dev));
 function setPick(a) { pick = a; document.querySelectorAll('.opt').forEach(o => o.classList.toggle('sel', o.dataset.a === a)); }
 document.querySelectorAll('.opt').forEach(o => o.onclick = () => setPick(o.dataset.a));
+
+function renderSavedAccounts() {
+  const wrap = $('savedAccountsWrap');
+  const list = $('savedAccountsList');
+  if (!wrap || !list) return;
+  list.textContent = '';
+  if (!savedAccounts.length) {
+    wrap.style.display = 'none';
+    return;
+  }
+  wrap.style.display = 'flex';
+  savedAccounts.forEach(acc => {
+    const row = el('div', 'u');
+    const av = el('span', 'av', EMO[acc.avatar] || '👽');
+    av.style.cssText = 'width:32px;height:32px;font-size:1.1rem;background:' + (acc.avatar === 'bird' ? 'linear-gradient(135deg,#fe2c55,#ffb300)' : 'linear-gradient(135deg,#25f4ee,#6b2cff)');
+    const info = el('div', 'grow');
+    info.append(
+      el('div', '', acc.name + (acc.uid === uid ? ' (מחובר כעת)' : '')),
+      el('small', '', acc.device === 'desktop' ? '💻 מחשב' : '📱 טלפון')
+    );
+    row.append(av, info, btn('התחבר', 's', () => {
+      uid = acc.uid;
+      localStorage.setItem('litlog_uid', uid);
+      profs[uid] = { name: acc.name, bio: acc.bio || '', avatar: acc.avatar || 'alien' };
+      applyDeviceMode(acc.device || 'mobile');
+      saveLocalState();
+      $('pm').classList.remove('open');
+      drawMe();
+      lastKey = '';
+      refresh();
+    }));
+    list.appendChild(row);
+  });
+}
+
 function openProfile(first) {
   const p = profs[uid] || {};
+  applyDeviceMode(devicePick);
   setPick(p.avatar || 'alien');
   $('pn').value = p.name || '';
   $('pb').value = p.bio || '';
   $('perr').textContent = '';
-  $('pt').textContent = first ? 'מי אתה?' : 'עריכת פרופיל';
+  $('pt').textContent = first ? 'ברוך הבא ל-Litlog' : 'עריכת פרופיל ומשתמשים שמורים';
   $('psave').textContent = first ? 'בוא נתחיל' : 'שמור';
   $('pcancel').style.display = first ? 'none' : '';
+  renderSavedAccounts();
   $('pm').classList.add('open');
 }
 $('pcancel').onclick = () => $('pm').classList.remove('open');
 $('psave').onclick = () => {
   const n = $('pn').value.trim();
   if (!n) { $('perr').textContent = 'בחר כינוי'; return; }
-  profs[uid] = { name: n, bio: $('pb').value.trim(), avatar: pick };
+  const bioVal = $('pb').value.trim();
+  profs[uid] = { name: n, bio: bioVal, avatar: pick };
+
+  if ($('saveUserCheck') && $('saveUserCheck').checked) {
+    const idx = savedAccounts.findIndex(a => a.uid === uid);
+    const entry = { uid, name: n, bio: bioVal, avatar: pick, device: devicePick };
+    if (idx >= 0) savedAccounts[idx] = entry;
+    else savedAccounts.unshift(entry);
+    saveSavedAccounts();
+  }
+
   saveLocalState();
   $('pm').classList.remove('open');
   drawMe();
