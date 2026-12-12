@@ -1,2981 +1,551 @@
-<!DOCTYPE html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Litlog</title><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><style>:root{
-  --bg:#06060b;
-  --card:#121220;
-  --card2:#19192c;
-  --text:#ffffff;
-  --muted:#a6a6c4;
-  --cy:#25f4ee;
-  --rd:#fe2c55;
-  --pu:#8a4fff;
-  --gold:#ffb800;
-  --ok:#19d686;
-  --line:rgba(255,255,255,.12);
-  --sheet:#10101c;
-  box-sizing:border-box;
-  padding-top:env(safe-area-inset-top,0px);
-  padding-bottom:env(safe-area-inset-bottom,0px);
-}
-*{box-sizing:border-box}html,body{height:100%;margin:0;overscroll-behavior:none}body{
-  background:
-    radial-gradient(circle at 12% 8%, rgba(37,244,238,.18), transparent 42%),
-    radial-gradient(circle at 88% 92%, rgba(254,44,85,.2), transparent 45%),
-    radial-gradient(circle at 80% 18%, rgba(138,79,255,.16), transparent 40%),
-    var(--bg);
-  color:var(--text);
-  font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
-}/* Splash Intro Animation */.splash{
-  position:fixed;inset:0;z-index:99;
-  background:radial-gradient(circle at 50% 35%, #191233 0%, #050509 75%);
-  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;
-  transition:opacity .55s ease, visibility .55s ease;
-}.splash.hide{opacity:0;visibility:hidden;pointer-events:none}.splash-scene{
-  position:relative;width:240px;height:190px;
-  display:flex;align-items:center;justify-content:center;
-}.splash-phone{
-  width:104px;height:164px;border-radius:22px;
-  background:linear-gradient(160deg,#151526,#0b0b14);
-  border:2px solid rgba(37,244,238,.6);
-  box-shadow:0 0 32px rgba(37,244,238,.25), 0 0 40px rgba(254,44,85,.22);
-  display:flex;flex-direction:column;align-items:center;justify-content:center;
-  position:relative;overflow:hidden;
-  animation:phonePulse 2.4s ease-in-out forwards;
-}.splash-person{
-  font-size:2.4rem;
-  animation:creatorWave .9s ease-in-out infinite alternate;
-}.splash-vid-card{
-  position:absolute;bottom:18px;
-  background:linear-gradient(90deg,var(--rd),var(--pu));
-  color:#fff;font-size:.72rem;font-weight:900;
-  padding:4px 10px;border-radius:999px;
-  box-shadow:0 4px 14px rgba(254,44,85,.5);
-  animation:videoFlyUp 1.5s cubic-bezier(.22,1,.36,1) forwards;
-}.splash-big-l{
-  position:absolute;
-  font:900 7.4rem "Segoe UI",Arial,sans-serif;
-  color:#fff;
-  text-shadow:4px 4px 0 var(--rd), -4px -4px 0 var(--cy), 0 0 40px rgba(37,244,238,.55);
-  opacity:0;
-  transform:scale(.3) rotate(-12deg);
-  animation:bigLReveal 1.1s cubic-bezier(.18,1.35,.4,1) 1.05s forwards;
-}.splash-caption{
-  font-weight:800;font-size:.95rem;color:var(--cy);letter-spacing:.4px;
-  opacity:0;animation:fadeUp .6s ease 1.25s forwards;
-}@keyframes creatorWave{
-  from{transform:translateY(0) scale(1)}
-  to{transform:translateY(-4px) scale(1.06)}
-}@keyframes videoFlyUp{
-  0%{transform:translateY(26px) scale(.7);opacity:0}
-  45%{transform:translateY(-10px) scale(1.05);opacity:1}
-  100%{transform:translateY(-64px) scale(.6);opacity:0}
-}@keyframes phonePulse{
-  0%{transform:scale(.95);opacity:1}
-  55%{transform:scale(1);opacity:1}
-  100%{transform:scale(.82);opacity:.18}
-}@keyframes bigLReveal{
-  0%{opacity:0;transform:scale(.25) rotate(-14deg)}
-  70%{opacity:1;transform:scale(1.08) rotate(3deg)}
-  100%{opacity:1;transform:scale(1) rotate(0deg)}
-}@keyframes fadeUp{
-  from{opacity:0;transform:translateY(8px)}
-  to{opacity:1;transform:translateY(0)}
-}/* App Shell + Device Mode Differences (Desktop vs Mobile) */.app{
-  height:100%;
-  width:100%;
-  max-width:490px;
-  margin:0 auto;
-  display:flex;
-  flex-direction:column;
-  position:relative;
-  overflow:hidden;
-  background:linear-gradient(180deg, rgba(16,16,29,.98), rgba(7,7,13,.99));
-  box-shadow:0 0 60px rgba(0,0,0,.65), 0 0 0 1px var(--line);
-  transition:max-width .25s ease, border-radius .25s ease, box-shadow .25s ease;
-}body.mode-desktop .app{
-  max-width:760px;
-  margin:12px auto;
-  height:calc(100% - 24px);
-  border-radius:26px;
-  border:1.5px solid rgba(37,244,238,.32);
-  box-shadow:0 24px 80px rgba(0,0,0,.85), 0 0 32px rgba(37,244,238,.12);
-}body.mode-desktop header{
-  padding:12px 18px 6px;
-  background:rgba(255,255,255,.025);
-}body.mode-desktop .post .info{
-  padding-inline:24px;
-}body.mode-mobile .app{
-  max-width:440px;
-  border-radius:0;
-}body.mode-mobile header{
-  padding:8px 10px 4px;
-}@media (max-width:600px){
-  body.mode-desktop .app, .app{max-width:100%;height:100%;margin:0;border-radius:0;box-shadow:none}
-}header{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  padding:10px 12px 4px;
-  gap:6px;
-  flex-shrink:0;
-}.logo{
-  font:900 1.8rem "Segoe UI",Arial,sans-serif;
-  letter-spacing:-1.5px;
-  color:#fff;
-  text-shadow:2px 2px 0 var(--rd),-2px -2px 0 var(--cy);
-  direction:ltr;
-  unicode-bidi:isolate;
-  flex-shrink:0;
-}.dev-badge{
-  font-size:.68rem;font-weight:900;
-  padding:2px 7px;border-radius:999px;
-  background:rgba(37,244,238,.12);border:1px solid rgba(37,244,238,.35);
-  color:var(--cy);margin-inline-start:6px;
-}.hr{display:flex;gap:7px;align-items:center;flex-wrap:wrap}.ib{
-  position:relative;
-  border:1px solid var(--line);
-  background:linear-gradient(145deg,var(--card2),rgba(138,79,255,.16));
-  color:var(--text);
-  width:36px;height:36px;
-  border-radius:50%;
-  font-size:1.05rem;
-  cursor:pointer;
-  display:flex;align-items:center;justify-content:center;
-  transition:transform .15s ease,border-color .2s,box-shadow .2s;
-}.ib:hover{transform:translateY(-1px);border-color:var(--cy);box-shadow:0 0 14px rgba(37,244,238,.25)}.live-pill{
-  border:0;
-  border-radius:999px;
-  padding:6px 11px;
-  font-size:.76rem;
-  font-weight:900;
-  color:#fff;
-  cursor:pointer;
-  background:linear-gradient(90deg,var(--rd),#ff6a00);
-  box-shadow:0 0 16px rgba(254,44,85,.5);
-  display:flex;align-items:center;gap:4px;
-}.live-pill.on-air{
-  background:linear-gradient(90deg,#19d686,#00b4d8);
-  box-shadow:0 0 16px rgba(25,214,134,.55);
-}.bdg{
-  position:absolute;top:-4px;inset-inline-start:-4px;
-  background:var(--rd);color:#fff;border-radius:10px;
-  font-size:.68rem;padding:1px 5px;font-weight:900;
-}.plus{
-  border:0;width:44px;height:32px;border-radius:10px;
-  background:#fff;color:#000;font-size:1.35rem;font-weight:900;
-  cursor:pointer;box-shadow:-3px 0 0 var(--cy),3px 0 0 var(--rd);
-}.avbtn{border:0;padding:0;background:none;cursor:pointer;flex-shrink:0}.av{
-  border-radius:50%;display:flex;align-items:center;justify-content:center;
-  flex:none;border:2px solid rgba(255,255,255,.85);overflow:hidden;
-  box-shadow:0 2px 10px rgba(0,0,0,.35);
-}.tabs{
-  display:flex;justify-content:center;gap:26px;
-  padding:6px 0 6px;border-bottom:1px solid var(--line);
-  flex-shrink:0;
-}.tab{
-  background:none;border:0;color:var(--muted);
-  font:800 .95rem system-ui;letter-spacing:.5px;cursor:pointer;
-  padding:4px 4px;border-bottom:3px solid transparent;direction:ltr;
-  transition:color .2s;
-}.tab.on{color:#fff;border-image:linear-gradient(90deg,var(--cy),var(--rd)) 1}.catbar{
-  display:flex;gap:6px;padding:7px 10px;overflow-x:auto;
-  border-bottom:1px solid var(--line);background:rgba(255,255,255,.02);
-  scrollbar-width:none;flex-shrink:0;
-}.catbar::-webkit-scrollbar{display:none}.catpill{
-  border:1px solid var(--line);background:var(--card);color:var(--muted);
-  border-radius:999px;padding:4px 11px;font-size:.78rem;font-weight:800;
-  cursor:pointer;white-space:nowrap;transition:all .16s ease;
-}.catpill.on{
-  color:#06060b;
-  background:linear-gradient(90deg,var(--cy),#9bfcf8);
-  border-color:transparent;
-  box-shadow:0 0 12px rgba(37,244,238,.35);
-}.chip{
-  display:none;margin:6px auto 0;
-  background:linear-gradient(90deg,rgba(37,244,238,.16),rgba(254,44,85,.16));
-  border:1px solid var(--cy);border-radius:16px;
-  padding:4px 12px;font-size:.85rem;cursor:pointer;color:#fff;font-weight:700;
-  flex-shrink:0;
-}.btn{
-  border:0;border-radius:12px;padding:10px 16px;
-  background:linear-gradient(135deg,var(--rd),var(--pu));
-  color:#fff;font-weight:800;cursor:pointer;font-size:.92rem;
-  box-shadow:-2px 0 0 var(--cy), 0 6px 18px rgba(138,79,255,.28);
-  transition:transform .14s ease,opacity .2s;
-}.btn:hover{transform:translateY(-1px)}.btn.s{padding:6px 11px;font-size:.8rem;border-radius:10px;box-shadow:-2px 0 0 var(--cy)}.btn.g{background:var(--card2);color:var(--text);box-shadow:none;border:1px solid var(--line)}/* Clean Sleek Follow Button */.follow-pill-btn{
-  display:inline-flex;align-items:center;justify-content:center;gap:5px;
-  padding:6px 14px;
-  border-radius:999px;
-  font-size:.8rem;
-  font-weight:800;
-  letter-spacing:.2px;
-  cursor:pointer;
-  border:1px solid rgba(255,255,255,.18);
-  background:linear-gradient(135deg,#fe2c55,#ff5a36);
-  color:#fff;
-  box-shadow:0 4px 14px rgba(254,44,85,.35);
-  transition:transform .15s ease, background .2s ease, box-shadow .2s ease, border-color .2s ease;
-  position:relative;
-  z-index:3;
-}.follow-pill-btn:hover{
-  transform:translateY(-1px) scale(1.03);
-  box-shadow:0 6px 18px rgba(254,44,85,.5);
-}.follow-pill-btn:active{
-  transform:scale(.95);
-}.follow-pill-btn.on{
-  background:rgba(18,22,34,.85);
-  color:var(--cy);
-  border:1px solid rgba(37,244,238,.6);
-  box-shadow:0 0 14px rgba(37,244,238,.22);
-}.follow-glow-banner{
-  margin-bottom:6px;
-  display:inline-flex;align-items:center;gap:6px;
-  padding:4px 11px;border-radius:999px;
-  background:linear-gradient(90deg,rgba(37,244,238,.18),rgba(138,79,255,.24));
-  border:1px solid rgba(37,244,238,.55);
-  font-size:.76rem;font-weight:800;color:#e8ffff;
-}
-.vid-pause-indicator{
-  position:absolute;top:50%;left:50%;
-  transform:translate(-50%,-50%) scale(.7);
-  width:68px;height:68px;border-radius:50%;
-  background:rgba(0,0,0,.62);backdrop-filter:blur(6px);
-  border:1.5px solid rgba(255,255,255,.28);
-  display:flex;align-items:center;justify-content:center;
-  font-size:1.8rem;color:#fff;
-  opacity:0;pointer-events:none;
-  transition:opacity .18s ease, transform .18s cubic-bezier(.34,1.56,.64,1);
-  z-index:4;
-}
-.vid-pause-indicator.show{
-  opacity:1;transform:translate(-50%,-50%) scale(1);
-}
-.vid-progress-wrap{
-  position:absolute;bottom:0;inset-inline:0;height:4px;
-  background:rgba(255,255,255,.18);z-index:5;cursor:pointer;
-}
-.vid-progress-bar{
-  height:100%;width:0%;
-  background:linear-gradient(90deg,var(--cy),var(--rd));
-  transition:width .1s linear;
-}
-.feed-nav-btns{
-  position:absolute;top:50%;inset-inline-start:12px;
-  transform:translateY(-50%);
-  display:flex;flex-direction:column;gap:8px;
-  z-index:5;
-}
-.feed-nav-btn{
-  width:36px;height:36px;border-radius:50%;
-  border:1px solid rgba(255,255,255,.2);
-  background:rgba(12,12,22,.65);backdrop-filter:blur(6px);
-  color:#fff;font-size:.95rem;cursor:pointer;
-  display:flex;align-items:center;justify-content:center;
-  transition:transform .15s ease, border-color .2s, background .2s;
-}
-.feed-nav-btn:hover{
-  border-color:var(--cy);background:rgba(37,244,238,.2);transform:scale(1.08);
-}
-.feed-nav-btn:disabled{opacity:.28;pointer-events:none}
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#090a0f" />
+  <title>LitLog — Mobile Intro</title>
+  <style>
+    :root {
+      --bg: #090a0f;
+      --surface: #131724;
+      --surface-2: #1b2033;
+      --primary: #7c5cff;
+      --secondary: #00e5ff;
+      --accent-pink: #ff4d8d;
+      --text: #f7f9ff;
+      --muted: #98a2c4;
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
 
-/* Enhanced Smooth & Locked Video Feed Scrolling */#feed{
-  flex:1;
-  min-height:0;
-  overflow-y:auto;
-  scroll-snap-type:y mandatory;
-  scroll-behavior:smooth;
-  overscroll-behavior-y:contain;
-  -webkit-overflow-scrolling:touch;
-  scrollbar-width:none;
-}#feed::-webkit-scrollbar{display:none}.post{
-  height:100%;
-  min-height:100%;
-  scroll-snap-align:start;
-  scroll-snap-stop:always;
-  position:relative;
-  display:flex;align-items:center;justify-content:center;
-  overflow:hidden;background:#000;color:#fff;
-  user-select:none;
-}.post video,.post img{width:100%;height:100%;object-fit:contain;display:block}.post .bg{position:absolute;inset:0}.post .black-card{
-  position:relative;z-index:2;
-  width:88%;max-width:400px;
-  background:linear-gradient(160deg,#08080c,#141420);
-  border:1px solid rgba(37,244,238,.35);
-  box-shadow:0 18px 45px rgba(0,0,0,.85), 0 0 25px rgba(138,79,255,.22);
-  border-radius:22px;
-  padding:26px 22px;
-  text-align:center;
-}.black-card-badge{
-  display:inline-block;
-  font-size:.74rem;font-weight:900;
-  color:var(--cy);
-  background:rgba(37,244,238,.12);
-  border:1px solid rgba(37,244,238,.35);
-  border-radius:999px;
-  padding:3px 10px;
-  margin-bottom:12px;
-}.black-card-title{
-  font-size:1.35rem;font-weight:900;line-height:1.45;
-  color:#fff;overflow-wrap:anywhere;
-}.black-card-sub{
-  margin-top:10px;font-size:.86rem;color:var(--muted);overflow-wrap:anywhere;
-}.post .txt{
-  position:relative;padding:28px;font-size:1.55rem;font-weight:800;
-  text-align:center;overflow-wrap:anywhere;text-shadow:0 2px 14px rgba(0,0,0,.7);
-}.info{
-  position:absolute;bottom:0;inset-inline:0;
-  padding:66px 14px 18px;
-  background:linear-gradient(transparent,rgba(0,0,0,.92));
-  padding-inline-end:76px;
-  z-index:2;
-  pointer-events:none;
-}.info > *{pointer-events:auto}.who{display:flex;align-items:center;gap:10px;font-weight:800;margin-bottom:6px;flex-wrap:wrap}.who-click{display:inline-flex;align-items:center;gap:8px;cursor:pointer}.by{font-size:.8rem;color:var(--cy);margin-bottom:4px;font-weight:700}.cat-tag{
-  display:inline-block;font-size:.72rem;font-weight:800;
-  padding:2px 8px;border-radius:999px;
-  background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);
-  color:#fff;margin-bottom:6px;margin-inline-end:6px;
-}.acts{
-  position:absolute;bottom:22px;inset-inline-end:10px;
-  display:flex;flex-direction:column;gap:4px;align-items:center;
-  z-index:3;
-}.act{
-  background:rgba(255,255,255,.16);backdrop-filter:blur(6px);
-  border:0;border-radius:50%;width:46px;height:46px;
-  color:#fff;font-size:1.2rem;cursor:pointer;
-  transition:transform .18s cubic-bezier(.34,1.56,.64,1),background .2s;
-}.act:active{transform:scale(.85)}.act.on{background:var(--rd);box-shadow:-2px 0 0 var(--cy)}@keyframes likePop{
-  0%{transform:scale(1)}
-  40%{transform:scale(1.4) rotate(-8deg)}
-  70%{transform:scale(.94) rotate(5deg)}
-  100%{transform:scale(1) rotate(0)}
-}@keyframes floatHeart{
-  0%{opacity:1;transform:translate(-50%,0) scale(.6)}
-  50%{opacity:1;transform:translate(-50%,-48px) scale(1.25)}
-  100%{opacity:0;transform:translate(-50%,-88px) scale(.8)}
-}.act.pop{animation:likePop .42s cubic-bezier(.34,1.56,.64,1)}.float-heart{
-  position:absolute;inset-inline-end:22px;bottom:82px;pointer-events:none;
-  font-size:2.2rem;color:var(--rd);text-shadow:0 0 14px rgba(254,44,85,.9);
-  animation:floatHeart .75s ease-out forwards;z-index:6;
-}.snd-badge{
-  position:absolute;top:14px;inset-inline-start:14px;z-index:4;
-  background:rgba(0,0,0,.68);border:1px solid rgba(37,244,238,.55);
-  color:#fff;border-radius:999px;padding:6px 12px;font-size:.82rem;
-  font-weight:700;cursor:pointer;backdrop-filter:blur(6px);
-}.n{font-size:.78rem;margin-bottom:6px;text-shadow:0 1px 3px #000}.empty{padding:42px 20px;text-align:center;color:var(--muted)}.sheet{
-  position:absolute;inset-inline:0;bottom:0;max-height:92%;
-  background:var(--sheet);border-top:2px solid var(--cy);
-  border-radius:22px 22px 0 0;padding:16px;display:none;
-  flex-direction:column;gap:10px;z-index:10;
-  box-shadow:0 -12px 45px rgba(0,0,0,.72);overflow-y:auto;
-}.sheet.open{display:flex}.sheet h3{margin:0;display:flex;justify-content:space-between;align-items:center}.x{background:none;border:0;font-size:1.25rem;color:var(--muted);cursor:pointer}.list{display:flex;flex-direction:column;gap:10px}.c,.u{display:flex;gap:8px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px}.c{align-items:flex-start}.grow{flex:1;min-width:0}
-small{color:var(--muted)}.rx{display:flex;gap:4px;flex-wrap:wrap;margin-top:4px}.rb{border:1px solid var(--line);background:var(--bg);color:var(--text);border-radius:12px;padding:2px 7px;font-size:.85rem;cursor:pointer}.rb.on{border-color:var(--rd);background:rgba(254,44,85,.22)}.tag{background:linear-gradient(135deg,var(--cy),var(--rd));color:#000;border-radius:8px;font-size:.7rem;padding:1px 6px;font-weight:800;margin-inline-start:4px}input[type=text],input[type=datetime-local],select,textarea,input[type=file]{
-  width:100%;padding:11px;border:1px solid var(--line);border-radius:12px;
-  background:var(--bg);color:var(--text);font:inherit;
-}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.row input,.row select{flex:1}.err{color:var(--rd);font-size:.85rem;min-height:1em}.yt-channel{width:100%;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}.yt-banner{height:78px;background:linear-gradient(120deg,#1d1b4b,var(--rd) 55%,var(--cy));position:relative}.yt-head{padding:0 14px 14px;display:flex;flex-direction:column;gap:8px;margin-top:-34px;position:relative;z-index:2}.yt-stats{display:flex;gap:12px;justify-content:center;font-size:.82rem;color:var(--muted);flex-wrap:wrap}.yt-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;width:100%;margin-top:6px}.yt-tile{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:8px;display:flex;flex-direction:column;gap:6px;cursor:pointer;text-align:start}.yt-thumb{width:100%;height:78px;border-radius:8px;object-fit:cover;background:#0b0b10;display:flex;align-items:center;justify-content:center;overflow:hidden;font-size:.78rem;color:var(--muted);padding:6px;text-align:center}.live-stage{background:radial-gradient(circle at top,#28104f,#080810);border:1px solid rgba(254,44,85,.65);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:10px;color:#fff}.live-badge{display:inline-flex;align-items:center;gap:6px;background:var(--rd);color:#fff;font-weight:900;font-size:.78rem;padding:3px 10px;border-radius:999px;align-self:flex-start}.live-on-air-card{
-  background:linear-gradient(135deg,rgba(254,44,85,.2),rgba(138,79,255,.22));
-  border:1px solid rgba(254,44,85,.7);
-  border-radius:14px;
-  padding:12px;
-  display:flex;
-  flex-direction:column;
-  gap:8px;
-}.live-entry-box{
-  background:linear-gradient(135deg,rgba(254,44,85,.16),rgba(37,244,238,.12));
-  border:1px solid rgba(254,44,85,.5);
-  border-radius:14px;
-  padding:10px 12px;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:8px;
-  flex-wrap:wrap;
-}/* Onboarding + Saved Accounts */.ob{position:absolute;inset:0;z-index:12;background:radial-gradient(circle at 20% 10%,rgba(37,244,238,.28),transparent 50%),radial-gradient(circle at 80% 90%,rgba(254,44,85,.28),transparent 50%),var(--bg);display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:20px;text-align:center;overflow-y:auto}.ob.open{display:flex}.ob .logo{font-size:3.1rem}.pick{display:flex;gap:12px;width:100%;max-width:360px}.opt{flex:1;border:2px solid var(--line);background:var(--card);border-radius:18px;padding:14px 8px;cursor:pointer;color:var(--text);font:inherit;font-weight:800;display:flex;flex-direction:column;align-items:center;gap:6px}.opt .av{width:72px;height:72px;font-size:2.4rem}.opt.sel{border-color:var(--cy);box-shadow:-3px 0 0 var(--cy),3px 0 0 var(--rd)}.dev-opt{
-  flex:1;border:2px solid var(--line);background:var(--card2);
-  border-radius:14px;padding:10px 8px;cursor:pointer;color:var(--text);
-  font:inherit;font-weight:800;display:flex;align-items:center;justify-content:center;gap:6px;
-}.dev-opt.sel{
-  border-color:var(--cy);
-  background:rgba(37,244,238,.12);
-  box-shadow:0 0 14px rgba(37,244,238,.22);
-}.saved-accounts-box{
-  width:100%;max-width:360px;background:var(--card);border:1px solid var(--line);
-  border-radius:14px;padding:10px;display:flex;flex-direction:column;gap:8px;text-align:start;
-}.ob input,.ob textarea{max-width:360px}.live-chat-box{
-  background:rgba(8,8,16,.92);
-  border:1px solid rgba(37,244,238,.35);
-  border-radius:14px;
-  padding:10px;
-  display:flex;
-  flex-direction:column;
-  gap:8px;
-}.live-chat-head{
-  display:flex;align-items:center;justify-content:space-between;gap:6px;
-  font-size:.82rem;font-weight:800;color:var(--cy);
-}.live-pinned{
-  background:linear-gradient(90deg,rgba(255,184,0,.18),rgba(138,79,255,.18));
-  border:1px solid rgba(255,184,0,.5);
-  border-radius:10px;
-  padding:6px 10px;
-  font-size:.8rem;
-  display:flex;align-items:center;justify-content:space-between;gap:6px;
-}.live-chat-msgs{
-  max-height:190px;
-  overflow-y:auto;
-  display:flex;
-  flex-direction:column;
-  gap:6px;
-  padding-inline-end:2px;
-}.lc-msg{
-  background:rgba(255,255,255,.05);
-  border:1px solid rgba(255,255,255,.08);
-  border-radius:10px;
-  padding:6px 9px;
-  font-size:.84rem;
-  display:flex;
-  flex-direction:column;
-  gap:3px;
-}.lc-msg.sys{
-  background:rgba(37,244,238,.08);
-  border-color:rgba(37,244,238,.25);
-  color:var(--cy);
-  font-size:.78rem;
-  text-align:center;
-}.lc-msg.host{
-  border-color:rgba(254,44,85,.45);
-  background:rgba(254,44,85,.09);
-}.lc-top{
-  display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:.75rem;color:var(--muted);
-}.lc-badges{display:flex;align-items:center;gap:4px;flex-wrap:wrap}.lc-host-tag{
-  background:var(--rd);color:#fff;border-radius:6px;padding:1px 5px;font-size:.66rem;font-weight:900;
-}.lc-actions{display:flex;gap:4px;align-items:center}.lc-mini-btn{
-  background:none;border:0;color:var(--muted);cursor:pointer;font-size:.78rem;padding:1px 4px;
-}.lc-mini-btn:hover{color:#fff}.live-quick-rx{
-  display:flex;gap:6px;align-items:center;justify-content:space-between;flex-wrap:wrap;
-}.live-rx-btn{
-  border:1px solid var(--line);background:var(--card2);color:#fff;
-  border-radius:999px;padding:4px 10px;font-size:.9rem;cursor:pointer;
-  transition:transform .12s ease;
-}.live-rx-btn:active{transform:scale(1.25)}.live-burst-bar{
-  min-height:22px;font-size:1.1rem;display:flex;gap:6px;align-items:center;overflow:hidden;
-}.sub-list{
-  display:flex;
-  flex-direction:column;
-  gap:10px;
-  padding:12px;
-}.sub-card{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:12px;
-  background:linear-gradient(145deg,var(--card),rgba(25,25,44,.9));
-  border:1px solid var(--line);
-  border-radius:16px;
-  padding:12px 14px;
-  transition:transform .14s ease,border-color .2s ease,box-shadow .2s ease;
-}.sub-card:hover{
-  transform:translateY(-1px);
-  border-color:rgba(37,244,238,.45);
-  box-shadow:0 8px 24px rgba(0,0,0,.45);
-}.sub-main{
-  display:flex;
-  align-items:center;
-  gap:12px;
-  flex:1;
-  min-width:0;
-  cursor:pointer;
-}.sub-meta{
-  display:flex;
-  flex-direction:column;
-  gap:3px;
-  min-width:0;
-}.sub-name{
-  font-weight:900;
-  font-size:.98rem;
-  color:#fff;
-  display:flex;
-  align-items:center;
-  gap:5px;
-}.sub-stats{
-  font-size:.76rem;
-  color:var(--cy);
-  font-weight:700;
-}.sub-bio{
-  font-size:.8rem;
-  color:var(--muted);
-  white-space:nowrap;
-  overflow:hidden;
-  text-overflow:ellipsis;
-  max-width:340px;
-}.sub-right{
-  display:flex;
-  align-items:center;
-  gap:8px;
-  flex-shrink:0;
-}.live-hud-bar{
-  display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;
-  background:rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.12);
-  border-radius:12px;padding:6px 10px;font-size:.78rem;
-}.live-timer-pill{
-  background:rgba(254,44,85,.22);border:1px solid rgba(254,44,85,.6);
-  color:#fff;font-weight:900;padding:2px 8px;border-radius:999px;font-variant-numeric:tabular-nums;
-}.live-tabs{
-  display:flex;gap:6px;overflow-x:auto;padding-bottom:2px;
-}.live-subtab{
-  border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--muted);
-  border-radius:999px;padding:4px 10px;font-size:.76rem;font-weight:800;cursor:pointer;white-space:nowrap;
-}.live-subtab.on{
-  background:linear-gradient(90deg,var(--cy),var(--pu));color:#06060b;border-color:transparent;
-}.live-panel-card{
-  background:rgba(10,10,20,.88);border:1px solid rgba(138,79,255,.4);
-  border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:8px;
-}.poll-opt-btn{
-  position:relative;overflow:hidden;width:100%;text-align:start;
-  border:1px solid var(--line);background:rgba(255,255,255,.05);color:#fff;
-  border-radius:10px;padding:8px 10px;cursor:pointer;font:inherit;font-size:.83rem;font-weight:700;
-  display:flex;justify-content:space-between;align-items:center;
-}.poll-opt-btn.voted{border-color:var(--cy)}.poll-bar-fill{
-  position:absolute;inset-block:0;inset-inline-start:0;
-  background:linear-gradient(90deg,rgba(37,244,238,.28),rgba(138,79,255,.28));
-  pointer-events:none;transition:width .3s ease;
-}.gift-grid{
-  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;
-}.gift-btn{
-  border:1px solid rgba(255,184,0,.35);background:linear-gradient(145deg,rgba(255,184,0,.12),rgba(254,44,85,.12));
-  color:#fff;border-radius:12px;padding:7px 4px;cursor:pointer;
-  display:flex;flex-direction:column;align-items:center;gap:2px;font-size:.74rem;font-weight:800;
-  transition:transform .14s ease,border-color .2s;
-}.gift-btn:hover{transform:translateY(-2px);border-color:var(--gold)}.gift-banner-alert{
-  background:linear-gradient(90deg,rgba(255,184,0,.25),rgba(254,44,85,.28),rgba(37,244,238,.22));
-  border:1px solid var(--gold);border-radius:12px;padding:7px 10px;
-  font-size:.82rem;font-weight:900;color:#fff;text-align:center;
-  animation:fadeUp .3s ease;
-}.qa-item{
-  background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:10px;
-  padding:7px 9px;display:flex;flex-direction:column;gap:4px;font-size:.82rem;
-}.qa-item.featured{
-  border-color:var(--gold);background:rgba(255,184,0,.12);
-}.stage-guest-pill{
-  display:inline-flex;align-items:center;gap:4px;
-  background:linear-gradient(90deg,rgba(254,44,85,.28),rgba(138,79,255,.28));
-  border:1px solid var(--rd);color:#fff;border-radius:999px;padding:3px 9px;font-size:.75rem;font-weight:800;
-}</style></head><body class="mode-mobile"><!-- Opening Splash Animation --><div class="splash" id="splashScreen">
-  <div class="splash-scene">
-    <div class="splash-phone">
-      <div class="splash-person">🧑‍💻</div>
-      <div class="splash-vid-card">🎬 מעלה סרטון...</div>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100dvh;
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      overflow: hidden;
+      overscroll-behavior: none;
+    }
+
+    /* אפליקציית המובייל שמתגלה מתחת לאנימציה */
+    .mobile-shell {
+      position: relative;
+      width: 100%;
+      height: 100dvh;
+      max-width: 480px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      background: linear-gradient(180deg, #0d101b 0%, #090a0f 100%);
+    }
+
+    .mobile-topbar {
+      padding: calc(12px + var(--safe-top)) 18px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .mobile-topbar h1 {
+      font-size: 1.15rem;
+      font-weight: 800;
+    }
+
+    .live-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: rgba(255, 77, 141, 0.16);
+      border: 1px solid rgba(255, 77, 141, 0.35);
+      color: #ff8cb5;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent-pink);
+      box-shadow: 0 0 8px var(--accent-pink);
+    }
+
+    .mobile-feed-preview {
+      flex: 1;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      overflow-y: auto;
+      padding-bottom: calc(20px + var(--safe-bottom));
+    }
+
+    .feed-card {
+      background: var(--surface);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      border-radius: 20px;
+      padding: 18px;
+      min-height: 150px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .feed-card-tag {
+      font-size: 0.72rem;
+      color: var(--secondary);
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+
+    .feed-card-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-top: 6px;
+    }
+
+    .feed-card-sub {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    /* שכבת הפתיחה הייעודית למובייל */
+    #litlog-mobile-intro {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: calc(20px + var(--safe-top)) 20px calc(24px + var(--safe-bottom));
+      background:
+        radial-gradient(circle at 50% 34%, rgba(124, 92, 255, 0.28), transparent 58%),
+        radial-gradient(circle at 75% 68%, rgba(0, 229, 255, 0.16), transparent 52%),
+        var(--bg);
+      transform: translate3d(0, 0, 0);
+      opacity: 1;
+      transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.38s ease;
+      touch-action: none;
+      user-select: none;
+    }
+
+    #litlog-mobile-intro.is-dragging {
+      transition: none;
+    }
+
+    #litlog-mobile-intro.is-dismissed {
+      transform: translate3d(0, -100%, 0);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    #litlog-mobile-intro.is-gone {
+      display: none;
+    }
+
+    .mobile-intro-header {
+      width: 100%;
+      max-width: 480px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .mobile-badge {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #c8bcff;
+      background: rgba(124, 92, 255, 0.16);
+      border: 1px solid rgba(124, 92, 255, 0.35);
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
+
+    .mobile-skip-btn {
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* מרכז האנימציה */
+    .mobile-center-stage {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+    }
+
+    .pulse-ring {
+      position: absolute;
+      width: 170px;
+      height: 170px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(0, 229, 255, 0.28);
+      transform: scale(0.72);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .pulse-ring.is-pulsing {
+      animation: mobilePulse 1.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes mobilePulse {
+      0% {
+        transform: scale(0.72);
+        opacity: 0.75;
+      }
+      100% {
+        transform: scale(1.42);
+        opacity: 0;
+      }
+    }
+
+    .l-box {
+      width: 136px;
+      height: 136px;
+      border-radius: 36px;
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.02));
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow:
+        0 20px 50px rgba(0, 0, 0, 0.55),
+        inset 0 1px 0 rgba(255, 255, 255, 0.15);
+      display: grid;
+      place-items: center;
+      transform: scale(0.92);
+      opacity: 0;
+      transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.35s ease;
+    }
+
+    .l-box.is-ready {
+      transform: scale(1);
+      opacity: 1;
+    }
+
+    .l-svg {
+      width: 96px;
+      height: 96px;
+      overflow: visible;
+    }
+
+    .l-track {
+      fill: none;
+      stroke: rgba(255, 255, 255, 0.09);
+      stroke-width: 15;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .l-draw {
+      fill: none;
+      stroke: url(#litMobileGrad);
+      stroke-width: 15;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-dasharray: 260;
+      stroke-dashoffset: 260;
+      filter: drop-shadow(0 0 14px rgba(124, 92, 255, 0.55));
+      transition: stroke-dashoffset 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .l-draw.is-drawn {
+      stroke-dashoffset: 0;
+    }
+
+    .l-spark {
+      opacity: 0;
+      transform-origin: center;
+      transform: scale(0.2);
+      transition: opacity 0.22s ease, transform 0.36s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .l-spark.is-pop {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .mobile-title {
+      font-size: 2.1rem;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 0.4s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .mobile-title.is-shown {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .mobile-title span {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .mobile-subtitle {
+      font-size: 0.88rem;
+      color: var(--muted);
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity 0.4s ease 0.08s, transform 0.45s ease 0.08s;
+    }
+
+    .mobile-subtitle.is-shown {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* רמז החלקה למעלה לפיד */
+    .swipe-hint {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      color: var(--muted);
+      font-size: 0.78rem;
+      opacity: 0.85;
+    }
+
+    .swipe-bar {
+      width: 42px;
+      height: 4px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.28);
+      animation: swipeBounce 1.6s ease-in-out infinite;
+    }
+
+    @keyframes swipeBounce {
+      0%, 100% {
+        transform: translateY(0);
+        opacity: 0.55;
+      }
+      50% {
+        transform: translateY(-6px);
+        opacity: 1;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      #litlog-mobile-intro,
+      .l-box,
+      .l-draw,
+      .l-spark,
+      .mobile-title,
+      .mobile-subtitle,
+      .pulse-ring,
+      .swipe-bar {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- מסך פתיחה ייעודי לטלפון -->
+  <div id="litlog-mobile-intro" role="dialog" aria-label="פתיחת LitLog במובייל">
+    <div class="mobile-intro-header">
+      <span class="mobile-badge">MOBILE</span>
+      <button type="button" class="mobile-skip-btn" id="mobile-skip-btn">כניסה לפיד</button>
     </div>
-    <div class="splash-big-l">L</div>
-  </div>
-  <div class="splash-caption">Litlog · יוצרים תוכן ביחד</div></div><div class="app"><header><div style="display:flex;align-items:center">
-  <span class="logo">Litlog</span>
-  <span class="dev-badge" id="devModeBadge">📱 מובייל</span></div><div class="hr"><button class="live-pill" id="liveBtn" aria-label="לייב">🔴 LIVE</button><button class="ib" id="pplBtn" aria-label="חברים ואנשים">👥</button><button class="plus" id="newBtn" aria-label="העלאה">+</button><button class="avbtn" id="meBtn" aria-label="הפרופיל שלי"></button></div></header><div class="tabs"><button class="tab on" data-t="foryou">FOR YOU</button><button class="tab" data-t="following">FOLLOWING</button></div><div class="catbar" id="catBar"></div><button class="chip" id="chip"></button><div class="feed-nav-btns" id="feedNavBtns" style="display:none">
-  <button type="button" class="feed-nav-btn" id="prevPostBtn" title="הסרטון הקודם (חץ למעלה)">▲</button>
-  <button type="button" class="feed-nav-btn" id="nextPostBtn" title="הסרטון הבא (חץ למטה)">▼</button>
-</div><div id="feed"><div class="empty" id="status">טוען...</div></div><div class="sheet" id="cs"><h3><span id="ct">תגובות</span><button class="x" data-close>✕</button></h3><div class="list" id="clist"></div><div class="row" id="emrow" style="flex-wrap:wrap"></div><div class="row"><input type="text" id="cin" placeholder="כתוב תגובה..." maxlength="200"><button class="btn s" id="csend">שלח</button></div></div><div class="sheet" id="ns"><h3><span id="nt">פוסט חדש</span><button class="x" data-close>✕</button></h3><div class="row"><select id="postMode"><option value="standard">פוסט רגיל / מדיה</option><option value="black_belief">🖤 מסך שחור: באיזה תוכן אתה מאמין?</option></select><select id="postCat"><option value="כללי">✨ כללי</option><option value="גיימינג">🎮 גיימינג</option><option value="אמונה והשראה">🖤 אמונה והשראה</option><option value="יצירה ולייב">🔴 יצירה ולייב</option><option value="חברים וצחוק">😂 חברים וצחוק</option></select></div><div id="blackCardBox" style="display:none;flex-direction:column;gap:8px;background:#09090f;border:1px solid rgba(37,244,238,.4);border-radius:14px;padding:12px"><b style="color:var(--cy)">🖤 כרטיס מסך שחור — באיזה תוכן אתה מאמין?</b><input type="text" id="beliefBoxInput" placeholder="כתוב כאן באיזה תוכן / רעיון / יוצר אתה מאמין..." maxlength="160"></div><input type="file" id="file" accept="image/*,video/*"><small id="nh">סרטונים עד 30 שניות · עם סאונד מלא</small><textarea id="cap" rows="3" maxlength="300" placeholder="מה תרצה לשתף?"></textarea><div class="err" id="nerr"></div><button class="btn" id="pub">פרסם</button></div><div class="sheet" id="ps"><h3><span>חברים ואנשים ב-Litlog</span><button class="x" data-close>✕</button></h3><div class="list" id="plist"></div></div><div class="sheet" id="us"><h3><span id="ut">ערוץ</span><button class="x" data-close>✕</button></h3><div class="yt-channel" id="ucard"></div><div id="uform"></div></div><div class="sheet" id="ls"><h3><span>שידור לייב ב-Litlog</span><button class="x" data-close>✕</button></h3><div class="live-stage" id="liveStage"><div class="row" style="justify-content:space-between">
-  <span class="live-badge">🔴 LIVE STUDIO</span>
-  <span class="live-timer-pill" id="liveTimerPill" style="display:none">⏱ 00:00</span></div><b id="liveTitle">פתח שידור לייב חדש או הצטרף לשידור פעיל</b><small id="liveSub" style="color:#d6d6f0">תן כותרת, קבע זמן, שתף מסך/מצלמה והכנס משתמשים ללייב</small><video id="liveCam" playsinline autoplay muted style="display:none;width:100%;max-height:220px;border-radius:12px;background:#000;object-fit:contain"></video><div id="liveSetupBox" style="display:flex;flex-direction:column;gap:8px">
-  <input type="text" id="liveTopic" placeholder="כותרת הלייב (למשל: לייב גיימינג / יצירה ולייב)..." maxlength="70">
-  <div class="row">
-    <input type="datetime-local" id="liveSchedule" title="זמן הלייב">
-    <select id="liveSourceType">
-      <option value="screen">🖥️ שיתוף מסך</option>
-      <option value="camera">📷 מצלמה</option>
-      <option value="room">🎙️ חדר לייב בלבד</option>
-    </select>
-  </div>
-  <input type="text" id="liveGoalInput" placeholder="🎯 יעד לייב (לא חובה, למשל: 50 לייקים / 10 מתנות)" maxlength="60"></div><div class="row">
-  <button class="btn s" id="startLiveBtn">🔴 פתח לייב עכשיו</button>
-  <button class="btn s g" id="stopLiveBtn" style="display:none">סיים לייב</button>
-  <button class="btn s g" id="goToLiveCatBtn">🔴 לייבים ויצירה בפיד</button></div><div id="liveActiveControls" style="display:none;flex-direction:column;gap:8px" class="live-on-air-card">
-  <!-- Live Stats & Host Media Controls HUD -->
-  <div class="live-hud-bar">
-    <span>👥 <b id="liveViewersCount">1</b> צופים</span>
-    <span>❤️ <b id="liveLikesCounter">0</b> לייקים</span>
-    <span>🎁 <b id="liveGiftsCounter">0</b> מתנות</span>
-    <button type="button" class="btn s" id="liveTapLikeBtn" style="padding:3px 10px;font-size:.76rem">❤️ שלח לייק</button>
-  </div>
 
-  <!-- Host Media & Room Controls -->
-  <div id="liveHostToolsRow" class="row" style="display:none;gap:6px">
-    <button type="button" class="btn s g" id="switchSourceBtn">🔄 החלף מסך/מצלמה</button>
-    <button type="button" class="btn s g" id="toggleMicBtn">🎙️ מיקרופון פעיל</button>
-    <button type="button" class="btn s g" id="toggleSlowModeBtn">🐢 מצב איטי: כבוי</button>
-  </div>
+    <div class="mobile-center-stage">
+      <div class="pulse-ring" id="mobile-pulse"></div>
 
-  <!-- Live Goal Progress -->
-  <div id="liveGoalBox" style="display:none;background:rgba(37,244,238,.08);border:1px solid rgba(37,244,238,.35);border-radius:10px;padding:6px 10px;font-size:.78rem"></div>
+      <div class="l-box" id="mobile-l-box">
+        <svg class="l-svg" viewBox="0 0 140 140" aria-hidden="true">
+          <defs>
+            <linearGradient id="litMobileGrad" x1="10%" y1="10%" x2="95%" y2="95%">
+              <stop offset="0%" stop-color="#a890ff" />
+              <stop offset="55%" stop-color="#7c5cff" />
+              <stop offset="100%" stop-color="#00e5ff" />
+            </linearGradient>
+          </defs>
 
-  <!-- Gift Alert Banner -->
-  <div id="liveGiftAlertBox" style="display:none" class="gift-banner-alert"></div>
-
-  <!-- Stage Co-Hosts & Viewers -->
-  <div id="liveStageGuestsBox" style="display:none;flex-direction:column;gap:4px">
-    <small style="color:var(--gold);font-weight:800">🎤 על הבמה (מארחים שותפים):</small>
-    <div id="liveStageGuestsList" class="row" style="gap:6px"></div>
-  </div>
-
-  <div id="liveParticipantsList" class="row" style="gap:6px"></div>
-  <div class="row">
-    <select id="inviteUserSelect"></select>
-    <button class="btn s" id="inviteUserBtn">הכנס ללייב</button>
-    <button type="button" class="btn s g" id="promoteCoHostBtn" style="display:none">🎤 העלה לבמה</button>
-  </div>
-
-  <!-- Live Interactive Feature Tabs -->
-  <div class="live-tabs" id="liveFeatureTabs">
-    <button type="button" class="live-subtab on" data-ltab="chat">💬 צ'אט</button>
-    <button type="button" class="live-subtab" data-ltab="polls">📊 סקרים</button>
-    <button type="button" class="live-subtab" data-ltab="qa">❓ שאלות ותשובות</button>
-    <button type="button" class="live-subtab" data-ltab="gifts">🎁 מתנות ובוסטים</button>
-  </div>
-
-  <!-- Panel 1: Advanced Live Chat -->
-  <div id="livePanel_chat" class="live-chat-box">
-    <div class="live-chat-head">
-      <span>💬 צ'אט לייב בזמן אמת</span>
-      <div class="row" style="gap:4px">
-        <button type="button" class="btn s g" id="announceLiveBtn" style="display:none;padding:3px 8px;font-size:.72rem">📢 הכרזה</button>
-        <button type="button" class="btn s g" id="clearLiveChatBtn" style="display:none;padding:3px 8px;font-size:.72rem">נקה צ'אט</button>
+          <path class="l-track" d="M 42 26 V 106 H 98" />
+          <path class="l-draw" id="mobile-l-path" d="M 42 26 V 106 H 98" />
+          <circle class="l-spark" id="mobile-l-spark" cx="113" cy="106" r="8.5" fill="#00e5ff" />
+        </svg>
       </div>
+
+      <div class="mobile-title" id="mobile-title">Lit<span>Log</span></div>
+      <div class="mobile-subtitle" id="mobile-subtitle">פיד מהיר • לייב • יצירה</div>
     </div>
-    <div id="livePinnedBox" class="live-pinned" style="display:none"></div>
-    <div id="liveBurstBar" class="live-burst-bar"></div>
-    <div id="liveChatMsgs" class="live-chat-msgs"></div>
-    <div class="live-quick-rx" id="liveQuickRxRow"></div>
-    <div id="liveReplyPreview" style="display:none;font-size:.75rem;color:var(--cy);justify-content:space-between;align-items:center;background:rgba(37,244,238,.08);padding:4px 8px;border-radius:8px"></div>
-    <div class="row">
-      <input type="text" id="liveChatInput" placeholder="כתוב הודעה בצ'אט של הלייב..." maxlength="220">
-      <button type="button" class="btn s" id="liveChatSendBtn">שלח</button>
+
+    <div class="swipe-hint">
+      <div class="swipe-bar"></div>
+      <span>החלק למעלה או הקש כדי להיכנס</span>
     </div>
   </div>
 
-  <!-- Panel 2: Live Polls -->
-  <div id="livePanel_polls" class="live-panel-card" style="display:none">
-    <b style="font-size:.86rem;color:var(--cy)">📊 סקר חי לצופים</b>
-    <div id="livePollCreateBox" style="display:none;flex-direction:column;gap:6px">
-      <input type="text" id="pollQuestionInput" placeholder="שאלת הסקר (למשל: איזה משחק נשחק עכשיו?)" maxlength="90">
-      <div class="row">
-        <input type="text" id="pollOpt1Input" placeholder="אפשרות 1" maxlength="40">
-        <input type="text" id="pollOpt2Input" placeholder="אפשרות 2" maxlength="40">
-      </div>
-      <div class="row">
-        <input type="text" id="pollOpt3Input" placeholder="אפשרות 3 (לא חובה)" maxlength="40">
-        <button type="button" class="btn s" id="createPollBtn">פרסם סקר חי</button>
-      </div>
-    </div>
-    <div id="livePollDisplay" style="display:flex;flex-direction:column;gap:6px"></div>
+  <!-- תצוגת אפליקציית המובייל -->
+  <div class="mobile-shell">
+    <header class="mobile-topbar">
+      <h1>LitLog</h1>
+      <span class="live-pill"><span class="live-dot"></span>LIVE</span>
+    </header>
+    <main class="mobile-feed-preview">
+      <article class="feed-card">
+        <span class="feed-card-tag">TRENDING NOW</span>
+        <div>
+          <h2 class="feed-card-title">הפיד מוכן לגלילה</h2>
+          <p class="feed-card-sub">גרסת מובייל מותאמת מגע וגובה מסך מלא.</p>
+        </div>
+      </article>
+      <article class="feed-card">
+        <span class="feed-card-tag">LIVE ROOMS</span>
+        <div>
+          <h2 class="feed-card-title">שידורים חיים פעילים</h2>
+          <p class="feed-card-sub">צ'אט בזמן אמת והצטרפות מהירה בלחיצה.</p>
+        </div>
+      </article>
+    </main>
   </div>
 
-  <!-- Panel 3: Live Q&A -->
-  <div id="livePanel_qa" class="live-panel-card" style="display:none">
-    <b style="font-size:.86rem;color:var(--cy)">❓ שאלות מהקהל למארח</b>
-    <div class="row">
-      <input type="text" id="liveQaInput" placeholder="שאל שאלה את המארח..." maxlength="140">
-      <button type="button" class="btn s" id="sendLiveQaBtn">שלח שאלה</button>
-    </div>
-    <div id="liveQaList" class="list" style="max-height:190px;overflow-y:auto"></div>
-  </div>
+  <script>
+    (() => {
+      const intro = document.getElementById('litlog-mobile-intro');
+      const skipBtn = document.getElementById('mobile-skip-btn');
+      const lBox = document.getElementById('mobile-l-box');
+      const lPath = document.getElementById('mobile-l-path');
+      const lSpark = document.getElementById('mobile-l-spark');
+      const pulse = document.getElementById('mobile-pulse');
+      const title = document.getElementById('mobile-title');
+      const subtitle = document.getElementById('mobile-subtitle');
 
-  <!-- Panel 4: Live Gifts & Super Boosts -->
-  <div id="livePanel_gifts" class="live-panel-card" style="display:none">
-    <b style="font-size:.86rem;color:var(--gold)">🎁 שלח מתנה או בוסט ללייב!</b>
-    <div class="gift-grid" id="liveGiftsGrid"></div>
-    <div id="liveTopGifters" style="font-size:.78rem;color:var(--muted)"></div>
-  </div>
-</div>
-</div>
-<div class="list" id="liveRoomsList"></div>
-</div>
+      if (!intro) return;
 
-<!-- Onboarding / Device Choice / Avatar / Saved Users -->
-<div class="ob" id="pm">
-<span class="logo">Litlog</span>
-<h2 id="pt" style="margin:0">הגדרת משתמש</h2>
+      let closed = false;
+      let startY = 0;
+      let currentDeltaY = 0;
+      let dragging = false;
+      const timers = [];
 
-<div id="savedAccountsWrap" class="saved-accounts-box" style="display:none">
-  <b style="font-size:.86rem;color:var(--cy)">💾 משתמשים שמורים במכשיר (כניסה מהירה)</b>
-  <div id="savedAccountsList" class="list"></div>
-</div>
-
-<div style="width:100%;max-width:360px;text-align:start">
-  <small style="display:block;margin-bottom:6px;font-weight:800">1. מאיפה אתה מתחבר?</small>
-  <div class="pick">
-    <button type="button" class="dev-opt" data-dev="mobile">📱 מהטלפון</button>
-    <button type="button" class="dev-opt" data-dev="desktop">💻 מהמחשב</button>
-  </div>
-</div>
-
-<div style="width:100%;max-width:360px;text-align:start">
-  <small style="display:block;margin-bottom:6px;font-weight:800">2. בחר דמות</small>
-  <div class="pick">
-    <button type="button" class="opt" data-a="alien"><span class="av" style="background:linear-gradient(135deg,#25f4ee,#6b2cff)">👽</span>חייזר</button>
-    <button type="button" class="opt" data-a="bird"><span class="av" style="background:linear-gradient(135deg,#fe2c55,#ffb300)">🐦</span>ציפור</button>
-  </div>
-</div>
-
-<input type="text" id="pn" placeholder="כינוי" maxlength="20">
-<textarea id="pb" rows="2" placeholder="קצת עליך (לא חובה)" maxlength="80"></textarea>
-<label style="display:flex;align-items:center;gap:8px;font-size:.86rem;color:var(--text);max-width:360px;cursor:pointer">
-  <input type="checkbox" id="saveUserCheck" checked style="width:18px;height:18px;accent-color:var(--cy)">
-  <span>💾 שמור משתמש זה לכניסה מהירה בעתיד</span>
-</label>
-<div class="err" id="perr"></div>
-<div class="row"><button class="btn" id="psave">בוא נתחיל</button><button class="btn g" id="pcancel" style="display:none">ביטול</button></div>
-</div>
-</div>
-
-<script>
-const SUPABASE_URL = 'https://zxcpktrmxrtejxlqogoj.supabase.co';
-const SUPABASE_ANON_KEY = 'sb_publishable_ZlU1tdeuphZcLdgk1CHCfw_F5F6kjMp';
-const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-
-const $ = id => document.getElementById(id);
-const EMO = { alien: '👽', bird: '🐦' };
-const EM = ['❤️', '😂', '😮', '🔥', '👏', '🙏'];
-const CATEGORIES = ['הכל', 'גיימינג', 'אמונה והשראה', 'יצירה ולייב', 'חברים וצחוק', 'כללי'];
-const MAXV = 30;
-const STORE_KEY = 'litlog_local_state_v7';
-const SAVED_ACCOUNTS_KEY = 'litlog_saved_accounts_v2';
-
-// Run opening splash animation
-setTimeout(() => {
-  const sp = $('splashScreen');
-  if (sp) sp.classList.add('hide');
-}, 2400);
-
-let uid = localStorage.getItem('litlog_uid');
-if (!uid) {
-  uid = 'u_' + Math.random().toString(36).slice(2, 10);
-  localStorage.setItem('litlog_uid', uid);
-}
-
-let state = loadLocalState();
-let savedAccounts = loadSavedAccounts();
-let posts = [];
-let likes = state.likes || [];
-let comments = state.comments || [];
-let believes = state.believes || [];
-let creacts = state.creacts || [];
-let follows = state.follows || [];
-let friends = state.friends || [];
-let profs = state.profs || {};
-let chans = state.chans || {};
-let liveRooms = state.liveRooms || [];
-let postMeta = state.postMeta || {};
-let openPost = null, editing = null, ready = false, pick = 'alien', devicePick = localStorage.getItem('litlog_device') || 'mobile';
-let tab = 'foryou', activeCategory = 'הכל', chan = null, lastKey = '';
-let viewUser = null, soundEnabled = true, activeLiveRoomHost = null, liveStream = null;
-
-function normId(v) { return String(v || '').trim(); }
-
-function loadLocalState() {
-  try { return JSON.parse(localStorage.getItem(STORE_KEY) || '{}'); } catch { return {}; }
-}
-function saveLocalState() {
-  try {
-    localStorage.setItem(STORE_KEY, JSON.stringify({
-      likes, comments, believes, creacts, follows, friends, profs, chans, liveRooms, postMeta, liveChats, liveExtras
-    }));
-  } catch (e) { console.warn('Local state save warning:', e); }
-}
-
-function loadSavedAccounts() {
-  try { return JSON.parse(localStorage.getItem(SAVED_ACCOUNTS_KEY) || '[]'); } catch { return []; }
-}
-function saveSavedAccounts() {
-  try { localStorage.setItem(SAVED_ACCOUNTS_KEY, JSON.stringify(savedAccounts)); } catch {}
-}
-
-function applyDeviceMode(mode) {
-  devicePick = mode === 'desktop' ? 'desktop' : 'mobile';
-  localStorage.setItem('litlog_device', devicePick);
-  document.body.classList.toggle('mode-desktop', devicePick === 'desktop');
-  document.body.classList.toggle('mode-mobile', devicePick === 'mobile');
-  const badge = $('devModeBadge');
-  if (badge) badge.textContent = devicePick === 'desktop' ? '💻 מחשב' : '📱 מובייל';
-  document.querySelectorAll('.dev-opt').forEach(b => b.classList.toggle('sel', b.dataset.dev === devicePick));
-}
-applyDeviceMode(devicePick);
-
-const hue = s => { let h = 0; for (const c of String(s)) h = (h * 31 + c.charCodeAt(0)) % 360; return h; };
-function el(t, cls, txt) { const e = document.createElement(t); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
-function btn(txt, cls, fn) { const b = el('button', 'btn ' + cls, txt); b.onclick = fn; return b; }
-function avatar(id, size) {
-  const p = profs[normId(id)] || {};
-  const a = el('span', 'av', EMO[p.avatar] || '🙂');
-  a.style.cssText = 'width:' + size + 'px;height:' + size + 'px;font-size:' + (size * .55) + 'px;background:' + (p.avatar === 'bird' ? 'linear-gradient(135deg,#fe2c55,#ffb300)' : 'linear-gradient(135deg,#25f4ee,#6b2cff)');
-  return a;
-}
-const nameOf = id => {
-  const nid = normId(id);
-  return (profs[nid] && profs[nid].name) || (nid === normId(uid) ? 'אני' : ('משתמש ' + nid.slice(-6)));
-};
-const sheets = ['cs', 'ns', 'ps', 'us', 'ls'];
-function openSheet(id) {
-  sheets.forEach(s => { const x = $(s); if (x) x.classList.toggle('open', s === id); });
-  if (id !== 'cs') openPost = null;
-}
-document.querySelectorAll('[data-close]').forEach(b => b.onclick = () => openSheet(null));
-
-function renderCategoryBar() {
-  const bar = $('catBar');
-  if (!bar) return;
-  bar.textContent = '';
-  CATEGORIES.forEach(cat => {
-    const pill = el('button', 'catpill' + (activeCategory === cat ? ' on' : ''), cat);
-    pill.onclick = () => {
-      activeCategory = cat;
-      lastKey = '';
-      renderCategoryBar();
-      renderFeed();
-    };
-    bar.appendChild(pill);
-  });
-}
-
-function parseEncodedPostText(rawText, postId) {
-  const txt = rawText || '';
-  const localMeta = postMeta[postId] || {};
-  const match = txt.match(/\[\[META:(.*?)\]\]\s*$/);
-  if (match) {
-    try {
-      const parsed = JSON.parse(match[1]);
-      const cleanText = txt.replace(/\[\[META:.*?\]\]\s*$/, '').trim();
-      return {
-        cleanText,
-        category: parsed.cat || localMeta.category || 'כללי',
-        cardType: parsed.cardType || localMeta.cardType || 'standard',
-        beliefText: parsed.belief || localMeta.beliefText || ''
-      };
-    } catch {}
-  }
-  return {
-    cleanText: txt,
-    category: localMeta.category || 'כללי',
-    cardType: localMeta.cardType || 'standard',
-    beliefText: localMeta.beliefText || ''
-  };
-}
-
-function buildEncodedText(cleanText, category, cardType, beliefText) {
-  const payload = JSON.stringify({ cat: category || 'כללי', cardType: cardType || 'standard', belief: beliefText || '' });
-  return `${(cleanText || '').trim()} [[META:${payload}]]`.trim();
-}
-
-function normalizePost(row) {
-  const mediaUrl = row.video_url || row.media_url || row.mediaUrl || null;
-  const mediaType = mediaUrl
-    ? (/\.(mp4|webm|mov|ogg)(\?|$)/i.test(mediaUrl) || row.media_type === 'video' ? 'video' : 'image')
-    : null;
-  const authorId = normId(row.owner_uid || row.author_uid || row.author_id || uid);
-  const idStr = String(row.id);
-  const parsed = parseEncodedPostText(row.text ?? row.caption ?? '', idStr);
-  return {
-    id: idStr,
-    authorId,
-    caption: parsed.cleanText,
-    category: parsed.category,
-    cardType: parsed.cardType,
-    beliefText: parsed.beliefText,
-    mediaUrl,
-    mediaType,
-    likesCount: Number(row.likes ?? 0) || 0,
-    createdAt: row.created_at ? new Date(row.created_at).getTime() : Date.now()
-  };
-}
-
-async function fetchPosts() {
-  const { data, error } = await sb
-    .from('posts')
-    .select('*')
-    .order('created_at', { ascending: false })
-    .limit(80);
-
-  if (error) {
-    console.warn('Supabase posts fetch warning:', error.message);
-    return;
-  }
-  posts = (data || []).map(normalizePost);
-}
-
-let realtimeChannel = null;
-let myHostedLiveRoom = null;
-let recentlyStoppedUntil = 0;
-let liveChats = state.liveChats || {};
-let liveExtras = state.liveExtras || {};
-let liveReplyTo = null;
-let activeLiveSubTab = 'chat';
-let liveMicMuted = false;
-let lastChatSentAt = 0;
-const LIVE_RX = ['❤️', '🔥', '😂', '👏', '🎉', '😮'];
-const LIVE_GIFTS = [
-  { id: 'fire', icon: '🔥', name: 'בוסט אש', pts: 10 },
-  { id: 'rocket', icon: '🚀', name: 'טיל שיגור', pts: 25 },
-  { id: 'diamond', icon: '💎', name: 'יהלום', pts: 50 },
-  { id: 'crown', icon: '👑', name: 'כתר VIP', pts: 100 }
-];
-
-function ensureLiveExtraBucket(hostId) {
-  const h = normId(hostId);
-  if (!liveExtras[h]) {
-    liveExtras[h] = { likes: 0, giftsCount: 0, giftScores: {}, poll: null, qa: [], coHosts: [], slowMode: false };
-  }
-  const b = liveExtras[h];
-  if (typeof b.likes !== 'number') b.likes = 0;
-  if (typeof b.giftsCount !== 'number') b.giftsCount = 0;
-  if (!b.giftScores || typeof b.giftScores !== 'object') b.giftScores = {};
-  if (!Array.isArray(b.qa)) b.qa = [];
-  if (!Array.isArray(b.coHosts)) b.coHosts = [];
-  return b;
-}
-
-function ensureLiveChatBucket(hostId) {
-  const h = normId(hostId);
-  if (!liveChats[h]) liveChats[h] = { messages: [], pinnedId: null };
-  if (!Array.isArray(liveChats[h].messages)) liveChats[h].messages = [];
-  return liveChats[h];
-}
-
-function collectPresenceLiveRooms() {
-  if (!realtimeChannel || typeof realtimeChannel.presenceState !== 'function') return null;
-  try {
-    const stateObj = realtimeChannel.presenceState();
-    const map = new Map();
-    Object.values(stateObj || {}).forEach(presList => {
-      (presList || []).forEach(p => {
-        if (p && p.liveRoom && p.liveRoom.hostId) {
-          const h = normId(p.liveRoom.hostId);
-          if (h === normId(uid) && Date.now() < recentlyStoppedUntil) return;
-          map.set(h, { ...p.liveRoom, hostId: h });
-        }
-      });
-    });
-    return [...map.values()];
-  } catch (e) {
-    console.warn('Presence state read warning:', e);
-    return null;
-  }
-}
-
-async function syncPresenceLiveState(room) {
-  myHostedLiveRoom = room ? { ...room, hostId: normId(room.hostId) } : null;
-  if (!realtimeChannel) return;
-  try {
-    if (!myHostedLiveRoom && typeof realtimeChannel.untrack === 'function') {
-      await realtimeChannel.untrack();
-    }
-    if (typeof realtimeChannel.track === 'function') {
-      await realtimeChannel.track({
-        uid: normId(uid),
-        liveRoom: myHostedLiveRoom,
-        updatedAt: Date.now()
-      });
-    }
-  } catch (e) {
-    console.warn('Presence track warning:', e);
-  }
-}
-
-function broadcastLiveState(action, room, extra) {
-  try {
-    localStorage.setItem(STORE_KEY, JSON.stringify({
-      likes, comments, believes, creacts, follows, friends, profs, chans, liveRooms, postMeta, liveChats, liveExtras
-    }));
-  } catch {}
-  if (action === 'stop') {
-    syncPresenceLiveState(null);
-  } else if (room && normId(room.hostId) === normId(uid)) {
-    syncPresenceLiveState(room);
-  }
-  try {
-    if (realtimeChannel) {
-      realtimeChannel.send({
-        type: 'broadcast',
-        event: 'live_sync',
-        payload: {
-          action: action || 'update',
-          room: room || null,
-          rooms: liveRooms,
-          extra: extra || null,
-          senderUid: normId(uid),
-          ts: Date.now()
-        }
-      });
-    }
-  } catch (e) {
-    console.warn('Broadcast warning:', e);
-  }
-}
-
-function handlePresenceSync() {
-  const presRooms = collectPresenceLiveRooms();
-  if (presRooms !== null) {
-    const myId = normId(uid);
-    const keepLocalHost = (myHostedLiveRoom && Date.now() >= recentlyStoppedUntil) ? [myHostedLiveRoom] : [];
-    const byHost = new Map();
-    [...presRooms, ...keepLocalHost].forEach(r => {
-      const h = normId(r && r.hostId);
-      if (!h) return;
-      if (h === myId && Date.now() < recentlyStoppedUntil) return;
-      byHost.set(h, r);
-    });
-    liveRooms = [...byHost.values()];
-    if (activeLiveRoomHost && !liveRooms.some(r => normId(r.hostId) === normId(activeLiveRoomHost))) {
-      activeLiveRoomHost = null;
-    }
-    saveLocalState();
-    refresh();
-  }
-}
-
-function appendBurstEmoji(emoji, senderName) {
-  const bar = $('liveBurstBar');
-  if (!bar) return;
-  const tag = el('span', '', emoji + (senderName ? ' ' + senderName : ''));
-  tag.style.cssText = 'font-size:.85rem;background:rgba(255,255,255,.08);padding:2px 8px;border-radius:999px;animation:fadeUp .25s ease';
-  bar.appendChild(tag);
-  while (bar.children.length > 5) bar.removeChild(bar.firstChild);
-  setTimeout(() => { if (tag.parentNode) tag.remove(); }, 3500);
-}
-
-function handleIncomingLivePayload(payload) {
-  if (!payload || normId(payload.senderUid) === normId(uid)) return;
-  const action = payload.action;
-
-  if (action === 'chat_msg' && payload.extra && payload.extra.hostId && payload.extra.msg) {
-    const bucket = ensureLiveChatBucket(payload.extra.hostId);
-    if (!bucket.messages.some(m => m.id === payload.extra.msg.id)) {
-      bucket.messages.push(payload.extra.msg);
-      if (bucket.messages.length > 150) bucket.messages = bucket.messages.slice(-150);
-    }
-    saveLocalState();
-    if ($('ls').classList.contains('open')) renderLiveChat();
-    return;
-  }
-
-  if (action === 'chat_pin' && payload.extra && payload.extra.hostId) {
-    const bucket = ensureLiveChatBucket(payload.extra.hostId);
-    bucket.pinnedId = payload.extra.pinnedId || null;
-    saveLocalState();
-    if ($('ls').classList.contains('open')) renderLiveChat();
-    return;
-  }
-
-  if (action === 'chat_clear' && payload.extra && payload.extra.hostId) {
-    const bucket = ensureLiveChatBucket(payload.extra.hostId);
-    bucket.messages = [];
-    bucket.pinnedId = null;
-    saveLocalState();
-    if ($('ls').classList.contains('open')) renderLiveChat();
-    return;
-  }
-
-  if (action === 'chat_rx' && payload.extra && payload.extra.hostId) {
-    if (normId(activeLiveRoomHost) === normId(payload.extra.hostId)) {
-      appendBurstEmoji(payload.extra.emoji || '❤️', payload.extra.senderName || '');
-    }
-    return;
-  }
-
-  if (action === 'chat_like_msg' && payload.extra && payload.extra.hostId && payload.extra.msgId) {
-    const bucket = ensureLiveChatBucket(payload.extra.hostId);
-    const m = bucket.messages.find(x => x.id === payload.extra.msgId);
-    if (m) {
-      m.likes = Array.isArray(payload.extra.likes) ? payload.extra.likes : (m.likes || []);
-      saveLocalState();
-      if ($('ls').classList.contains('open')) renderLiveChat();
-    }
-    return;
-  }
-
-  if (action === 'live_extra_sync' && payload.extra && payload.extra.hostId && payload.extra.bucket) {
-    const h = normId(payload.extra.hostId);
-    liveExtras[h] = payload.extra.bucket;
-    saveLocalState();
-    if (payload.extra.giftAlert && normId(activeLiveRoomHost) === h) {
-      showGiftAlert(payload.extra.giftAlert);
-    }
-    if ($('ls').classList.contains('open')) renderLiveHub();
-    return;
-  }
-
-  const incomingRooms = Array.isArray(payload.rooms) ? payload.rooms : (payload.room ? [payload.room] : []);
-  if (action === 'stop' && payload.room && payload.room.hostId) {
-    const stoppedHost = normId(payload.room.hostId);
-    liveRooms = liveRooms.filter(r => normId(r.hostId) !== stoppedHost);
-    if (normId(activeLiveRoomHost) === stoppedHost) {
-      activeLiveRoomHost = null;
-    }
-  } else if (incomingRooms.length) {
-    const byHost = new Map();
-    [...incomingRooms, ...liveRooms].forEach(r => {
-      const h = normId(r && r.hostId);
-      if (!h) return;
-      if (h === normId(uid) && Date.now() < recentlyStoppedUntil) return;
-      if (payload.room && normId(payload.room.hostId) === h && action !== 'stop') {
-        byHost.set(h, payload.room);
-      } else if (!byHost.has(h)) {
-        byHost.set(h, r);
+      function after(ms, fn) {
+        const id = window.setTimeout(fn, ms);
+        timers.push(id);
+        return id;
       }
-    });
-    liveRooms = [...byHost.values()];
-  }
-  saveLocalState();
-  refresh();
-}
 
-async function syncAllTables() {
-  try {
-    const [fRes, frRes, cRes] = await Promise.all([
-      sb.from('follows').select('*'),
-      sb.from('friendships').select('*'),
-      sb.from('comments').select('*').order('created_at', { ascending: true }).limit(500)
-    ]);
-
-    if (!fRes.error && Array.isArray(fRes.data) && fRes.data.length > 0) {
-      const remoteFollows = fRes.data.map(r => ({ from: normId(r.follower_uid), to: normId(r.following_uid) }));
-      const merged = new Map();
-      [...follows, ...remoteFollows].forEach(item => {
-        if (item.from && item.to) merged.set(item.from + '::' + item.to, item);
-      });
-      follows = [...merged.values()];
-    }
-
-    if (!frRes.error && Array.isArray(frRes.data) && frRes.data.length > 0) {
-      const remoteFriends = frRes.data.map(r => ({
-        id: r.id,
-        from: normId(r.requester_uid),
-        to: normId(r.addressee_uid),
-        status: r.status || 'pending'
-      }));
-      const mergedFr = new Map();
-      [...friends, ...remoteFriends].forEach(item => {
-        if (item.from && item.to) mergedFr.set(item.from + '::' + item.to, item);
-      });
-      friends = [...mergedFr.values()];
-    }
-
-    if (!cRes.error && Array.isArray(cRes.data) && cRes.data.length > 0) {
-      const remoteComments = cRes.data.map(r => ({
-        id: String(r.id),
-        postId: String(r.post_id),
-        authorId: normId(r.author_uid),
-        text: r.text,
-        createdAt: r.created_at ? new Date(r.created_at).getTime() : Date.now()
-      }));
-      const cMap = new Map();
-      [...comments, ...remoteComments].forEach(cm => cMap.set(String(cm.id), cm));
-      comments = [...cMap.values()];
-    }
-
-    saveLocalState();
-  } catch (e) {
-    console.warn('Sync warning:', e);
-  }
-}
-
-async function init() {
-  ready = true;
-  drawMe();
-  renderCategoryBar();
-  if (!profs[normId(uid)]) openProfile(true);
-  await Promise.all([fetchPosts(), syncAllTables()]);
-  refresh();
-
-  realtimeChannel = sb.channel('litlog-realtime-hub-v7', {
-    config: { broadcast: { self: false } }
-  });
-
-  realtimeChannel
-    .on('postgres_changes', { event: '*', schema: 'public', table: 'posts' }, async () => {
-      await fetchPosts();
-      refresh();
-    })
-    .on('postgres_changes', { event: '*', schema: 'public', table: 'follows' }, async () => {
-      await syncAllTables();
-      refresh();
-    })
-    .on('postgres_changes', { event: '*', schema: 'public', table: 'friendships' }, async () => {
-      await syncAllTables();
-      refresh();
-    })
-    .on('postgres_changes', { event: '*', schema: 'public', table: 'comments' }, async () => {
-      await syncAllTables();
-      updateCounts();
-      if ($('cs').classList.contains('open')) renderComments();
-    })
-    .on('presence', { event: 'sync' }, () => {
-      handlePresenceSync();
-    })
-    .on('presence', { event: 'join' }, () => {
-      handlePresenceSync();
-    })
-    .on('presence', { event: 'leave' }, () => {
-      handlePresenceSync();
-    })
-    .on('broadcast', { event: 'live_sync' }, ({ payload }) => {
-      handleIncomingLivePayload(payload);
-    })
-    .subscribe(async status => {
-      if (status === 'SUBSCRIBED') {
-        await syncPresenceLiveState(myHostedLiveRoom);
-        handlePresenceSync();
-        broadcastLiveState('sync_request', myHostedLiveRoom);
+      function clearTimers() {
+        while (timers.length) window.clearTimeout(timers.pop());
       }
-    });
 
-  setInterval(async () => {
-    await Promise.all([fetchPosts(), syncAllTables()]);
-    refresh();
-  }, 3500);
-}
-
-function updateLiveHeaderButton() {
-  const b = $('liveBtn');
-  if (!b) return;
-  const hosting = liveRooms.some(r => normId(r.hostId) === normId(uid));
-  b.classList.toggle('on-air', hosting);
-  b.textContent = hosting ? '🟢 בשידור' : '🔴 LIVE';
-}
-
-function refresh() {
-  updateLiveHeaderButton();
-  renderFeed();
-  updateCounts();
-  drawBadge();
-  if ($('ps').classList.contains('open')) renderPeople();
-  if ($('us').classList.contains('open') && viewUser) showUser(viewUser, true);
-  if ($('cs').classList.contains('open')) renderComments();
-  if ($('ls').classList.contains('open')) renderLiveHub();
-}
-
-function drawMe() {
-  const b = $('meBtn');
-  if (!b) return;
-  b.textContent = '';
-  b.appendChild(avatar(uid, 36));
-}
-
-const followingSet = () => new Set(
-  follows.filter(f => normId(f.from) === normId(uid)).map(f => normId(f.to))
-);
-
-const fstate = x => {
-  const nx = normId(x), nuid = normId(uid);
-  const f = friends.find(f => (normId(f.from) === nuid && normId(f.to) === nx) || (normId(f.from) === nx && normId(f.to) === nuid));
-  return f ? (f.status === 'accepted' ? 'friends' : normId(f.from) === nuid ? 'sent' : 'recv') : 'none';
-};
-
-function drawBadge() {
-  const n = friends.filter(f => normId(f.to) === normId(uid) && f.status === 'pending').length;
-  const b = $('pplBtn');
-  if (!b) return;
-  b.querySelector('.bdg')?.remove();
-  if (n) b.appendChild(el('span', 'bdg', n));
-}
-
-function items() {
-  let base = [];
-  if (chan) {
-    const nchan = normId(chan);
-    base = posts.filter(p => normId(p.authorId) === nchan).map(p => ({ p }))
-      .concat(believes.filter(b => normId(b.uid) === nchan).map(b => ({ p: posts.find(p => p.id === b.postId), by: b.uid })).filter(i => i.p));
-  } else if (tab === 'following') {
-    const F = followingSet(), out = [], seen = new Set();
-    posts.forEach(p => {
-      if (F.has(normId(p.authorId))) {
-        out.push({ p });
-        seen.add(p.id);
-      }
-    });
-    believes.filter(b => F.has(normId(b.uid))).forEach(b => {
-      const p = posts.find(p => p.id === b.postId);
-      if (p && !seen.has(p.id)) {
-        out.push({ p, by: b.uid });
-        seen.add(p.id);
-      }
-    });
-    base = out;
-  } else {
-    base = posts.map(p => ({ p }));
-  }
-
-  if (activeCategory && activeCategory !== 'הכל') {
-    base = base.filter(({ p }) => (p.category || 'כללי') === activeCategory);
-  }
-  return base;
-}
-
-function applySoundStateToVideos(activeVideo) {
-  document.querySelectorAll('.post video').forEach(v => {
-    v.muted = !soundEnabled || (activeVideo && v !== activeVideo);
-  });
-  document.querySelectorAll('.snd-badge').forEach(b => {
-    b.textContent = soundEnabled ? '🔊 סאונד פעיל' : '🔇 לחץ לסאונד';
-  });
-}
-
-function renderFollowingDirectory(feed) {
-  const F = [...followingSet()];
-  const head = el('div', 'live-entry-box');
-  head.style.margin = '12px 12px 0';
-  head.append(
-    el('div', 'grow', '🔔 ערוצים במעקב (' + F.length + ') — לחץ על ערוץ לצפייה בתכנים שלו'),
-    btn('כל היוצרים 👥', 's g', () => { renderPeople(); openSheet('ps'); })
-  );
-  feed.appendChild(head);
-
-  if (!F.length) {
-    const emptyBox = el('div', 'empty', 'עוד לא התחלת לעקוב אחרי ערוצים. לחץ על "+ עקוב" בפיד או ברשימת האנשים כדי לראות אותם כאן.');
-    emptyBox.appendChild(el('div', '', ''));
-    const goBtn = btn('גלה יוצרים ב-FOR YOU', 's', () => {
-      tab = 'foryou';
-      document.querySelectorAll('.tab').forEach(t => t.classList.toggle('on', t.dataset.t === 'foryou'));
-      lastKey = '';
-      renderFeed();
-    });
-    goBtn.style.marginTop = '12px';
-    emptyBox.appendChild(goBtn);
-    feed.appendChild(emptyBox);
-    return;
-  }
-
-  const listWrap = el('div', 'sub-list');
-  F.forEach(targetId => {
-    const nTarget = normId(targetId);
-    const p = profs[nTarget] || {};
-    const ch = chans[nTarget];
-    const displayName = (ch && ch.name) || nameOf(nTarget);
-    const userPostsCount = posts.filter(item => normId(item.authorId) === nTarget).length;
-    const followersCount = follows.filter(item => normId(item.to) === nTarget).length;
-    const bioText = p.bio || (ch && ch.desc) || 'יוצר תוכן ב-Litlog';
-
-    const card = el('div', 'sub-card');
-    const main = el('div', 'sub-main');
-    const av = avatar(nTarget, 52);
-    const meta = el('div', 'sub-meta');
-    const nameRow = el('div', 'sub-name', displayName + (ch ? ' 📺' : ''));
-    const statsRow = el('div', 'sub-stats', followersCount + ' עוקבים · ' + userPostsCount + ' פוסטים');
-    const bioRow = el('div', 'sub-bio', bioText);
-    meta.append(nameRow, statsRow, bioRow);
-    main.append(av, meta);
-    main.onclick = () => {
-      chan = nTarget;
-      lastKey = '';
-      renderFeed();
-    };
-
-    const right = el('div', 'sub-right');
-    const fBtn = el('button', 'follow-pill-btn on', '🔔 במעקב');
-    fBtn.type = 'button';
-    fBtn.onclick = async ev => {
-      ev.preventDefault();
-      ev.stopPropagation();
-      await toggleFollowUser(nTarget);
-    };
-    right.appendChild(fBtn);
-
-    card.append(main, right);
-    listWrap.appendChild(card);
-  });
-
-  feed.appendChild(listWrap);
-}
-
-async function toggleFollowUser(targetId) {
-  const nTarget = normId(targetId);
-  const nUid = normId(uid);
-  if (!nTarget || nTarget === nUid) return;
-  const idx = follows.findIndex(f => normId(f.from) === nUid && normId(f.to) === nTarget);
-  const isNowFollowing = idx < 0;
-  if (idx >= 0) {
-    follows.splice(idx, 1);
-  } else {
-    follows.push({ from: nUid, to: nTarget, createdAt: Date.now() });
-  }
-  saveLocalState();
-  lastKey = '';
-  refresh();
-  try {
-    if (isNowFollowing) {
-      await sb.from('follows').upsert({ follower_uid: nUid, following_uid: nTarget }, { onConflict: 'follower_uid,following_uid' });
-    } else {
-      await sb.from('follows').delete().eq('follower_uid', nUid).eq('following_uid', nTarget);
-    }
-  } catch (e) {
-    console.warn('Supabase follow sync warning:', e);
-  }
-}
-
-function renderFeed() {
-  const followListKey = [...followingSet()].sort().join(',');
-  const isFollowingDir = (tab === 'following' && !chan);
-  const list = isFollowingDir ? [] : items();
-  const key = tab + '|' + activeCategory + '|' + normId(chan) + '|' + followListKey + '|' + JSON.stringify(list.map(i => [i.p.id, i.p.caption, i.p.category, i.p.cardType, i.p.beliefText, i.p.mediaUrl, i.p.likesCount, normId(i.p.authorId), i.by, nameOf(i.p.authorId), (profs[normId(i.p.authorId)] || {}).avatar, nameOf(i.by)])) + '|' + normId(uid) + '|' + comments.length + '|' + posts.length + '|' + follows.length;
-  if (key === lastKey) return;
-  lastKey = key;
-
-  $('chip').style.display = chan ? 'block' : 'none';
-  if (chan) $('chip').textContent = 'ערוץ: ' + nameOf(chan) + ' ✕';
-
-  const feed = $('feed');
-  feed.textContent = '';
-
-  if (isFollowingDir) {
-    renderFollowingDirectory(feed);
-    updateFeedNavButtons();
-    return;
-  }
-
-  if (activeCategory === 'יצירה ולייב' && !chan) {
-    const liveBox = el('div', 'live-entry-box');
-    const activeCount = liveRooms.length;
-    liveBox.append(
-      el('div', 'grow', '🔴 אזור יצירה ולייב · ' + (activeCount ? (activeCount + ' שידורים פעילים כעת') : 'אין שידור חי פעיל כרגע')),
-      btn('פתח / היכנס ללייב', 's', () => openLiveHub())
-    );
-    feed.appendChild(liveBox);
-  }
-
-  if (!list.length) {
-    feed.appendChild(el('div', 'empty', chan ? 'אין עדיין תכנים בערוץ הזה' : 'אין פוסטים בקטגוריה הזו עדיין. לחץ על + כדי להעלות!'));
-    updateFeedNavButtons();
-    return;
-  }
-
-  list.forEach(({ p, by }) => {
-    const c = el('div', 'post');
-    if (p.cardType === 'black_belief') {
-      const bg = el('div', 'bg');
-      bg.style.background = 'radial-gradient(circle at 50% 25%, rgba(37,244,238,.12), rgba(138,79,255,.12) 45%, #040407 85%)';
-      c.appendChild(bg);
-      const card = el('div', 'black-card');
-      card.appendChild(el('div', 'black-card-badge', '🖤 באיזה תוכן אתה מאמין?'));
-      card.appendChild(el('div', 'black-card-title', p.beliefText || p.caption || 'מאמין בתוכן אמיתי ואיכותי'));
-      if (p.caption && p.beliefText) {
-        card.appendChild(el('div', 'black-card-sub', p.caption));
-      }
-      c.appendChild(card);
-    } else if (p.mediaUrl) {
-      if (p.mediaType === 'video') {
-        const v = el('video');
-        v.src = p.mediaUrl;
-        v.controls = false;
-        v.preload = 'auto';
-        v.muted = !soundEnabled;
-        v.volume = 1;
-        v.loop = true;
-        v.playsInline = true;
-
-        const pauseInd = el('div', 'vid-pause-indicator', '▶');
-        const progWrap = el('div', 'vid-progress-wrap');
-        const progBar = el('div', 'vid-progress-bar');
-        progWrap.appendChild(progBar);
-
-        v.ontimeupdate = () => {
-          if (v.duration && isFinite(v.duration)) {
-            progBar.style.width = ((v.currentTime / v.duration) * 100) + '%';
-          }
-        };
-        progWrap.onclick = ev => {
-          ev.stopPropagation();
-          if (!v.duration || !isFinite(v.duration)) return;
-          const rect = progWrap.getBoundingClientRect();
-          const ratio = Math.max(0, Math.min(1, (ev.clientX - rect.left) / rect.width));
-          v.currentTime = ratio * v.duration;
-        };
-
-        let clickTimer = null;
-        v.onclick = ev => {
-          ev.stopPropagation();
-          if (clickTimer) {
-            clearTimeout(clickTimer);
-            clickTimer = null;
-            const likeBtn = c.querySelector('[data-like]');
-            toggleLike(p, likeBtn, c);
-            return;
-          }
-          clickTimer = setTimeout(() => {
-            clickTimer = null;
-            soundEnabled = true;
-            v.muted = false;
-            if (v.paused) {
-              v.play().catch(() => {});
-              pauseInd.textContent = '▶';
-            } else {
-              v.pause();
-              pauseInd.textContent = '⏸';
-            }
-            pauseInd.classList.add('show');
-            setTimeout(() => pauseInd.classList.remove('show'), 550);
-            applySoundStateToVideos(v);
-          }, 220);
-        };
-        v.ondblclick = ev => {
-          ev.stopPropagation();
-          if (clickTimer) { clearTimeout(clickTimer); clickTimer = null; }
-          const likeBtn = c.querySelector('[data-like]');
-          toggleLike(p, likeBtn, c);
-        };
-        v.onvolumechange = () => {
-          if (!v.muted) soundEnabled = true;
-          applySoundStateToVideos(v);
-        };
-        c.append(v, pauseInd, progWrap);
-
-        const sbBtn = el('button', 'snd-badge', soundEnabled ? '🔊 סאונד פעיל' : '🔇 לחץ לסאונד');
-        sbBtn.onclick = ev => {
-          ev.stopPropagation();
-          soundEnabled = !soundEnabled;
-          v.muted = !soundEnabled;
-          if (!v.muted && v.paused) v.play().catch(() => {});
-          applySoundStateToVideos(v);
-        };
-        c.appendChild(sbBtn);
-      } else {
-        const i = el('img');
-        i.src = p.mediaUrl;
-        i.alt = '';
-        c.appendChild(i);
-      }
-    } else {
-      const bg = el('div', 'bg'), h = hue(p.id);
-      bg.style.background = 'linear-gradient(135deg,hsl(' + h + ',75%,38%),hsl(' + ((h + 70) % 360) + ',75%,28%))';
-      c.appendChild(bg);
-      c.appendChild(el('div', 'txt', p.caption || ''));
-    }
-
-    const info = el('div', 'info');
-    const isFollowingAuthor = followingSet().has(normId(p.authorId));
-    if (isFollowingAuthor && normId(p.authorId) !== normId(uid)) {
-      info.appendChild(el('div', 'follow-glow-banner', '✨ עוקב אחרי ' + nameOf(p.authorId)));
-    }
-    if (by) info.appendChild(el('div', 'by', '🙏 ' + nameOf(by) + ' מאמין בתוכן הזה'));
-
-    const w = el('div', 'who');
-    const whoClick = el('span', 'who-click');
-    whoClick.append(avatar(p.authorId, 32), el('span', '', nameOf(p.authorId) + (chans[normId(p.authorId)] ? ' 📺' : '')));
-    whoClick.onclick = () => showUser(p.authorId);
-    w.appendChild(whoClick);
-
-    if (normId(p.authorId) !== normId(uid)) {
-      const fBtn = el('button', 'follow-pill-btn' + (isFollowingAuthor ? ' on' : ''), isFollowingAuthor ? '✓ עוקב' : '+ עקוב');
-      fBtn.type = 'button';
-      fBtn.onclick = async ev => {
-        ev.preventDefault();
-        ev.stopPropagation();
-        await toggleFollowUser(p.authorId);
-      };
-      w.appendChild(fBtn);
-    }
-
-    info.appendChild(w);
-    if (p.category) info.appendChild(el('span', 'cat-tag', '#' + p.category));
-    if (p.mediaUrl && p.caption) info.appendChild(el('span', '', p.caption));
-    c.appendChild(info);
-
-    const a = el('div', 'acts');
-    const mk = (ic, attr, fn, nk, initVal) => {
-      const b = el('button', 'act', ic);
-      b.dataset[attr] = p.id;
-      b.onclick = ev => fn(ev, b, c);
-      const n = el('div', 'n', String(initVal ?? 0));
-      n.dataset[nk] = p.id;
-      a.append(b, n);
-    };
-    mk('♥', 'like', (ev, b, cardEl) => toggleLike(p, b, cardEl), 'ln', p.likesCount);
-    mk('💬', 'cm', () => showComments(p.id), 'cn', comments.filter(cm => String(cm.postId) === String(p.id)).length);
-    mk('🙏', 'bel', () => toggleBelieves(p.id), 'bn', believes.filter(bl => String(bl.postId) === String(p.id)).length);
-
-    if (normId(p.authorId) === normId(uid)) {
-      const e = el('button', 'act', '✏️');
-      e.onclick = () => editPost(p);
-      const d = el('button', 'act', '🗑');
-      d.onclick = () => deletePost(p.id);
-      a.append(e, d);
-    }
-    c.appendChild(a);
-    feed.appendChild(c);
-  });
-  observe();
-}
-
-function updateCounts() {
-  const q = (s, f) => document.querySelectorAll(s).forEach(f);
-  q('[data-ln]', n => {
-    const p = posts.find(x => x.id === n.dataset.ln);
-    const localCount = likes.filter(l => l.postId === n.dataset.ln).length;
-    n.textContent = Math.max(p ? p.likesCount : 0, localCount);
-  });
-  q('[data-cn]', n => n.textContent = comments.filter(c => String(c.postId) === String(n.dataset.cn)).length);
-  q('[data-bn]', n => n.textContent = believes.filter(b => String(b.postId) === String(n.dataset.bn)).length);
-  q('[data-like]', b => b.classList.toggle('on', likes.some(l => l.postId === b.dataset.like && normId(l.uid) === normId(uid))));
-  q('[data-bel]', b => b.classList.toggle('on', believes.some(l => l.postId === b.dataset.bel && normId(l.uid) === normId(uid))));
-}
-
-let io;
-function updateFeedNavButtons() {
-  const postsEls = [...document.querySelectorAll('#feed .post')];
-  const navBox = $('feedNavBtns');
-  if (!navBox) return;
-  if (postsEls.length <= 1) {
-    navBox.style.display = 'none';
-    return;
-  }
-  navBox.style.display = 'flex';
-  const feedEl = $('feed');
-  const h = feedEl.clientHeight || 1;
-  const idx = Math.round(feedEl.scrollTop / h);
-  if ($('prevPostBtn')) $('prevPostBtn').disabled = idx <= 0;
-  if ($('nextPostBtn')) $('nextPostBtn').disabled = idx >= postsEls.length - 1;
-}
-
-function scrollToPostIndex(delta) {
-  const feedEl = $('feed');
-  const postsEls = [...document.querySelectorAll('#feed .post')];
-  if (!feedEl || !postsEls.length) return;
-  const h = feedEl.clientHeight || 1;
-  const curIdx = Math.round(feedEl.scrollTop / h);
-  const nextIdx = Math.max(0, Math.min(postsEls.length - 1, curIdx + delta));
-  feedEl.scrollTo({ top: nextIdx * h, behavior: 'smooth' });
-}
-
-function observe() {
-  if (io) io.disconnect();
-  const allPosts = [...document.querySelectorAll('#feed .post')];
-  io = new IntersectionObserver(es => es.forEach(e => {
-    const idx = allPosts.indexOf(e.target);
-    const v = e.target.querySelector('video');
-    if (e.isIntersecting) {
-      if (v) {
-        v.muted = !soundEnabled;
-        v.play().catch(() => {});
-        applySoundStateToVideos(v);
-      }
-      if (idx >= 0 && idx + 1 < allPosts.length) {
-        const nextVid = allPosts[idx + 1].querySelector('video');
-        if (nextVid && nextVid.preload !== 'auto') nextVid.preload = 'auto';
-      }
-      updateFeedNavButtons();
-    } else if (v) {
-      v.pause();
-    }
-  }), { root: $('feed'), threshold: .6 });
-  allPosts.forEach(p => io.observe(p));
-  updateFeedNavButtons();
-}
-
-let wheelLock = false;
-$('feed')?.addEventListener('wheel', ev => {
-  const postsEls = document.querySelectorAll('#feed .post');
-  if (!postsEls.length) return;
-  if (Math.abs(ev.deltaY) < 12) return;
-  ev.preventDefault();
-  if (wheelLock) return;
-  wheelLock = true;
-  scrollToPostIndex(ev.deltaY > 0 ? 1 : -1);
-  setTimeout(() => { wheelLock = false; }, 420);
-}, { passive: false });
-
-$('feed')?.addEventListener('scroll', () => {
-  updateFeedNavButtons();
-}, { passive: true });
-
-$('prevPostBtn')?.addEventListener('click', () => scrollToPostIndex(-1));
-$('nextPostBtn')?.addEventListener('click', () => scrollToPostIndex(1));
-
-document.addEventListener('keydown', ev => {
-  const activeTag = document.activeElement && document.activeElement.tagName;
-  if (activeTag === 'INPUT' || activeTag === 'TEXTAREA' || activeTag === 'SELECT') return;
-  if (document.querySelector('.sheet.open') || $('pm')?.classList.contains('open')) return;
-  if (ev.key === 'ArrowDown') {
-    ev.preventDefault();
-    scrollToPostIndex(1);
-  } else if (ev.key === 'ArrowUp') {
-    ev.preventDefault();
-    scrollToPostIndex(-1);
-  }
-});
-
-function spawnHeartAnimation(btnEl, cardEl) {
-  if (btnEl) {
-    btnEl.classList.remove('pop');
-    void btnEl.offsetWidth;
-    btnEl.classList.add('pop');
-    setTimeout(() => btnEl.classList.remove('pop'), 450);
-  }
-  if (cardEl) {
-    const fh = el('div', 'float-heart', '♥');
-    cardEl.appendChild(fh);
-    setTimeout(() => fh.remove(), 780);
-  }
-}
-
-async function toggleLike(post, btnEl, cardEl) {
-  const pid = post.id;
-  const idx = likes.findIndex(l => l.postId === pid && normId(l.uid) === normId(uid));
-  const already = idx >= 0;
-  if (already) likes.splice(idx, 1);
-  else {
-    likes.push({ postId: pid, uid: normId(uid), createdAt: Date.now() });
-    spawnHeartAnimation(btnEl, cardEl);
-  }
-
-  const nextLikes = Math.max(0, (post.likesCount || 0) + (already ? -1 : 1));
-  post.likesCount = nextLikes;
-  saveLocalState();
-  updateCounts();
-
-  const { error } = await sb.from('posts').update({ likes: nextLikes }).eq('id', pid);
-  if (error) console.warn('Supabase like update warning:', error.message);
-}
-
-function toggleBelieves(pid) {
-  const idx = believes.findIndex(b => b.postId === pid && normId(b.uid) === normId(uid));
-  if (idx >= 0) believes.splice(idx, 1);
-  else believes.push({ postId: pid, uid: normId(uid), createdAt: Date.now() });
-  saveLocalState();
-  updateCounts();
-}
-
-async function deletePost(pid) {
-  const target = posts.find(p => p.id === pid);
-  if (!target || normId(target.authorId) !== normId(uid)) return;
-  posts = posts.filter(p => p.id !== pid);
-  lastKey = '';
-  renderFeed();
-  const { error } = await sb.from('posts').delete().eq('id', pid);
-  if (error) console.warn('Supabase delete warning:', error.message);
-}
-
-document.querySelectorAll('.tab').forEach(t => t.onclick = () => {
-  tab = t.dataset.t;
-  chan = null;
-  lastKey = '';
-  document.querySelectorAll('.tab').forEach(x => x.classList.toggle('on', x === t));
-  renderFeed();
-});
-$('chip').onclick = () => { chan = null; lastKey = ''; renderFeed(); };
-
-function showComments(pid) {
-  openPost = String(pid);
-  openSheet('cs');
-  openPost = String(pid);
-  renderComments();
-  syncAllTables().then(() => {
-    if ($('cs').classList.contains('open')) renderComments();
-  });
-}
-
-function renderComments() {
-  if (!openPost) return;
-  const box = $('clist'); box.textContent = '';
-  const bl = new Set(believes.filter(b => String(b.postId) === String(openPost)).map(b => normId(b.uid)));
-  const list = comments.filter(c => String(c.postId) === String(openPost));
-  $('ct').textContent = 'תגובות (' + list.length + ') · 🙏 ' + bl.size + ' מאמינים';
-  if (!list.length) box.appendChild(el('div', 'empty', 'אין תגובות עדיין'));
-  list.forEach(c => {
-    const d = el('div', 'c'); d.appendChild(avatar(c.authorId, 32));
-    const b = el('div', 'grow'), h = el('small', '', nameOf(c.authorId));
-    if (bl.has(normId(c.authorId))) h.appendChild(el('span', 'tag', '🙏 מאמין'));
-    b.append(h, el('div', '', c.text));
-    const rx = el('div', 'rx');
-    EM.forEach(e => {
-      const all = creacts.filter(r => r.cid === c.id && r.emoji === e), mine = all.some(r => normId(r.uid) === normId(uid));
-      const rb = el('button', 'rb' + (mine ? ' on' : ''), e + (all.length ? ' ' + all.length : ''));
-      rb.onclick = () => {
-        const i = creacts.findIndex(r => r.cid === c.id && normId(r.uid) === normId(uid) && r.emoji === e);
-        if (i >= 0) creacts.splice(i, 1);
-        else creacts.push({ cid: c.id, uid: normId(uid), emoji: e });
-        saveLocalState();
-        renderComments();
-      };
-      rx.appendChild(rb);
-    });
-    b.appendChild(rx); d.appendChild(b); box.appendChild(d);
-  });
-}
-$('emrow').append(...EM.map(e => { const b = el('button', 'rb', e); b.onclick = () => { $('cin').value += e; $('cin').focus(); }; return b; }));
-$('csend').onclick = async () => {
-  const t = $('cin').value.trim(); if (!t || !openPost) return;
-  const targetPost = String(openPost);
-  $('cin').value = '';
-  const newComment = { id: 'c_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6), postId: targetPost, authorId: normId(uid), text: t, createdAt: Date.now() };
-  comments.push(newComment);
-  saveLocalState();
-  updateCounts();
-  renderComments();
-  await sb.from('comments').insert([{ post_id: targetPost, author_uid: normId(uid), text: t }]).catch(() => {});
-};
-
-$('postMode').onchange = () => {
-  const isBlack = $('postMode').value === 'black_belief';
-  $('blackCardBox').style.display = isBlack ? 'flex' : 'none';
-  $('file').style.display = isBlack ? 'none' : '';
-  $('nh').style.display = isBlack ? 'none' : '';
-  if (isBlack) $('postCat').value = 'אמונה והשראה';
-};
-
-function openNew() {
-  editing = null;
-  $('nt').textContent = 'פוסט חדש';
-  $('postMode').value = 'standard';
-  $('blackCardBox').style.display = 'none';
-  $('beliefBoxInput').value = '';
-  $('file').style.display = '';
-  $('nh').style.display = '';
-  $('cap').value = '';
-  $('file').value = '';
-  $('pub').textContent = 'פרסם';
-  $('nerr').textContent = '';
-  openSheet('ns');
-}
-function editPost(p) {
-  if (normId(p.authorId) !== normId(uid)) return;
-  editing = p.id;
-  $('nt').textContent = 'עריכת פוסט';
-  $('postMode').value = p.cardType || 'standard';
-  $('postCat').value = p.category || 'כללי';
-  $('beliefBoxInput').value = p.beliefText || '';
-  $('blackCardBox').style.display = p.cardType === 'black_belief' ? 'flex' : 'none';
-  $('file').style.display = 'none';
-  $('nh').style.display = 'none';
-  $('cap').value = p.caption || '';
-  $('pub').textContent = 'שמור שינויים';
-  $('nerr').textContent = '';
-  openSheet('ns');
-}
-$('newBtn').onclick = () => { if (ready) openNew(); };
-
-function vidDur(f) {
-  return new Promise(r => {
-    const v = document.createElement('video');
-    v.preload = 'metadata';
-    v.onloadedmetadata = () => { URL.revokeObjectURL(v.src); r(v.duration); };
-    v.onerror = () => r(0);
-    v.src = URL.createObjectURL(f);
-  });
-}
-async function checkFile() {
-  const f = $('file').files[0];
-  $('nerr').textContent = '';
-  if (f && f.type.startsWith('video')) {
-    const d = await vidDur(f);
-    if (d > MAXV + .5) {
-      $('nerr').textContent = 'הסרטון ארוך מדי (' + Math.round(d) + ' שניות). המקסימום הוא ' + MAXV + ' שניות.';
-      $('file').value = '';
-      return false;
-    }
-  }
-  return true;
-}
-$('file').onchange = checkFile;
-
-async function uploadMediaToSupabase(file) {
-  const ext = (file.name.split('.').pop() || 'mp4').toLowerCase();
-  const filePath = `${normId(uid)}/${Date.now()}_${Math.random().toString(36).slice(2, 8)}.${ext}`;
-  const { error } = await sb.storage
-    .from('videos')
-    .upload(filePath, file, {
-      contentType: file.type || 'video/mp4',
-      upsert: false
-    });
-
-  if (error) throw new Error('שגיאה בהעלאת הקובץ ל-Storage: ' + error.message);
-  const { data } = sb.storage.from('videos').getPublicUrl(filePath);
-  return data.publicUrl;
-}
-
-$('pub').onclick = async () => {
-  const cap = $('cap').value.trim(), err = $('nerr');
-  const cardType = $('postMode').value;
-  const category = $('postCat').value || 'כללי';
-  const beliefText = ($('beliefBoxInput').value || '').trim();
-  err.textContent = '';
-  $('pub').disabled = true;
-
-  try {
-    if (editing) {
-      const existingPost = posts.find(x => x.id === editing);
-      const encoded = buildEncodedText(cap, category, existingPost ? existingPost.cardType : cardType, existingPost ? existingPost.beliefText : beliefText);
-      const { error } = await sb.from('posts').update({ text: encoded }).eq('id', editing);
-      if (error) throw new Error('שגיאה בעדכון הפוסט: ' + error.message);
-      postMeta[editing] = { category, cardType: existingPost ? existingPost.cardType : cardType, beliefText: existingPost ? existingPost.beliefText : beliefText };
-      saveLocalState();
-    } else {
-      if (cardType === 'black_belief') {
-        if (!beliefText && !cap) {
-          err.textContent = 'כתוב באיזה תוכן אתה מאמין';
-          $('pub').disabled = false;
-          return;
-        }
-        const encoded = buildEncodedText(cap, category, 'black_belief', beliefText || cap);
-        const { data, error } = await sb.from('posts').insert([{ text: encoded, video_url: null, likes: 0, owner_uid: normId(uid) }]).select().single();
-        if (error) throw new Error('שגיאה בשמירת כרטיס האמונה: ' + error.message);
-        if (data) {
-          postMeta[String(data.id)] = { category, cardType: 'black_belief', beliefText: beliefText || cap };
-          saveLocalState();
-          posts = [normalizePost(data), ...posts.filter(x => x.id !== String(data.id))];
-        }
-      } else {
-        if (!(await checkFile())) { $('pub').disabled = false; return; }
-        const f = $('file').files[0];
-        if (!f && !cap) { err.textContent = 'הוסף קובץ או טקסט'; $('pub').disabled = false; return; }
-
-        let mediaUrl = null;
-        if (f) {
-          mediaUrl = await uploadMediaToSupabase(f);
-        }
-
-        const encoded = buildEncodedText(cap, category, 'standard', '');
-        const payload = {
-          text: encoded,
-          video_url: mediaUrl,
-          likes: 0,
-          owner_uid: normId(uid)
-        };
-
-        const { data, error } = await sb.from('posts').insert([payload]).select().single();
-        if (error) throw new Error('שגיאה בשמירת הפוסט: ' + error.message);
-        if (data) {
-          postMeta[String(data.id)] = { category, cardType: 'standard', beliefText: '' };
-          saveLocalState();
-          posts = [normalizePost(data), ...posts.filter(x => x.id !== String(data.id))];
+      function vibrateLight() {
+        if (navigator.vibrate) {
+          try { navigator.vibrate(12); } catch (_) {}
         }
       }
-    }
 
-    lastKey = '';
-    await fetchPosts();
-    refresh();
-    openSheet(null);
-  } catch (e) {
-    err.textContent = (e && e.message) || 'הפעולה נכשלה';
-  }
-  $('pub').disabled = false;
-};
-
-function friendBtn(x) {
-  const s = fstate(x), nuid = normId(uid), nx = normId(x);
-  const f = friends.find(f => (normId(f.from) === nuid && normId(f.to) === nx) || (normId(f.from) === nx && normId(f.to) === nuid));
-  const save = async () => {
-    saveLocalState();
-    refresh();
-  };
-  if (s === 'none') return btn('➕ חבר', 's', async () => {
-    const rec = { id: nuid + '_' + nx, from: nuid, to: nx, status: 'pending' };
-    friends.push(rec);
-    await sb.from('friendships').upsert({ requester_uid: nuid, addressee_uid: nx, status: 'pending' }, { onConflict: 'requester_uid,addressee_uid' }).catch(() => {});
-    save();
-  });
-  if (s === 'sent') { const b = btn('נשלחה בקשה', 's g', () => {}); b.disabled = true; return b; }
-  if (s === 'recv') return btn('אשר חברות', 's', async () => {
-    f.status = 'accepted';
-    await sb.from('friendships').update({ status: 'accepted' }).eq('requester_uid', nx).eq('addressee_uid', nuid).catch(() => {});
-    save();
-  });
-  return btn('חברים ✓', 's g', async () => {
-    friends = friends.filter(item => item !== f);
-    await sb.from('friendships').delete().or(`and(requester_uid.eq.${nuid},addressee_uid.eq.${nx}),and(requester_uid.eq.${nx},addressee_uid.eq.${nuid})`).catch(() => {});
-    save();
-  });
-}
-
-function followBtn(x) {
-  const on = followingSet().has(normId(x));
-  const b = el('button', 'follow-pill-btn' + (on ? ' on' : ''), on ? '✓ עוקב' : '+ עקוב');
-  b.type = 'button';
-  b.onclick = () => toggleFollowUser(x);
-  return b;
-}
-
-function knownUserIds() {
-  const set = new Set([
-    ...Object.keys(profs).map(normId),
-    ...savedAccounts.map(a => normId(a.uid)),
-    ...posts.map(p => normId(p.authorId)),
-    ...follows.flatMap(f => [normId(f.from), normId(f.to)]),
-    ...friends.flatMap(f => [normId(f.from), normId(f.to)])
-  ]);
-  set.delete(normId(uid));
-  return [...set].filter(Boolean);
-}
-
-function renderPeople() {
-  const box = $('plist'); box.textContent = '';
-  const reqs = friends.filter(f => normId(f.to) === normId(uid) && f.status === 'pending');
-  if (reqs.length) {
-    box.appendChild(el('b', '', 'בקשות חברות (' + reqs.length + ')'));
-    reqs.forEach(r => {
-      const u = el('div', 'u');
-      u.append(
-        avatar(r.from, 36),
-        el('span', 'grow', nameOf(r.from)),
-        btn('אשר', 's', async () => {
-          r.status = 'accepted';
-          await sb.from('friendships').update({ status: 'accepted' }).eq('requester_uid', normId(r.from)).eq('addressee_uid', normId(uid)).catch(() => {});
-          saveLocalState();
-          refresh();
-        }),
-        btn('דחה', 's g', async () => {
-          friends = friends.filter(x => x !== r);
-          await sb.from('friendships').delete().eq('requester_uid', normId(r.from)).eq('addressee_uid', normId(uid)).catch(() => {});
-          saveLocalState();
-          refresh();
-        })
-      );
-      box.appendChild(u);
-    });
-  }
-  box.appendChild(el('b', '', 'כל המשתמשים והערוצים'));
-  const ids = knownUserIds();
-  if (!ids.length) box.appendChild(el('div', 'empty', 'אין עוד משתמשים. שתף את הדף כדי שחברים יצטרפו.'));
-  ids.forEach(i => {
-    const u = el('div', 'u'), n = el('span', 'grow', nameOf(i) + (chans[i] ? ' 📺' : ''));
-    n.style.cursor = 'pointer'; n.onclick = () => showUser(i);
-    u.append(avatar(i, 36), n);
-    u.appendChild(followBtn(i));
-    u.appendChild(friendBtn(i));
-    box.appendChild(u);
-  });
-}
-$('pplBtn').onclick = () => { if (ready) { renderPeople(); openSheet('ps'); } };
-
-function showUser(x, silent) {
-  viewUser = normId(x);
-  const p = profs[viewUser] || {}, ch = chans[viewUser], card = $('ucard'), form = $('uform');
-  card.textContent = ''; form.textContent = '';
-  $('ut').textContent = viewUser === normId(uid) ? 'הערוץ והפרופיל שלי' : 'ערוץ היוצר';
-
-  const banner = el('div', 'yt-banner');
-  const head = el('div', 'yt-head');
-  const avEl = avatar(viewUser, 68);
-  avEl.style.alignSelf = 'center';
-  const titleEl = el('b', '', (ch ? ch.name : nameOf(viewUser)));
-  titleEl.style.fontSize = '1.1rem';
-  const handleEl = el('small', '', '@' + nameOf(viewUser) + (viewUser === normId(uid) ? ' (אתה)' : ''));
-  const bioEl = el('small', '', p.bio || (ch && ch.desc) || 'ערוץ ב-Litlog');
-
-  const followersCount = follows.filter(f => normId(f.to) === viewUser).length;
-  const followingCount = follows.filter(f => normId(f.from) === viewUser).length;
-  const friendsCount = friends.filter(f => f.status === 'accepted' && (normId(f.from) === viewUser || normId(f.to) === viewUser)).length;
-  const userPosts = posts.filter(item => normId(item.authorId) === viewUser);
-  const stats = el('div', 'yt-stats');
-  stats.append(
-    el('span', '', userPosts.length + ' פוסטים'),
-    el('span', '', followersCount + ' עוקבים'),
-    el('span', '', followingCount + ' עוקב אחרי'),
-    el('span', '', friendsCount + ' חברים')
-  );
-
-  head.append(avEl, titleEl, handleEl, bioEl, stats);
-
-  const actionRow = el('div', 'row');
-  actionRow.style.justifyContent = 'center';
-  if (viewUser === normId(uid)) {
-    actionRow.appendChild(btn('ערוך פרופיל / החלף משתמש', 's g', () => openProfile(false)));
-    actionRow.appendChild(btn('🔴 לייב', 's', () => openLiveHub()));
-  } else {
-    actionRow.appendChild(followBtn(viewUser));
-    actionRow.appendChild(friendBtn(viewUser));
-  }
-  head.appendChild(actionRow);
-
-  const gridTitle = el('b', '', 'תכנים בערוץ');
-  gridTitle.style.marginTop = '4px';
-  head.appendChild(gridTitle);
-
-  const grid = el('div', 'yt-grid');
-  if (!userPosts.length) {
-    grid.appendChild(el('small', '', 'אין עדיין פוסטים בערוץ הזה'));
-  } else {
-    userPosts.forEach(item => {
-      const tile = el('div', 'yt-tile');
-      if (item.cardType === 'black_belief') {
-        tile.appendChild(el('div', 'yt-thumb', '🖤 ' + (item.beliefText || item.caption || 'אמונה')));
-      } else if (item.mediaUrl && item.mediaType === 'image') {
-        const img = el('img', 'yt-thumb');
-        img.src = item.mediaUrl;
-        tile.appendChild(img);
-      } else if (item.mediaUrl && item.mediaType === 'video') {
-        tile.appendChild(el('div', 'yt-thumb', '🎬 סרטון'));
-      } else {
-        tile.appendChild(el('div', 'yt-thumb', item.caption || 'פוסט'));
+      function closeIntro() {
+        if (closed) return;
+        closed = true;
+        clearTimers();
+        intro.classList.remove('is-dragging');
+        intro.style.transform = '';
+        intro.style.opacity = '';
+        intro.classList.add('is-dismissed');
+        window.setTimeout(() => {
+          intro.classList.add('is-gone');
+        }, 420);
       }
-      tile.appendChild(el('small', '', (item.beliefText || item.caption || 'ללא כיתוב').slice(0, 36)));
-      tile.onclick = () => {
-        chan = viewUser;
-        tab = 'foryou';
-        document.querySelectorAll('.tab').forEach(t => t.classList.remove('on'));
-        openSheet(null);
-        lastKey = '';
-        renderFeed();
-      };
-      grid.appendChild(tile);
-    });
-  }
-  head.appendChild(grid);
-  card.append(banner, head);
 
-  if (viewUser === normId(uid)) {
-    const n = el('input'), d = el('input');
-    n.type = d.type = 'text'; n.placeholder = 'שם הערוץ'; d.placeholder = 'על מה הערוץ?';
-    n.maxLength = 30; d.maxLength = 80; n.value = ch ? ch.name : ''; d.value = ch ? (ch.desc || '') : '';
-    form.append(el('b', '', ch ? 'הגדרות ערוץ' : 'פתיחת ערוץ'), n, d, btn(ch ? 'שמור ערוץ' : 'פתח ערוץ', '', () => {
-      if (n.value.trim()) {
-        chans[normId(uid)] = { name: n.value.trim(), desc: d.value.trim() };
-        saveLocalState();
-        refresh();
-      }
-    }));
-    form.style.cssText = 'display:flex;flex-direction:column;gap:8px';
-  }
-  if (!silent) openSheet('us');
-}
-$('meBtn').onclick = () => { if (ready) showUser(uid); };
-
-function openLiveHub() {
-  renderLiveHub();
-  openSheet('ls');
-}
-$('liveBtn').onclick = () => { if (ready) openLiveHub(); };
-
-$('goToLiveCatBtn').onclick = () => {
-  activeCategory = 'יצירה ולייב';
-  tab = 'foryou';
-  document.querySelectorAll('.tab').forEach(t => t.classList.toggle('on', t.dataset.t === 'foryou'));
-  lastKey = '';
-  renderCategoryBar();
-  renderFeed();
-  openSheet(null);
-};
-
-function pushSystemLiveChat(hostId, text) {
-  const bucket = ensureLiveChatBucket(hostId);
-  const msg = {
-    id: 'sys_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
-    type: 'sys',
-    text,
-    ts: Date.now()
-  };
-  bucket.messages.push(msg);
-  saveLocalState();
-  broadcastLiveState('chat_msg', null, { hostId: normId(hostId), msg });
-}
-
-function sendLiveChatMessage() {
-  if (!activeLiveRoomHost) return;
-  const nUid = normId(uid);
-  const hostId = normId(activeLiveRoomHost);
-  const ex = ensureLiveExtraBucket(hostId);
-  if (ex.slowMode && nUid !== hostId && Date.now() - lastChatSentAt < 5000) {
-    alert('מצב איטי פעיל: ניתן לשלוח הודעה אחת כל 5 שניות');
-    return;
-  }
-  const inp = $('liveChatInput');
-  const txt = (inp.value || '').trim();
-  if (!txt) return;
-  lastChatSentAt = Date.now();
-  inp.value = '';
-  const bucket = ensureLiveChatBucket(hostId);
-  const msg = {
-    id: 'lc_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
-    type: 'user',
-    authorId: nUid,
-    authorName: nameOf(nUid),
-    text: txt,
-    replyTo: liveReplyTo ? { authorName: liveReplyTo.authorName, text: liveReplyTo.text.slice(0, 45) } : null,
-    likes: [],
-    ts: Date.now()
-  };
-  liveReplyTo = null;
-  bucket.messages.push(msg);
-  if (bucket.messages.length > 150) bucket.messages = bucket.messages.slice(-150);
-  saveLocalState();
-  renderLiveChat();
-  broadcastLiveState('chat_msg', null, { hostId, msg });
-}
-
-$('liveChatSendBtn').onclick = sendLiveChatMessage;
-$('liveChatInput').onkeydown = ev => {
-  if (ev.key === 'Enter') {
-    ev.preventDefault();
-    sendLiveChatMessage();
-  }
-};
-
-$('clearLiveChatBtn').onclick = () => {
-  if (!activeLiveRoomHost) return;
-  const hostId = normId(activeLiveRoomHost);
-  if (hostId !== normId(uid)) return;
-  const bucket = ensureLiveChatBucket(hostId);
-  bucket.messages = [];
-  bucket.pinnedId = null;
-  saveLocalState();
-  renderLiveChat();
-  broadcastLiveState('chat_clear', null, { hostId });
-};
-
-function renderLiveChat() {
-  const msgsBox = $('liveChatMsgs');
-  const pinBox = $('livePinnedBox');
-  const rxRow = $('liveQuickRxRow');
-  const repBox = $('liveReplyPreview');
-  const clearBtn = $('clearLiveChatBtn');
-  if (!msgsBox || !activeLiveRoomHost) return;
-
-  const hostId = normId(activeLiveRoomHost);
-  const nUid = normId(uid);
-  const isHost = hostId === nUid;
-  const bucket = ensureLiveChatBucket(hostId);
-
-  if (clearBtn) clearBtn.style.display = isHost ? '' : 'none';
-
-  if (rxRow && !rxRow.dataset.ready) {
-    rxRow.dataset.ready = '1';
-    LIVE_RX.forEach(em => {
-      const b = el('button', 'live-rx-btn', em);
-      b.type = 'button';
-      b.onclick = () => {
-        if (!activeLiveRoomHost) return;
-        const h = normId(activeLiveRoomHost);
-        appendBurstEmoji(em, nameOf(uid));
-        broadcastLiveState('chat_rx', null, { hostId: h, emoji: em, senderName: nameOf(uid) });
-      };
-      rxRow.appendChild(b);
-    });
-  }
-
-  if (repBox) {
-    if (liveReplyTo) {
-      repBox.style.display = 'flex';
-      repBox.textContent = '';
-      repBox.append(
-        el('span', '', '↩️ משיב ל-' + liveReplyTo.authorName + ': "' + liveReplyTo.text.slice(0, 32) + '"'),
-        btn('✕', 's g', () => { liveReplyTo = null; renderLiveChat(); })
-      );
-    } else {
-      repBox.style.display = 'none';
-    }
-  }
-
-  const pinnedMsg = bucket.pinnedId ? bucket.messages.find(m => m.id === bucket.pinnedId) : null;
-  if (pinBox) {
-    if (pinnedMsg) {
-      pinBox.style.display = 'flex';
-      pinBox.textContent = '';
-      pinBox.append(el('span', 'grow', '📌 ' + (pinnedMsg.authorName || '') + ': ' + pinnedMsg.text));
-      if (isHost) {
-        const unpin = el('button', 'lc-mini-btn', '✕');
-        unpin.title = 'בטל הצמדה';
-        unpin.onclick = () => {
-          bucket.pinnedId = null;
-          saveLocalState();
-          renderLiveChat();
-          broadcastLiveState('chat_pin', null, { hostId, pinnedId: null });
-        };
-        pinBox.appendChild(unpin);
-      }
-    } else {
-      pinBox.style.display = 'none';
-    }
-  }
-
-  msgsBox.textContent = '';
-  if (!bucket.messages.length) {
-    msgsBox.appendChild(el('small', '', "הצ'אט פתוח! כתוב הודעה או שלח תגובה מהירה 👇"));
-  } else {
-    bucket.messages.forEach(m => {
-      if (m.type === 'sys') {
-        msgsBox.appendChild(el('div', 'lc-msg sys', m.text));
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        intro.classList.add('is-gone');
         return;
       }
-      const isMsgHost = normId(m.authorId) === hostId;
-      const item = el('div', 'lc-msg' + (isMsgHost ? ' host' : ''));
-      const top = el('div', 'lc-top');
-      const badges = el('div', 'lc-badges');
-      badges.appendChild(el('b', '', m.authorName || nameOf(m.authorId)));
-      if (isMsgHost) badges.appendChild(el('span', 'lc-host-tag', '👑 מארח'));
 
-      const acts = el('div', 'lc-actions');
-      const likeList = Array.isArray(m.likes) ? m.likes : [];
-      const liked = likeList.includes(nUid);
-      const likeBtn = el('button', 'lc-mini-btn', (liked ? '❤️' : '🤍') + (likeList.length ? ' ' + likeList.length : ''));
-      likeBtn.onclick = () => {
-        const idx = likeList.indexOf(nUid);
-        if (idx >= 0) likeList.splice(idx, 1);
-        else likeList.push(nUid);
-        m.likes = likeList;
-        saveLocalState();
-        renderLiveChat();
-        broadcastLiveState('chat_like_msg', null, { hostId, msgId: m.id, likes: likeList });
-      };
-      acts.appendChild(likeBtn);
+      // החלקה למעלה עם האצבע לסגירה מיידית של הפתיחה
+      intro.addEventListener('touchstart', (e) => {
+        if (closed || !e.touches.length) return;
+        startY = e.touches[0].clientY;
+        currentDeltaY = 0;
+        dragging = true;
+        intro.classList.add('is-dragging');
+      }, { passive: true });
 
-      const repBtn = el('button', 'lc-mini-btn', '↩️');
-      repBtn.title = 'השב להודעה';
-      repBtn.onclick = () => {
-        liveReplyTo = { authorName: m.authorName || nameOf(m.authorId), text: m.text };
-        renderLiveChat();
-        $('liveChatInput')?.focus();
-      };
-      acts.appendChild(repBtn);
-
-      if (isHost) {
-        const pinBtn = el('button', 'lc-mini-btn', bucket.pinnedId === m.id ? '📍' : '📌');
-        pinBtn.title = "הצמד הודעה לראש הצ'אט";
-        pinBtn.onclick = () => {
-          bucket.pinnedId = bucket.pinnedId === m.id ? null : m.id;
-          saveLocalState();
-          renderLiveChat();
-          broadcastLiveState('chat_pin', null, { hostId, pinnedId: bucket.pinnedId });
-        };
-        acts.appendChild(pinBtn);
-      }
-
-      top.append(badges, acts);
-      item.appendChild(top);
-
-      if (m.replyTo) {
-        const q = el('small', '', '↩️ ' + m.replyTo.authorName + ': ' + m.replyTo.text);
-        q.style.cssText = 'border-inline-start:2px solid var(--cy);padding-inline-start:6px;display:block;font-size:.74rem';
-        item.appendChild(q);
-      }
-      item.appendChild(el('div', '', m.text));
-      msgsBox.appendChild(item);
-    });
-    msgsBox.scrollTop = msgsBox.scrollHeight;
-  }
-}
-
-$('startLiveBtn').onclick = async () => {
-  const nUid = normId(uid);
-  recentlyStoppedUntil = 0;
-  const topic = ($('liveTopic').value || '').trim() || ('לייב של ' + nameOf(nUid));
-  const schedVal = $('liveSchedule').value || '';
-  const srcType = $('liveSourceType').value || 'screen';
-
-  const goalVal = ($('liveGoalInput')?.value || '').trim();
-  const newRoom = {
-    hostId: nUid,
-    hostName: nameOf(nUid),
-    topic,
-    goal: goalVal,
-    schedule: schedVal,
-    srcType,
-    participants: [nUid],
-    startedAt: Date.now()
-  };
-  liveRooms = [
-    newRoom,
-    ...liveRooms.filter(r => normId(r.hostId) !== nUid)
-  ];
-  activeLiveRoomHost = nUid;
-  myHostedLiveRoom = newRoom;
-  broadcastLiveState('start', newRoom);
-  pushSystemLiveChat(nUid, '🔴 השידור החל! ברוכים הבאים ללייב "' + topic + '"');
-
-  try {
-    if (srcType === 'screen' && navigator.mediaDevices && navigator.mediaDevices.getDisplayMedia) {
-      liveStream = await navigator.mediaDevices.getDisplayMedia({ video: true, audio: true });
-      const v = $('liveCam');
-      v.srcObject = liveStream;
-      v.style.display = 'block';
-      liveStream.getVideoTracks().forEach(track => {
-        track.onended = () => {
-          $('stopLiveBtn')?.click();
-        };
-      });
-    } else if (srcType === 'camera' && navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
-      liveStream = await navigator.mediaDevices.getUserMedia({ video: true, audio: true });
-      const v = $('liveCam');
-      v.srcObject = liveStream;
-      v.style.display = 'block';
-    } else {
-      $('liveCam').style.display = 'none';
-    }
-  } catch {
-    $('liveCam').style.display = 'none';
-  }
-
-  refresh();
-};
-
-$('stopLiveBtn').onclick = async () => {
-  const nUid = normId(uid);
-  recentlyStoppedUntil = Date.now() + 8000;
-
-  if (liveStream) {
-    try { liveStream.getTracks().forEach(t => t.stop()); } catch {}
-    liveStream = null;
-  }
-  const v = $('liveCam');
-  if (v) {
-    v.srcObject = null;
-    v.style.display = 'none';
-  }
-
-  const currentHost = normId(activeLiveRoomHost || nUid);
-  const isHostingThis = currentHost === nUid || liveRooms.some(r => normId(r.hostId) === nUid);
-
-  if (isHostingThis) {
-    const stoppedRoom = liveRooms.find(r => normId(r.hostId) === nUid) || myHostedLiveRoom || { hostId: nUid };
-    liveRooms = liveRooms.filter(r => normId(r.hostId) !== nUid);
-    myHostedLiveRoom = null;
-    activeLiveRoomHost = null;
-    liveReplyTo = null;
-    saveLocalState();
-    await syncPresenceLiveState(null);
-    broadcastLiveState('stop', stoppedRoom);
-  } else if (currentHost) {
-    const room = liveRooms.find(r => normId(r.hostId) === currentHost);
-    if (room && Array.isArray(room.participants)) {
-      room.participants = room.participants.map(normId).filter(id => id !== nUid);
-      pushSystemLiveChat(currentHost, '👋 ' + nameOf(nUid) + ' יצא מהלייב');
-      activeLiveRoomHost = null;
-      liveReplyTo = null;
-      saveLocalState();
-      broadcastLiveState('leave', room);
-    } else {
-      activeLiveRoomHost = null;
-      liveReplyTo = null;
-      saveLocalState();
-    }
-  } else {
-    myHostedLiveRoom = null;
-    activeLiveRoomHost = null;
-    liveReplyTo = null;
-    saveLocalState();
-  }
-
-  refresh();
-};
-
-$('inviteUserBtn').onclick = async () => {
-  const sel = $('inviteUserSelect');
-  const targetUser = normId(sel ? sel.value : '');
-  if (!targetUser || !activeLiveRoomHost) return;
-  const room = liveRooms.find(r => normId(r.hostId) === normId(activeLiveRoomHost));
-  if (!room) return;
-  room.participants = (room.participants || [normId(room.hostId)]).map(normId);
-  if (!room.participants.includes(targetUser)) {
-    room.participants.push(targetUser);
-    pushSystemLiveChat(room.hostId, '✨ ' + nameOf(targetUser) + ' הוזמן והצטרף ללייב');
-    renderLiveHub();
-    broadcastLiveState('invite', room);
-  }
-};
-
-function renderLiveHub() {
-  const nUid = normId(uid);
-  const currentRoom = (activeLiveRoomHost ? liveRooms.find(r => normId(r.hostId) === normId(activeLiveRoomHost)) : null)
-    || (Date.now() >= recentlyStoppedUntil ? liveRooms.find(r => normId(r.hostId) === nUid) : null);
-
-  if (currentRoom) {
-    activeLiveRoomHost = normId(currentRoom.hostId);
-    const isHost = normId(currentRoom.hostId) === nUid;
-    const timeLabel = currentRoom.schedule ? (' · 🕒 ' + currentRoom.schedule.replace('T', ' ')) : '';
-    $('liveTitle').textContent = (isHost ? '🔴 אתה משדר בלייב: ' : '🔴 צופה בלייב: ') + currentRoom.topic;
-    $('liveSub').textContent = 'מארח: ' + (currentRoom.hostName || nameOf(currentRoom.hostId)) + timeLabel;
-    $('liveSetupBox').style.display = 'none';
-    $('startLiveBtn').style.display = 'none';
-    $('stopLiveBtn').style.display = '';
-    $('stopLiveBtn').textContent = isHost ? 'סיים לייב' : 'צא מהלייב';
-    $('liveActiveControls').style.display = 'flex';
-
-    const ex = ensureLiveExtraBucket(currentRoom.hostId);
-    const parts = (currentRoom.participants || [normId(currentRoom.hostId)]).map(normId);
-    $('liveViewersCount').textContent = String(parts.length);
-    $('liveLikesCounter').textContent = String(ex.likes || 0);
-    $('liveGiftsCounter').textContent = String(ex.giftsCount || 0);
-
-    $('liveHostToolsRow').style.display = isHost ? 'flex' : 'none';
-    $('announceLiveBtn').style.display = isHost ? '' : 'none';
-    $('promoteCoHostBtn').style.display = isHost ? '' : 'none';
-    $('toggleSlowModeBtn').textContent = ex.slowMode ? '🐢 מצב איטי: פעיל' : '🐢 מצב איטי: כבוי';
-
-    const goalBox = $('liveGoalBox');
-    if (currentRoom.goal) {
-      goalBox.style.display = 'block';
-      goalBox.textContent = '🎯 יעד השידור: ' + currentRoom.goal + ' · התקדמות נוכחית: ❤️ ' + (ex.likes || 0) + ' | 🎁 ' + (ex.giftsCount || 0);
-    } else {
-      goalBox.style.display = 'none';
-    }
-
-    const stageBox = $('liveStageGuestsBox');
-    const stageList = $('liveStageGuestsList');
-    if (ex.coHosts && ex.coHosts.length) {
-      stageBox.style.display = 'flex';
-      stageList.textContent = '';
-      ex.coHosts.forEach(cid => {
-        const sp = el('span', 'stage-guest-pill', '🎤 ' + nameOf(cid));
-        if (isHost) {
-          const rem = el('button', 'lc-mini-btn', '✕');
-          rem.style.color = '#fff';
-          rem.onclick = () => {
-            ex.coHosts = ex.coHosts.filter(x => x !== cid);
-            renderLiveHub();
-            syncLiveExtra(currentRoom.hostId);
-          };
-          sp.appendChild(rem);
+      intro.addEventListener('touchmove', (e) => {
+        if (!dragging || closed || !e.touches.length) return;
+        const deltaY = e.touches[0].clientY - startY;
+        if (deltaY < 0) {
+          currentDeltaY = deltaY;
+          const progress = Math.min(1, Math.abs(deltaY) / 180);
+          intro.style.transform = `translate3d(0, ${deltaY * 0.65}px, 0)`;
+          intro.style.opacity = String(1 - progress * 0.55);
         }
-        stageList.appendChild(sp);
-      });
-    } else {
-      stageBox.style.display = 'none';
-    }
+      }, { passive: true });
 
-    const pList = $('liveParticipantsList');
-    pList.textContent = '';
-    parts.forEach(pid => {
-      const chip = el('span', 'cat-tag', (EMO[(profs[pid] || {}).avatar] || '🙂') + ' ' + nameOf(pid));
-      pList.appendChild(chip);
-    });
-
-    const invSel = $('inviteUserSelect');
-    invSel.textContent = '';
-    const candidates = knownUserIds().filter(id => normId(id) !== normId(currentRoom.hostId));
-    if (!candidates.length) {
-      const op = el('option', '', 'אין משתמשים נוספים להוספה');
-      op.value = '';
-      invSel.appendChild(op);
-      $('inviteUserBtn').disabled = true;
-      $('promoteCoHostBtn').disabled = true;
-    } else {
-      $('inviteUserBtn').disabled = false;
-      $('promoteCoHostBtn').disabled = false;
-      candidates.forEach(cid => {
-        const op = el('option', '', nameOf(cid));
-        op.value = normId(cid);
-        invSel.appendChild(op);
-      });
-    }
-
-    renderLiveChat();
-    renderLiveInteractivePanels();
-  } else {
-    activeLiveRoomHost = null;
-    $('liveTitle').textContent = 'פתח שידור לייב חדש או הצטרף לשידור פעיל';
-    $('liveSub').textContent = 'תן כותרת, קבע זמן, שתף מסך/מצלמה והכנס משתמשים ללייב';
-    $('liveSetupBox').style.display = 'flex';
-    $('startLiveBtn').style.display = '';
-    $('stopLiveBtn').style.display = 'none';
-    $('liveActiveControls').style.display = 'none';
-  }
-
-  const roomsBox = $('liveRoomsList');
-  roomsBox.textContent = '';
-  if (!liveRooms.length) {
-    roomsBox.appendChild(el('small', '', 'אין שידורים פעילים כרגע. תן שם ללייב ולחץ על "פתח לייב עכשיו"!'));
-  } else {
-    roomsBox.appendChild(el('b', '', '🔴 שידורים פעילים עכשיו (' + liveRooms.length + ')'));
-    liveRooms.forEach(r => {
-      const rHost = normId(r.hostId);
-      const row = el('div', 'u');
-      const timeLabel = r.schedule ? (' · 🕒 ' + r.schedule.replace('T', ' ')) : '';
-      const countLabel = ' · 👥 ' + ((r.participants && r.participants.length) || 1);
-      row.append(
-        avatar(rHost, 34),
-        el('div', 'grow', r.topic + ' (' + (r.hostName || nameOf(rHost)) + timeLabel + countLabel + ')'),
-        btn(normId(activeLiveRoomHost) === rHost ? 'בתוך הלייב ✓' : 'היכנס ללייב', 's', async () => {
-          r.participants = (r.participants || [rHost]).map(normId);
-          if (!r.participants.includes(nUid)) {
-            r.participants.push(nUid);
-            pushSystemLiveChat(rHost, '👋 ' + nameOf(nUid) + ' הצטרף ללייב');
-          }
-          activeLiveRoomHost = rHost;
-          renderLiveHub();
-          broadcastLiveState('join', r);
-        })
-      );
-      roomsBox.appendChild(row);
-    });
-  }
-}
-
-setInterval(() => {
-  const pill = $('liveTimerPill');
-  if (!pill) return;
-  if (!activeLiveRoomHost || !$('ls').classList.contains('open')) {
-    pill.style.display = 'none';
-    return;
-  }
-  const room = liveRooms.find(r => normId(r.hostId) === normId(activeLiveRoomHost));
-  if (!room || !room.startedAt) {
-    pill.style.display = 'none';
-    return;
-  }
-  const sec = Math.max(0, Math.floor((Date.now() - room.startedAt) / 1000));
-  const mm = String(Math.floor(sec / 60)).padStart(2, '0');
-  const ss = String(sec % 60).padStart(2, '0');
-  pill.style.display = 'inline-block';
-  pill.textContent = '⏱ ' + mm + ':' + ss;
-}, 1000);
-
-function showGiftAlert(text) {
-  const box = $('liveGiftAlertBox');
-  if (!box) return;
-  box.textContent = text;
-  box.style.display = 'block';
-  clearTimeout(box._t);
-  box._t = setTimeout(() => { box.style.display = 'none'; }, 4200);
-}
-
-function syncLiveExtra(hostId, giftAlert) {
-  const h = normId(hostId);
-  const bucket = ensureLiveExtraBucket(h);
-  saveLocalState();
-  broadcastLiveState('live_extra_sync', null, { hostId: h, bucket, giftAlert: giftAlert || null });
-}
-
-document.querySelectorAll('[data-ltab]').forEach(btnTab => {
-  btnTab.onclick = () => {
-    activeLiveSubTab = btnTab.dataset.ltab;
-    document.querySelectorAll('[data-ltab]').forEach(b => b.classList.toggle('on', b === btnTab));
-    ['chat', 'polls', 'qa', 'gifts'].forEach(p => {
-      const elPanel = $('livePanel_' + p);
-      if (elPanel) elPanel.style.display = (p === activeLiveSubTab) ? 'flex' : 'none';
-    });
-    renderLiveInteractivePanels();
-  };
-});
-
-$('liveTapLikeBtn').onclick = () => {
-  if (!activeLiveRoomHost) return;
-  const h = normId(activeLiveRoomHost);
-  const ex = ensureLiveExtraBucket(h);
-  ex.likes += 1;
-  appendBurstEmoji('❤️', '');
-  renderLiveHub();
-  syncLiveExtra(h);
-};
-
-$('switchSourceBtn').onclick = async () => {
-  if (!activeLiveRoomHost || normId(activeLiveRoomHost) !== normId(uid)) return;
-  const room = liveRooms.find(r => normId(r.hostId) === normId(uid));
-  if (!room) return;
-  const nextType = room.srcType === 'screen' ? 'camera' : 'screen';
-  room.srcType = nextType;
-  if (liveStream) {
-    try { liveStream.getTracks().forEach(t => t.stop()); } catch {}
-    liveStream = null;
-  }
-  try {
-    if (nextType === 'screen' && navigator.mediaDevices?.getDisplayMedia) {
-      liveStream = await navigator.mediaDevices.getDisplayMedia({ video: true, audio: true });
-    } else if (nextType === 'camera' && navigator.mediaDevices?.getUserMedia) {
-      liveStream = await navigator.mediaDevices.getUserMedia({ video: true, audio: true });
-    }
-    if (liveStream) {
-      const v = $('liveCam');
-      v.srcObject = liveStream;
-      v.style.display = 'block';
-    }
-  } catch {
-    $('liveCam').style.display = 'none';
-  }
-  pushSystemLiveChat(uid, nextType === 'screen' ? '🖥️ המארח עבר לשיתוף מסך' : '📷 המארח עבר למצלמה');
-  broadcastLiveState('update', room);
-  renderLiveHub();
-};
-
-$('toggleMicBtn').onclick = () => {
-  liveMicMuted = !liveMicMuted;
-  if (liveStream) {
-    liveStream.getAudioTracks().forEach(t => { t.enabled = !liveMicMuted; });
-  }
-  $('toggleMicBtn').textContent = liveMicMuted ? '🔇 מיקרופון מושתק' : '🎙️ מיקרופון פעיל';
-};
-
-$('toggleSlowModeBtn').onclick = () => {
-  if (!activeLiveRoomHost || normId(activeLiveRoomHost) !== normId(uid)) return;
-  const h = normId(uid);
-  const ex = ensureLiveExtraBucket(h);
-  ex.slowMode = !ex.slowMode;
-  pushSystemLiveChat(h, ex.slowMode ? "🐢 מצב איטי הופעל בצ'אט (הודעה כל 5 שניות)" : '⚡ מצב איטי בוטל');
-  renderLiveHub();
-  syncLiveExtra(h);
-};
-
-$('announceLiveBtn').onclick = () => {
-  if (!activeLiveRoomHost || normId(activeLiveRoomHost) !== normId(uid)) return;
-  const txt = prompt('כתוב הכרזה מודגשת שתוצמד לראש הלייב:');
-  if (!txt || !txt.trim()) return;
-  const h = normId(uid);
-  const bucket = ensureLiveChatBucket(h);
-  const msg = {
-    id: 'ann_' + Date.now(),
-    type: 'user',
-    authorId: h,
-    authorName: '📢 ' + nameOf(h),
-    text: txt.trim(),
-    likes: [],
-    ts: Date.now()
-  };
-  bucket.messages.push(msg);
-  bucket.pinnedId = msg.id;
-  saveLocalState();
-  renderLiveChat();
-  broadcastLiveState('chat_msg', null, { hostId: h, msg });
-  broadcastLiveState('chat_pin', null, { hostId: h, pinnedId: msg.id });
-};
-
-$('promoteCoHostBtn').onclick = () => {
-  if (!activeLiveRoomHost || normId(activeLiveRoomHost) !== normId(uid)) return;
-  const sel = $('inviteUserSelect');
-  const target = normId(sel ? sel.value : '');
-  if (!target) return;
-  const h = normId(uid);
-  const room = liveRooms.find(r => normId(r.hostId) === h);
-  if (room) {
-    room.participants = (room.participants || [h]).map(normId);
-    if (!room.participants.includes(target)) room.participants.push(target);
-  }
-  const ex = ensureLiveExtraBucket(h);
-  if (!ex.coHosts.includes(target)) {
-    ex.coHosts.push(target);
-    pushSystemLiveChat(h, '🎤 ' + nameOf(target) + ' עלה לבמה כמארח שותף!');
-    renderLiveHub();
-    if (room) broadcastLiveState('invite', room);
-    syncLiveExtra(h);
-  }
-};
-
-$('createPollBtn').onclick = () => {
-  if (!activeLiveRoomHost || normId(activeLiveRoomHost) !== normId(uid)) return;
-  const q = ($('pollQuestionInput').value || '').trim();
-  const o1 = ($('pollOpt1Input').value || '').trim();
-  const o2 = ($('pollOpt2Input').value || '').trim();
-  const o3 = ($('pollOpt3Input').value || '').trim();
-  if (!q || !o1 || !o2) return;
-  const h = normId(uid);
-  const ex = ensureLiveExtraBucket(h);
-  const options = [o1, o2].concat(o3 ? [o3] : []).map((label, idx) => ({
-    id: 'opt_' + idx,
-    label,
-    voters: []
-  }));
-  ex.poll = { id: 'poll_' + Date.now(), question: q, options, closed: false };
-  $('pollQuestionInput').value = '';
-  $('pollOpt1Input').value = '';
-  $('pollOpt2Input').value = '';
-  $('pollOpt3Input').value = '';
-  pushSystemLiveChat(h, '📊 סקר חי חדש נפתח: "' + q + '"');
-  renderLiveInteractivePanels();
-  syncLiveExtra(h);
-};
-
-$('sendLiveQaBtn').onclick = () => {
-  if (!activeLiveRoomHost) return;
-  const inp = $('liveQaInput');
-  const qText = (inp.value || '').trim();
-  if (!qText) return;
-  inp.value = '';
-  const h = normId(activeLiveRoomHost);
-  const ex = ensureLiveExtraBucket(h);
-  ex.qa.unshift({
-    id: 'qa_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5),
-    authorId: normId(uid),
-    authorName: nameOf(uid),
-    text: qText,
-    featured: false,
-    answered: false
-  });
-  renderLiveInteractivePanels();
-  syncLiveExtra(h);
-};
-
-function renderLiveInteractivePanels() {
-  if (!activeLiveRoomHost) return;
-  const h = normId(activeLiveRoomHost);
-  const nUid = normId(uid);
-  const isHost = h === nUid;
-  const ex = ensureLiveExtraBucket(h);
-
-  const createBox = $('livePollCreateBox');
-  const pollDisp = $('livePollDisplay');
-  if (createBox) createBox.style.display = isHost ? 'flex' : 'none';
-  if (pollDisp) {
-    pollDisp.textContent = '';
-    if (!ex.poll) {
-      pollDisp.appendChild(el('small', '', isHost ? 'צור סקר למעלה כדי שהצופים יצביעו בזמן אמת.' : 'אין סקר פעיל כרגע.'));
-    } else {
-      const totalVotes = ex.poll.options.reduce((sum, o) => sum + (o.voters ? o.voters.length : 0), 0);
-      pollDisp.appendChild(el('b', '', '❓ ' + ex.poll.question + ' (' + totalVotes + ' הצבעות)'));
-      ex.poll.options.forEach(opt => {
-        const voters = Array.isArray(opt.voters) ? opt.voters : [];
-        const pct = totalVotes ? Math.round((voters.length / totalVotes) * 100) : 0;
-        const voted = voters.includes(nUid);
-        const b = el('button', 'poll-opt-btn' + (voted ? ' voted' : ''));
-        b.type = 'button';
-        const fill = el('div', 'poll-bar-fill');
-        fill.style.width = pct + '%';
-        b.append(fill, el('span', '', (voted ? '✓ ' : '') + opt.label), el('span', '', pct + '% (' + voters.length + ')'));
-        b.onclick = () => {
-          ex.poll.options.forEach(o => {
-            o.voters = (o.voters || []).filter(v => v !== nUid);
-          });
-          opt.voters.push(nUid);
-          renderLiveInteractivePanels();
-          syncLiveExtra(h);
-        };
-        pollDisp.appendChild(b);
-      });
-      if (isHost) {
-        pollDisp.appendChild(btn('סגור ומחק סקר', 's g', () => {
-          ex.poll = null;
-          renderLiveInteractivePanels();
-          syncLiveExtra(h);
-        }));
-      }
-    }
-  }
-
-  const qaList = $('liveQaList');
-  if (qaList) {
-    qaList.textContent = '';
-    if (!ex.qa.length) {
-      qaList.appendChild(el('small', '', 'עוד לא נשלחו שאלות. שאל משהו את המארח!'));
-    } else {
-      ex.qa.forEach(item => {
-        const card = el('div', 'qa-item' + (item.featured ? ' featured' : ''));
-        const top = el('div', 'row');
-        top.style.justifyContent = 'space-between';
-        top.append(
-          el('small', '', (item.featured ? '⭐ שאלה נבחרת · ' : '') + item.authorName),
-          el('small', '', item.answered ? '✅ נענתה' : '')
-        );
-        card.append(top, el('div', '', item.text));
-        if (isHost) {
-          const hRow = el('div', 'row');
-          hRow.append(
-            btn(item.featured ? 'הסר הדגשה' : '⭐ הצג על המסך', 's g', () => {
-              item.featured = !item.featured;
-              if (item.featured) pushSystemLiveChat(h, '❓ שאלה נבחרת: "' + item.text + '" (' + item.authorName + ')');
-              renderLiveInteractivePanels();
-              syncLiveExtra(h);
-            }),
-            btn(item.answered ? 'סמן כלא נענתה' : '✅ סמן שנענתה', 's g', () => {
-              item.answered = !item.answered;
-              renderLiveInteractivePanels();
-              syncLiveExtra(h);
-            })
-          );
-          card.appendChild(hRow);
+      intro.addEventListener('touchend', () => {
+        if (!dragging || closed) return;
+        dragging = false;
+        intro.classList.remove('is-dragging');
+        if (Math.abs(currentDeltaY) > 75) {
+          vibrateLight();
+          closeIntro();
+        } else {
+          intro.style.transform = '';
+          intro.style.opacity = '';
         }
-        qaList.appendChild(card);
       });
-    }
-  }
 
-  const giftsGrid = $('liveGiftsGrid');
-  if (giftsGrid && !giftsGrid.dataset.ready) {
-    giftsGrid.dataset.ready = '1';
-    LIVE_GIFTS.forEach(g => {
-      const gb = el('button', 'gift-btn');
-      gb.type = 'button';
-      gb.innerHTML = `<span style="font-size:1.35rem">${g.icon}</span><span>${g.name}</span><small style="color:var(--gold)">+${g.pts}</small>`;
-      gb.onclick = () => {
-        if (!activeLiveRoomHost) return;
-        const host = normId(activeLiveRoomHost);
-        const curEx = ensureLiveExtraBucket(host);
-        curEx.giftsCount += 1;
-        const sender = nameOf(uid);
-        curEx.giftScores[sender] = (curEx.giftScores[sender] || 0) + g.pts;
-        const alertMsg = `${g.icon} ${sender} שלח ${g.name} (+${g.pts})!`;
-        showGiftAlert(alertMsg);
-        appendBurstEmoji(g.icon, sender);
-        pushSystemLiveChat(host, alertMsg);
-        renderLiveHub();
-        syncLiveExtra(host, alertMsg);
-      };
-      giftsGrid.appendChild(gb);
-    });
-  }
-  const topGiftersEl = $('liveTopGifters');
-  if (topGiftersEl) {
-    const entries = Object.entries(ex.giftScores || {}).sort((a, b) => b[1] - a[1]).slice(0, 3);
-    topGiftersEl.textContent = entries.length
-      ? ('🏆 מובילי התמיכה בלייב: ' + entries.map(([nm, pts], idx) => `${idx + 1}. ${nm} (${pts})`).join(' · '))
-      : 'עוד לא נשלחו מתנות בלייב הזה — היה הראשון!';
-  }
-}
+      // לחיצה על המסך או כפתור כניסה
+      intro.addEventListener('click', (e) => {
+        if (e.target.closest('.mobile-skip-btn')) {
+          vibrateLight();
+          closeIntro();
+        }
+      });
 
-document.querySelectorAll('.dev-opt').forEach(b => b.onclick = () => applyDeviceMode(b.dataset.dev));
-function setPick(a) { pick = a; document.querySelectorAll('.opt').forEach(o => o.classList.toggle('sel', o.dataset.a === a)); }
-document.querySelectorAll('.opt').forEach(o => o.onclick = () => setPick(o.dataset.a));
+      intro.addEventListener('dblclick', () => {
+        vibrateLight();
+        closeIntro();
+      });
 
-function renderSavedAccounts() {
-  const wrap = $('savedAccountsWrap');
-  const list = $('savedAccountsList');
-  if (!wrap || !list) return;
-  list.textContent = '';
-  if (!savedAccounts.length) {
-    wrap.style.display = 'none';
-    return;
-  }
-  wrap.style.display = 'flex';
-  savedAccounts.forEach(acc => {
-    const accUid = normId(acc.uid);
-    const row = el('div', 'u');
-    const av = el('span', 'av', EMO[acc.avatar] || '👽');
-    av.style.cssText = 'width:32px;height:32px;font-size:1.1rem;background:' + (acc.avatar === 'bird' ? 'linear-gradient(135deg,#fe2c55,#ffb300)' : 'linear-gradient(135deg,#25f4ee,#6b2cff)');
-    const info = el('div', 'grow');
-    info.append(
-      el('div', '', acc.name + (accUid === normId(uid) ? ' (מחובר כעת)' : '')),
-      el('small', '', acc.device === 'desktop' ? '💻 מחשב' : '📱 טלפון')
-    );
-    row.append(av, info, btn('התחבר', 's', () => {
-      uid = accUid;
-      localStorage.setItem('litlog_uid', uid);
-      profs[uid] = { name: acc.name, bio: acc.bio || '', avatar: acc.avatar || 'alien' };
-      applyDeviceMode(acc.device || 'mobile');
-      saveLocalState();
-      $('pm').classList.remove('open');
-      drawMe();
-      lastKey = '';
-      refresh();
-    }));
-    list.appendChild(row);
-  });
-}
+      // רצף האנימציה למובייל
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          lBox?.classList.add('is-ready');
+          lPath?.classList.add('is-drawn');
+        });
+      });
 
-function openProfile(first) {
-  const nUid = normId(uid);
-  const p = profs[nUid] || {};
-  applyDeviceMode(devicePick);
-  setPick(p.avatar || 'alien');
-  $('pn').value = p.name || '';
-  $('pb').value = p.bio || '';
-  $('perr').textContent = '';
-  $('pt').textContent = first ? 'ברוך הבא ל-Litlog' : 'עריכת פרופיל ומשתמשים שמורים';
-  $('psave').textContent = first ? 'בוא נתחיל' : 'שמור';
-  $('pcancel').style.display = first ? 'none' : '';
-  renderSavedAccounts();
-  $('pm').classList.add('open');
-}
-$('pcancel').onclick = () => $('pm').classList.remove('open');
-$('psave').onclick = () => {
-  const n = $('pn').value.trim();
-  if (!n) { $('perr').textContent = 'בחר כינוי'; return; }
-  const nUid = normId(uid);
-  const bioVal = $('pb').value.trim();
-  profs[nUid] = { name: n, bio: bioVal, avatar: pick };
+      after(480, () => {
+        lSpark?.classList.add('is-pop');
+        pulse?.classList.add('is-pulsing');
+        vibrateLight();
+      });
 
-  if ($('saveUserCheck') && $('saveUserCheck').checked) {
-    const idx = savedAccounts.findIndex(a => normId(a.uid) === nUid);
-    const entry = { uid: nUid, name: n, bio: bioVal, avatar: pick, device: devicePick };
-    if (idx >= 0) savedAccounts[idx] = entry;
-    else savedAccounts.unshift(entry);
-    saveSavedAccounts();
-  }
+      after(640, () => {
+        title?.classList.add('is-shown');
+        subtitle?.classList.add('is-shown');
+      });
 
-  saveLocalState();
-  $('pm').classList.remove('open');
-  drawMe();
-  lastKey = '';
-  refresh();
-};
-
-init();
-</script>
+      after(1550, closeIntro);
+      after(2500, closeIntro);
+    })();
+  </script>
 </body>
 </html>
