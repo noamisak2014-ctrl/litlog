@@ -2,549 +2,374 @@
 <html lang="he" dir="rtl">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <meta name="theme-color" content="#090a0f" />
-  <title>LitLog — Mobile Intro</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LitLog — Intro Animation</title>
   <style>
     :root {
-      --bg: #090a0f;
-      --surface: #131724;
-      --surface-2: #1b2033;
-      --primary: #7c5cff;
-      --secondary: #00e5ff;
-      --accent-pink: #ff4d8d;
-      --text: #f7f9ff;
-      --muted: #98a2c4;
-      --safe-top: env(safe-area-inset-top, 0px);
-      --safe-bottom: env(safe-area-inset-bottom, 0px);
+      --lit-bg: #090a0f;
+      --lit-surface: #121520;
+      --lit-primary: #7c5cff;
+      --lit-secondary: #00e5ff;
+      --lit-text: #f5f7ff;
+      --lit-muted: #9aa3c7;
     }
 
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      -webkit-tap-highlight-color: transparent;
     }
 
-    html, body {
-      width: 100%;
-      height: 100dvh;
-      background: var(--bg);
-      color: var(--text);
+    body {
+      background: var(--lit-bg);
+      color: var(--lit-text);
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      overflow: hidden;
-      overscroll-behavior: none;
+      min-height: 100dvh;
+      overflow-x: hidden;
     }
 
-    /* אפליקציית המובייל שמתגלה מתחת לאנימציה */
-    .mobile-shell {
-      position: relative;
-      width: 100%;
-      height: 100dvh;
-      max-width: 480px;
-      margin: 0 auto;
-      display: flex;
-      flex-direction: column;
-      background: linear-gradient(180deg, #0d101b 0%, #090a0f 100%);
-    }
-
-    .mobile-topbar {
-      padding: calc(12px + var(--safe-top)) 18px 12px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-    }
-
-    .mobile-topbar h1 {
-      font-size: 1.15rem;
-      font-weight: 800;
-    }
-
-    .live-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 5px 10px;
-      border-radius: 999px;
-      background: rgba(255, 77, 141, 0.16);
-      border: 1px solid rgba(255, 77, 141, 0.35);
-      color: #ff8cb5;
-      font-size: 0.75rem;
-      font-weight: 700;
-    }
-
-    .live-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--accent-pink);
-      box-shadow: 0 0 8px var(--accent-pink);
-    }
-
-    .mobile-feed-preview {
-      flex: 1;
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-      overflow-y: auto;
-      padding-bottom: calc(20px + var(--safe-bottom));
-    }
-
-    .feed-card {
-      background: var(--surface);
-      border: 1px solid rgba(255, 255, 255, 0.07);
-      border-radius: 20px;
-      padding: 18px;
-      min-height: 150px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-
-    .feed-card-tag {
-      font-size: 0.72rem;
-      color: var(--secondary);
-      font-weight: 700;
-      letter-spacing: 0.04em;
-    }
-
-    .feed-card-title {
-      font-size: 1.05rem;
-      font-weight: 700;
-      margin-top: 6px;
-    }
-
-    .feed-card-sub {
-      font-size: 0.85rem;
-      color: var(--muted);
-      margin-top: 4px;
-    }
-
-    /* שכבת הפתיחה הייעודית למובייל */
-    #litlog-mobile-intro {
+    /* שכבת הפתיחה */
+    #litlog-intro {
       position: fixed;
       inset: 0;
       z-index: 9999;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: space-between;
-      padding: calc(20px + var(--safe-top)) 20px calc(24px + var(--safe-bottom));
+      display: grid;
+      place-items: center;
       background:
-        radial-gradient(circle at 50% 34%, rgba(124, 92, 255, 0.28), transparent 58%),
-        radial-gradient(circle at 75% 68%, rgba(0, 229, 255, 0.16), transparent 52%),
-        var(--bg);
-      transform: translate3d(0, 0, 0);
+        radial-gradient(circle at 50% 42%, rgba(124, 92, 255, 0.22), transparent 55%),
+        radial-gradient(circle at 62% 58%, rgba(0, 229, 255, 0.14), transparent 50%),
+        var(--lit-bg);
       opacity: 1;
-      transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.38s ease;
-      touch-action: none;
+      visibility: visible;
+      transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.45s ease;
       user-select: none;
+      -webkit-tap-highlight-color: transparent;
     }
 
-    #litlog-mobile-intro.is-dragging {
-      transition: none;
-    }
-
-    #litlog-mobile-intro.is-dismissed {
-      transform: translate3d(0, -100%, 0);
+    #litlog-intro.is-leaving {
       opacity: 0;
+      visibility: hidden;
       pointer-events: none;
     }
 
-    #litlog-mobile-intro.is-gone {
+    #litlog-intro.is-hidden {
       display: none;
     }
 
-    .mobile-intro-header {
-      width: 100%;
-      max-width: 480px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .mobile-badge {
-      font-size: 0.75rem;
-      font-weight: 700;
-      color: #c8bcff;
-      background: rgba(124, 92, 255, 0.16);
-      border: 1px solid rgba(124, 92, 255, 0.35);
-      padding: 6px 12px;
-      border-radius: 999px;
-    }
-
-    .mobile-skip-btn {
-      padding: 8px 14px;
-      border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      background: rgba(255, 255, 255, 0.06);
-      color: var(--text);
-      font-size: 0.82rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    /* מרכז האנימציה */
-    .mobile-center-stage {
+    .intro-stage {
       position: relative;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 16px;
+      gap: 18px;
+      padding: 24px;
+      transform: translateY(8px) scale(0.96);
+      opacity: 0;
+      animation: stageEnter 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
-    .pulse-ring {
+    @keyframes stageEnter {
+      to {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+      }
+    }
+
+    /* הילה אחורית עדינה */
+    .intro-glow {
       position: absolute;
-      width: 170px;
-      height: 170px;
+      width: clamp(130px, 28vw, 210px);
+      height: clamp(130px, 28vw, 210px);
       border-radius: 50%;
-      border: 1.5px solid rgba(0, 229, 255, 0.28);
-      transform: scale(0.72);
+      background: conic-gradient(from 90deg, var(--lit-primary), var(--lit-secondary), var(--lit-primary));
+      filter: blur(36px);
       opacity: 0;
+      transform: scale(0.75);
+      transition: opacity 0.6s ease, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
       pointer-events: none;
     }
 
-    .pulse-ring.is-pulsing {
-      animation: mobilePulse 1.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    .intro-glow.is-active {
+      opacity: 0.42;
+      transform: scale(1.08);
     }
 
-    @keyframes mobilePulse {
-      0% {
-        transform: scale(0.72);
-        opacity: 0.75;
-      }
-      100% {
-        transform: scale(1.42);
-        opacity: 0;
-      }
-    }
-
-    .l-box {
-      width: 136px;
-      height: 136px;
-      border-radius: 36px;
-      background: linear-gradient(145deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.02));
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      box-shadow:
-        0 20px 50px rgba(0, 0, 0, 0.55),
-        inset 0 1px 0 rgba(255, 255, 255, 0.15);
+    /* קונטיינר האות L */
+    .l-mark-wrap {
+      position: relative;
+      width: clamp(112px, 24vw, 156px);
+      height: clamp(112px, 24vw, 156px);
       display: grid;
       place-items: center;
-      transform: scale(0.92);
-      opacity: 0;
-      transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.35s ease;
-    }
-
-    .l-box.is-ready {
-      transform: scale(1);
-      opacity: 1;
     }
 
     .l-svg {
-      width: 96px;
-      height: 96px;
+      width: 100%;
+      height: 100%;
       overflow: visible;
     }
 
-    .l-track {
+    .l-stroke-bg {
       fill: none;
-      stroke: rgba(255, 255, 255, 0.09);
-      stroke-width: 15;
+      stroke: rgba(255, 255, 255, 0.08);
+      stroke-width: 16;
       stroke-linecap: round;
       stroke-linejoin: round;
     }
 
-    .l-draw {
+    .l-stroke-main {
       fill: none;
-      stroke: url(#litMobileGrad);
-      stroke-width: 15;
+      stroke: url(#litGrad);
+      stroke-width: 16;
       stroke-linecap: round;
       stroke-linejoin: round;
       stroke-dasharray: 260;
       stroke-dashoffset: 260;
-      filter: drop-shadow(0 0 14px rgba(124, 92, 255, 0.55));
-      transition: stroke-dashoffset 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      filter: drop-shadow(0 0 14px rgba(124, 92, 255, 0.45));
+      transition: stroke-dashoffset 0.72s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .l-draw.is-drawn {
+    .l-stroke-main.is-drawn {
       stroke-dashoffset: 0;
     }
 
-    .l-spark {
+    /* נקודת הדגש בקצה האות L */
+    .l-accent-dot {
       opacity: 0;
       transform-origin: center;
       transform: scale(0.2);
-      transition: opacity 0.22s ease, transform 0.36s cubic-bezier(0.34, 1.56, 0.64, 1);
+      transition: opacity 0.28s ease, transform 0.42s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
 
-    .l-spark.is-pop {
+    .l-accent-dot.is-popped {
       opacity: 1;
       transform: scale(1);
     }
 
-    .mobile-title {
-      font-size: 2.1rem;
-      font-weight: 900;
+    /* שם המותג */
+    .intro-brand {
+      display: flex;
+      align-items: baseline;
+      gap: 2px;
+      font-size: clamp(1.6rem, 5vw, 2.3rem);
+      font-weight: 800;
       letter-spacing: -0.03em;
       opacity: 0;
       transform: translateY(10px);
-      transition: opacity 0.4s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: opacity 0.45s ease, transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .mobile-title.is-shown {
+    .intro-brand.is-visible {
       opacity: 1;
       transform: translateY(0);
     }
 
-    .mobile-title span {
-      background: linear-gradient(135deg, var(--primary), var(--secondary));
+    .intro-brand .accent {
+      background: linear-gradient(135deg, var(--lit-primary), var(--lit-secondary));
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
     }
 
-    .mobile-subtitle {
-      font-size: 0.88rem;
-      color: var(--muted);
-      opacity: 0;
-      transform: translateY(8px);
-      transition: opacity 0.4s ease 0.08s, transform 0.45s ease 0.08s;
-    }
-
-    .mobile-subtitle.is-shown {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    /* רמז החלקה למעלה לפיד */
-    .swipe-hint {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 8px;
-      color: var(--muted);
-      font-size: 0.78rem;
-      opacity: 0.85;
-    }
-
-    .swipe-bar {
-      width: 42px;
-      height: 4px;
+    /* כפתור דילוג עדין */
+    .intro-skip {
+      position: fixed;
+      top: max(16px, env(safe-area-inset-top));
+      left: max(16px, env(safe-area-inset-left));
+      z-index: 10000;
+      padding: 8px 14px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.28);
-      animation: swipeBounce 1.6s ease-in-out infinite;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(18, 21, 32, 0.7);
+      color: var(--lit-muted);
+      font-size: 0.82rem;
+      font-weight: 500;
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+      transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease;
     }
 
-    @keyframes swipeBounce {
-      0%, 100% {
-        transform: translateY(0);
-        opacity: 0.55;
-      }
-      50% {
-        transform: translateY(-6px);
-        opacity: 1;
-      }
+    .intro-skip:hover,
+    .intro-skip:focus-visible {
+      color: var(--lit-text);
+      border-color: rgba(255, 255, 255, 0.32);
+      background: rgba(30, 35, 52, 0.85);
+      outline: none;
     }
 
+    /* כיבוד העדפת הפחתת תנועה */
     @media (prefers-reduced-motion: reduce) {
-      #litlog-mobile-intro,
-      .l-box,
-      .l-draw,
-      .l-spark,
-      .mobile-title,
-      .mobile-subtitle,
-      .pulse-ring,
-      .swipe-bar {
+      #litlog-intro,
+      .intro-stage,
+      .intro-glow,
+      .l-stroke-main,
+      .l-accent-dot,
+      .intro-brand,
+      .intro-skip {
         transition-duration: 0.01ms !important;
         animation-duration: 0.01ms !important;
       }
     }
+
+    /* תוכן האפליקציה לדוגמה */
+    #app-content {
+      padding: 32px 20px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
   </style>
 </head>
 <body>
-  <!-- מסך פתיחה ייעודי לטלפון -->
-  <div id="litlog-mobile-intro" role="dialog" aria-label="פתיחת LitLog במובייל">
-    <div class="mobile-intro-header">
-      <span class="mobile-badge">MOBILE</span>
-      <button type="button" class="mobile-skip-btn" id="mobile-skip-btn">כניסה לפיד</button>
-    </div>
+  <div id="litlog-intro" role="dialog" aria-label="פתיחת LitLog" aria-modal="true">
+    <button type="button" class="intro-skip" id="litlog-skip-btn" aria-label="דלג על אנימציית הפתיחה">
+      דלג
+    </button>
 
-    <div class="mobile-center-stage">
-      <div class="pulse-ring" id="mobile-pulse"></div>
+    <div class="intro-stage">
+      <div class="intro-glow" id="litlog-glow"></div>
 
-      <div class="l-box" id="mobile-l-box">
+      <div class="l-mark-wrap">
         <svg class="l-svg" viewBox="0 0 140 140" aria-hidden="true">
           <defs>
-            <linearGradient id="litMobileGrad" x1="10%" y1="10%" x2="95%" y2="95%">
-              <stop offset="0%" stop-color="#a890ff" />
+            <linearGradient id="litGrad" x1="15%" y1="10%" x2="90%" y2="90%">
+              <stop offset="0%" stop-color="#9d82ff" />
               <stop offset="55%" stop-color="#7c5cff" />
               <stop offset="100%" stop-color="#00e5ff" />
             </linearGradient>
           </defs>
 
-          <path class="l-track" d="M 42 26 V 106 H 98" />
-          <path class="l-draw" id="mobile-l-path" d="M 42 26 V 106 H 98" />
-          <circle class="l-spark" id="mobile-l-spark" cx="113" cy="106" r="8.5" fill="#00e5ff" />
+          <!-- מסלול רקע עמום -->
+          <path class="l-stroke-bg" d="M 42 26 V 106 H 98" />
+
+          <!-- קו האות L המצויר -->
+          <path class="l-stroke-main" id="litlog-l-path" d="M 42 26 V 106 H 98" />
+
+          <!-- נקודת הדגש בקצה -->
+          <circle class="l-accent-dot" id="litlog-l-dot" cx="112" cy="106" r="8" fill="#00e5ff" />
         </svg>
       </div>
 
-      <div class="mobile-title" id="mobile-title">Lit<span>Log</span></div>
-      <div class="mobile-subtitle" id="mobile-subtitle">פיד מהיר • לייב • יצירה</div>
-    </div>
-
-    <div class="swipe-hint">
-      <div class="swipe-bar"></div>
-      <span>החלק למעלה או הקש כדי להיכנס</span>
+      <div class="intro-brand" id="litlog-brand">
+        <span>Lit</span><span class="accent">Log</span>
+      </div>
     </div>
   </div>
 
-  <!-- תצוגת אפליקציית המובייל -->
-  <div class="mobile-shell">
-    <header class="mobile-topbar">
-      <h1>LitLog</h1>
-      <span class="live-pill"><span class="live-dot"></span>LIVE</span>
-    </header>
-    <main class="mobile-feed-preview">
-      <article class="feed-card">
-        <span class="feed-card-tag">TRENDING NOW</span>
-        <div>
-          <h2 class="feed-card-title">הפיד מוכן לגלילה</h2>
-          <p class="feed-card-sub">גרסת מובייל מותאמת מגע וגובה מסך מלא.</p>
-        </div>
-      </article>
-      <article class="feed-card">
-        <span class="feed-card-tag">LIVE ROOMS</span>
-        <div>
-          <h2 class="feed-card-title">שידורים חיים פעילים</h2>
-          <p class="feed-card-sub">צ'אט בזמן אמת והצטרפות מהירה בלחיצה.</p>
-        </div>
-      </article>
-    </main>
-  </div>
+  <main id="app-content">
+    <h1>LitLog</h1>
+    <p>האפליקציה מוכנה לפעולה.</p>
+  </main>
 
   <script>
     (() => {
-      const intro = document.getElementById('litlog-mobile-intro');
-      const skipBtn = document.getElementById('mobile-skip-btn');
-      const lBox = document.getElementById('mobile-l-box');
-      const lPath = document.getElementById('mobile-l-path');
-      const lSpark = document.getElementById('mobile-l-spark');
-      const pulse = document.getElementById('mobile-pulse');
-      const title = document.getElementById('mobile-title');
-      const subtitle = document.getElementById('mobile-subtitle');
+      const INTRO_CONFIG = {
+        oncePerSession: false, // שנה ל-true אם תרצה שתוצג רק פעם אחת בסשן
+        storageKey: 'litlog_intro_seen_v1',
+        maxDurationMs: 2600, // מנגנון בטיחות שלא יתקע לעולם
+        fadeOutMs: 450
+      };
 
-      if (!intro) return;
+      const introEl = document.getElementById('litlog-intro');
+      const skipBtn = document.getElementById('litlog-skip-btn');
+      const glowEl = document.getElementById('litlog-glow');
+      const pathEl = document.getElementById('litlog-l-path');
+      const dotEl = document.getElementById('litlog-l-dot');
+      const brandEl = document.getElementById('litlog-brand');
 
-      let closed = false;
-      let startY = 0;
-      let currentDeltaY = 0;
-      let dragging = false;
+      if (!introEl) return;
+
+      let finished = false;
       const timers = [];
 
-      function after(ms, fn) {
-        const id = window.setTimeout(fn, ms);
+      function schedule(fn, delay) {
+        const id = window.setTimeout(fn, delay);
         timers.push(id);
         return id;
       }
 
-      function clearTimers() {
-        while (timers.length) window.clearTimeout(timers.pop());
-      }
-
-      function vibrateLight() {
-        if (navigator.vibrate) {
-          try { navigator.vibrate(12); } catch (_) {}
+      function clearAllTimers() {
+        while (timers.length) {
+          window.clearTimeout(timers.pop());
         }
       }
 
-      function closeIntro() {
-        if (closed) return;
-        closed = true;
-        clearTimers();
-        intro.classList.remove('is-dragging');
-        intro.style.transform = '';
-        intro.style.opacity = '';
-        intro.classList.add('is-dismissed');
-        window.setTimeout(() => {
-          intro.classList.add('is-gone');
-        }, 420);
+      function hideImmediately() {
+        finished = true;
+        clearAllTimers();
+        introEl.classList.add('is-leaving', 'is-hidden');
+        document.removeEventListener('keydown', handleKeyDown);
       }
 
-      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        intro.classList.add('is-gone');
+      function finishIntro() {
+        if (finished) return;
+        finished = true;
+        clearAllTimers();
+        document.removeEventListener('keydown', handleKeyDown);
+
+        if (INTRO_CONFIG.oncePerSession) {
+          try {
+            sessionStorage.setItem(INTRO_CONFIG.storageKey, '1');
+          } catch (_) {}
+        }
+
+        introEl.classList.add('is-leaving');
+        window.setTimeout(() => {
+          introEl.classList.add('is-hidden');
+        }, INTRO_CONFIG.fadeOutMs);
+      }
+
+      function handleKeyDown(e) {
+        if (e.key === 'Escape') {
+          finishIntro();
+        }
+      }
+
+      // דילוג אם הוגדר פעם אחת בסשן או אם המשתמש מעדיף הפחתת תנועה
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let alreadySeen = false;
+
+      if (INTRO_CONFIG.oncePerSession) {
+        try {
+          alreadySeen = sessionStorage.getItem(INTRO_CONFIG.storageKey) === '1';
+        } catch (_) {}
+      }
+
+      if (alreadySeen || prefersReducedMotion) {
+        hideImmediately();
         return;
       }
 
-      // החלקה למעלה עם האצבע לסגירה מיידית של הפתיחה
-      intro.addEventListener('touchstart', (e) => {
-        if (closed || !e.touches.length) return;
-        startY = e.touches[0].clientY;
-        currentDeltaY = 0;
-        dragging = true;
-        intro.classList.add('is-dragging');
-      }, { passive: true });
+      if (skipBtn) {
+        skipBtn.addEventListener('click', finishIntro, { once: true });
+      }
 
-      intro.addEventListener('touchmove', (e) => {
-        if (!dragging || closed || !e.touches.length) return;
-        const deltaY = e.touches[0].clientY - startY;
-        if (deltaY < 0) {
-          currentDeltaY = deltaY;
-          const progress = Math.min(1, Math.abs(deltaY) / 180);
-          intro.style.transform = `translate3d(0, ${deltaY * 0.65}px, 0)`;
-          intro.style.opacity = String(1 - progress * 0.55);
-        }
-      }, { passive: true });
+      document.addEventListener('keydown', handleKeyDown);
 
-      intro.addEventListener('touchend', () => {
-        if (!dragging || closed) return;
-        dragging = false;
-        intro.classList.remove('is-dragging');
-        if (Math.abs(currentDeltaY) > 75) {
-          vibrateLight();
-          closeIntro();
-        } else {
-          intro.style.transform = '';
-          intro.style.opacity = '';
-        }
-      });
-
-      // לחיצה על המסך או כפתור כניסה
-      intro.addEventListener('click', (e) => {
-        if (e.target.closest('.mobile-skip-btn')) {
-          vibrateLight();
-          closeIntro();
-        }
-      });
-
-      intro.addEventListener('dblclick', () => {
-        vibrateLight();
-        closeIntro();
-      });
-
-      // רצף האנימציה למובייל
+      // תזמון מדויק של האנימציה
       requestAnimationFrame(() => {
         requestAnimationFrame(() => {
-          lBox?.classList.add('is-ready');
-          lPath?.classList.add('is-drawn');
+          glowEl?.classList.add('is-active');
+          pathEl?.classList.add('is-drawn');
         });
       });
 
-      after(480, () => {
-        lSpark?.classList.add('is-pop');
-        pulse?.classList.add('is-pulsing');
-        vibrateLight();
-      });
+      schedule(() => {
+        dotEl?.classList.add('is-popped');
+      }, 540);
 
-      after(640, () => {
-        title?.classList.add('is-shown');
-        subtitle?.classList.add('is-shown');
-      });
+      schedule(() => {
+        brandEl?.classList.add('is-visible');
+      }, 720);
 
-      after(1550, closeIntro);
-      after(2500, closeIntro);
+      schedule(() => {
+        finishIntro();
+      }, 1650);
+
+      // גיבוי בטיחות למקרה של עיכוב בדפדפן/מכשיר
+      schedule(() => {
+        finishIntro();
+      }, INTRO_CONFIG.maxDurationMs);
     })();
   </script>
 </body>
