@@ -1,551 +1,969 @@
 <!DOCTYPE html>
 <html lang="he" dir="rtl">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <meta name="theme-color" content="#090a0f" />
-  <title>LitLog — Mobile Intro</title>
-  <style>
-    :root {
-      --bg: #090a0f;
-      --surface: #131724;
-      --surface-2: #1b2033;
-      --primary: #7c5cff;
-      --secondary: #00e5ff;
-      --accent-pink: #ff4d8d;
-      --text: #f7f9ff;
-      --muted: #98a2c4;
-      --safe-top: env(safe-area-inset-top, 0px);
-      --safe-bottom: env(safe-area-inset-bottom, 0px);
-    }
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Litlog</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root{--bg:#050507;--card:#15151f;--text:#fff;--muted:#9b9bb0;--cy:#25f4ee;--rd:#fe2c55;--ok:#22e584;--line:#272735;--sheet:#14141c}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#f4f4f8;--card:#fff;--text:#111;--muted:#666680;--line:#dcdce6;--sheet:#fff}}
+:root[data-theme="light"]{--bg:#f4f4f8;--card:#fff;--text:#111;--muted:#666680;--line:#dcdce6;--sheet:#fff}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+.app{height:100%;max-width:480px;margin:0 auto;display:flex;flex-direction:column;position:relative;overflow:hidden}
+header{display:flex;align-items:center;justify-content:space-between;padding:8px 12px 0;gap:6px}
+.logo{font:900 1.75rem "Segoe UI",Arial,sans-serif;letter-spacing:-1.5px;color:#fff;text-shadow:2px 2px 0 var(--rd),-2px -2px 0 var(--cy);direction:ltr;unicode-bidi:isolate}
+.hr{display:flex;gap:8px;align-items:center}
+.ib{position:relative;border:0;background:var(--card);color:var(--text);width:36px;height:36px;border-radius:50%;font-size:1.05rem;cursor:pointer;border:1px solid var(--line);display:grid;place-items:center}
+.live-top-btn{border:1px solid rgba(254,44,85,.5);background:rgba(254,44,85,.16);color:#ff8ea4;border-radius:999px;padding:6px 10px;font-size:.76rem;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;gap:5px}
+.live-dot{width:7px;height:7px;border-radius:50%;background:var(--rd);box-shadow:0 0 8px var(--rd)}
+.bdg{position:absolute;top:-4px;inset-inline-start:-4px;background:var(--rd);color:#fff;border-radius:10px;font-size:.7rem;padding:1px 6px;font-weight:800}
+.plus{border:0;width:44px;height:32px;border-radius:9px;background:#fff;color:#000;font-size:1.35rem;font-weight:800;cursor:pointer;box-shadow:-3px 0 0 var(--cy),3px 0 0 var(--rd)}
+.avbtn{border:0;padding:0;background:none;cursor:pointer}
+.av{border-radius:50%;display:flex;align-items:center;justify-content:center;flex:none;border:2px solid #fff}
+.tabs{display:flex;justify-content:center;gap:26px;padding:6px 0 8px;border-bottom:1px solid var(--line)}
+.tab{background:none;border:0;color:var(--muted);font:800 .95rem system-ui;letter-spacing:.5px;cursor:pointer;padding:4px 2px;border-bottom:3px solid transparent;direction:ltr}
+.tab.on{color:var(--text);border-image:linear-gradient(90deg,var(--cy),var(--rd)) 1}
+.chip{display:none;margin:6px auto 0;background:var(--card);border:1px solid var(--cy);border-radius:16px;padding:4px 12px;font-size:.85rem;cursor:pointer;color:var(--text)}
+.btn{border:0;border-radius:12px;padding:10px 16px;background:var(--rd);color:#fff;font-weight:800;cursor:pointer;font-size:.95rem;box-shadow:-3px 0 0 var(--cy)}
+.btn.s{padding:6px 12px;font-size:.82rem;box-shadow:-2px 0 0 var(--cy)}
+.btn.g{background:var(--card);color:var(--text);box-shadow:none;border:1px solid var(--line)}
+.btn.ok{background:var(--ok);color:#04150c;box-shadow:none}
+.btn:disabled{opacity:.55}
+#feed{flex:1;overflow-y:auto;scroll-snap-type:y mandatory}
+.post{height:100%;scroll-snap-align:start;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#000;color:#fff}
+.post video,.post img{width:100%;height:100%;object-fit:contain}
+.post .bg{position:absolute;inset:0}
+.post .txt{position:relative;padding:28px;font-size:1.6rem;font-weight:800;text-align:center;overflow-wrap:anywhere}
+.info{position:absolute;bottom:0;inset-inline:0;padding:60px 14px 18px;background:linear-gradient(transparent,rgba(0,0,0,.85));padding-inline-end:76px}
+.who{display:flex;align-items:center;gap:8px;font-weight:800;margin-bottom:6px;cursor:pointer}
+.by{font-size:.8rem;color:var(--cy);margin-bottom:4px}
+.acts{position:absolute;bottom:22px;inset-inline-end:10px;display:flex;flex-direction:column;gap:4px;align-items:center}
+.act{background:rgba(255,255,255,.14);backdrop-filter:blur(6px);border:0;border-radius:50%;width:46px;height:46px;color:#fff;font-size:1.2rem;cursor:pointer}
+.act.on{background:var(--rd);box-shadow:-2px 0 0 var(--cy)}
+.n{font-size:.78rem;margin-bottom:6px;text-shadow:0 1px 3px #000}
+.empty{padding:50px 20px;text-align:center;color:var(--muted)}
+.sheet{position:absolute;inset-inline:0;bottom:0;max-height:85%;background:var(--sheet);border-top:2px solid var(--cy);border-radius:20px 20px 0 0;padding:16px;display:none;flex-direction:column;gap:10px;z-index:5;box-shadow:0 -10px 40px rgba(0,0,0,.5);overflow-y:auto}
+.sheet.open{display:flex}
+.sheet h3{margin:0;display:flex;justify-content:space-between;align-items:center}
+.x{background:none;border:0;font-size:1.2rem;color:var(--muted);cursor:pointer}
+.list{display:flex;flex-direction:column;gap:10px}
+.c,.u{display:flex;gap:8px;align-items:center}
+.c{align-items:flex-start}.grow{flex:1;min-width:0}
+small{color:var(--muted)}
+.rx{display:flex;gap:4px;flex-wrap:wrap;margin-top:4px}
+.rb{border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:12px;padding:2px 7px;font-size:.85rem;cursor:pointer}
+.rb.on{border-color:var(--rd);background:rgba(254,44,85,.2)}
+.tag{background:linear-gradient(135deg,var(--cy),var(--rd));color:#000;border-radius:8px;font-size:.7rem;padding:1px 6px;font-weight:800;margin-inline-start:4px}
+input[type=text],textarea,input[type=file]{width:100%;padding:11px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--text);font:inherit}
+.row{display:flex;gap:8px;align-items:center}.row input{flex:1}
+.err{color:var(--rd);font-size:.85rem;min-height:1em}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:8px;align-items:center;text-align:center}
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      -webkit-tap-highlight-color: transparent;
-    }
+/* אנימציית פתיחה עם L */
+.lit-intro{position:fixed;inset:0;z-index:20;background:radial-gradient(circle at 50% 45%,rgba(37,244,238,.18),transparent 55%),var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;transition:opacity .35s ease,transform .35s ease}
+.lit-intro.hide{opacity:0;transform:scale(1.04);pointer-events:none}
+.lit-l-svg{width:110px;height:110px;overflow:visible}
+.lit-l-path{fill:none;stroke:url(#litLGrad);stroke-width:16;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:260;stroke-dashoffset:260;animation:drawL .65s cubic-bezier(.22,1,.36,1) forwards}
+@keyframes drawL{to{stroke-dashoffset:0}}
+.lit-intro-skip{position:absolute;top:14px;inset-inline-start:14px;background:var(--card);color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:5px 11px;font-size:.78rem;cursor:pointer}
 
-    html, body {
-      width: 100%;
-      height: 100dvh;
-      background: var(--bg);
-      color: var(--text);
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      overflow: hidden;
-      overscroll-behavior: none;
-    }
+/* מסך לייב + קופסת המאמינים */
+.live-modal{position:absolute;inset:0;z-index:8;background:var(--bg);display:none;flex-direction:column;overflow-y:auto;padding:12px;gap:12px}
+.live-modal.open{display:flex}
+.live-stage{position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#090b12;min-height:190px;display:flex;flex-direction:column;justify-content:space-between;padding:12px}
+.live-stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none}
+.live-stage video.on{display:block}
+.live-stage-overlay{position:relative;z-index:2;display:flex;flex-direction:column;justify-content:space-between;flex:1;gap:10px}
+.live-doing-box{background:rgba(10,13,22,.82);border:1px solid rgba(37,244,238,.35);border-radius:12px;padding:10px;backdrop-filter:blur(6px)}
+.believers-box{background:var(--card);border:1px solid rgba(34,229,132,.4);border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:10px}
+.avatars-box{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:8px;background:rgba(0,0,0,.35);border:1px dashed rgba(34,229,132,.45);border-radius:12px;padding:8px;max-height:150px;overflow-y:auto}
+.av-tile{background:var(--sheet);border:1px solid var(--line);border-radius:12px;padding:6px 4px;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center}
+.av-tile.believer{border-color:var(--ok)}
+.av-tile-name{font-size:.74rem;font-weight:700;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.av-tile-belief{font-size:.66rem;color:var(--ok);max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.faith-log{display:flex;flex-direction:column;gap:6px;max-height:155px;overflow-y:auto}
+.faith-item{background:var(--sheet);border-inline-end:3px solid var(--ok);border-radius:10px;padding:8px 10px;font-size:.84rem}
 
-    /* אפליקציית המובייל שמתגלה מתחת לאנימציה */
-    .mobile-shell {
-      position: relative;
-      width: 100%;
-      height: 100dvh;
-      max-width: 480px;
-      margin: 0 auto;
-      display: flex;
-      flex-direction: column;
-      background: linear-gradient(180deg, #0d101b 0%, #090a0f 100%);
-    }
-
-    .mobile-topbar {
-      padding: calc(12px + var(--safe-top)) 18px 12px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-    }
-
-    .mobile-topbar h1 {
-      font-size: 1.15rem;
-      font-weight: 800;
-    }
-
-    .live-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 5px 10px;
-      border-radius: 999px;
-      background: rgba(255, 77, 141, 0.16);
-      border: 1px solid rgba(255, 77, 141, 0.35);
-      color: #ff8cb5;
-      font-size: 0.75rem;
-      font-weight: 700;
-    }
-
-    .live-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--accent-pink);
-      box-shadow: 0 0 8px var(--accent-pink);
-    }
-
-    .mobile-feed-preview {
-      flex: 1;
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-      overflow-y: auto;
-      padding-bottom: calc(20px + var(--safe-bottom));
-    }
-
-    .feed-card {
-      background: var(--surface);
-      border: 1px solid rgba(255, 255, 255, 0.07);
-      border-radius: 20px;
-      padding: 18px;
-      min-height: 150px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-
-    .feed-card-tag {
-      font-size: 0.72rem;
-      color: var(--secondary);
-      font-weight: 700;
-      letter-spacing: 0.04em;
-    }
-
-    .feed-card-title {
-      font-size: 1.05rem;
-      font-weight: 700;
-      margin-top: 6px;
-    }
-
-    .feed-card-sub {
-      font-size: 0.85rem;
-      color: var(--muted);
-      margin-top: 4px;
-    }
-
-    /* שכבת הפתיחה הייעודית למובייל */
-    #litlog-mobile-intro {
-      position: fixed;
-      inset: 0;
-      z-index: 9999;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: space-between;
-      padding: calc(20px + var(--safe-top)) 20px calc(24px + var(--safe-bottom));
-      background:
-        radial-gradient(circle at 50% 34%, rgba(124, 92, 255, 0.28), transparent 58%),
-        radial-gradient(circle at 75% 68%, rgba(0, 229, 255, 0.16), transparent 52%),
-        var(--bg);
-      transform: translate3d(0, 0, 0);
-      opacity: 1;
-      transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.38s ease;
-      touch-action: none;
-      user-select: none;
-    }
-
-    #litlog-mobile-intro.is-dragging {
-      transition: none;
-    }
-
-    #litlog-mobile-intro.is-dismissed {
-      transform: translate3d(0, -100%, 0);
-      opacity: 0;
-      pointer-events: none;
-    }
-
-    #litlog-mobile-intro.is-gone {
-      display: none;
-    }
-
-    .mobile-intro-header {
-      width: 100%;
-      max-width: 480px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .mobile-badge {
-      font-size: 0.75rem;
-      font-weight: 700;
-      color: #c8bcff;
-      background: rgba(124, 92, 255, 0.16);
-      border: 1px solid rgba(124, 92, 255, 0.35);
-      padding: 6px 12px;
-      border-radius: 999px;
-    }
-
-    .mobile-skip-btn {
-      padding: 8px 14px;
-      border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      background: rgba(255, 255, 255, 0.06);
-      color: var(--text);
-      font-size: 0.82rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    /* מרכז האנימציה */
-    .mobile-center-stage {
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 16px;
-    }
-
-    .pulse-ring {
-      position: absolute;
-      width: 170px;
-      height: 170px;
-      border-radius: 50%;
-      border: 1.5px solid rgba(0, 229, 255, 0.28);
-      transform: scale(0.72);
-      opacity: 0;
-      pointer-events: none;
-    }
-
-    .pulse-ring.is-pulsing {
-      animation: mobilePulse 1.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-    }
-
-    @keyframes mobilePulse {
-      0% {
-        transform: scale(0.72);
-        opacity: 0.75;
-      }
-      100% {
-        transform: scale(1.42);
-        opacity: 0;
-      }
-    }
-
-    .l-box {
-      width: 136px;
-      height: 136px;
-      border-radius: 36px;
-      background: linear-gradient(145deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.02));
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      box-shadow:
-        0 20px 50px rgba(0, 0, 0, 0.55),
-        inset 0 1px 0 rgba(255, 255, 255, 0.15);
-      display: grid;
-      place-items: center;
-      transform: scale(0.92);
-      opacity: 0;
-      transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.35s ease;
-    }
-
-    .l-box.is-ready {
-      transform: scale(1);
-      opacity: 1;
-    }
-
-    .l-svg {
-      width: 96px;
-      height: 96px;
-      overflow: visible;
-    }
-
-    .l-track {
-      fill: none;
-      stroke: rgba(255, 255, 255, 0.09);
-      stroke-width: 15;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-    }
-
-    .l-draw {
-      fill: none;
-      stroke: url(#litMobileGrad);
-      stroke-width: 15;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-      stroke-dasharray: 260;
-      stroke-dashoffset: 260;
-      filter: drop-shadow(0 0 14px rgba(124, 92, 255, 0.55));
-      transition: stroke-dashoffset 0.65s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .l-draw.is-drawn {
-      stroke-dashoffset: 0;
-    }
-
-    .l-spark {
-      opacity: 0;
-      transform-origin: center;
-      transform: scale(0.2);
-      transition: opacity 0.22s ease, transform 0.36s cubic-bezier(0.34, 1.56, 0.64, 1);
-    }
-
-    .l-spark.is-pop {
-      opacity: 1;
-      transform: scale(1);
-    }
-
-    .mobile-title {
-      font-size: 2.1rem;
-      font-weight: 900;
-      letter-spacing: -0.03em;
-      opacity: 0;
-      transform: translateY(10px);
-      transition: opacity 0.4s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .mobile-title.is-shown {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    .mobile-title span {
-      background: linear-gradient(135deg, var(--primary), var(--secondary));
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-    }
-
-    .mobile-subtitle {
-      font-size: 0.88rem;
-      color: var(--muted);
-      opacity: 0;
-      transform: translateY(8px);
-      transition: opacity 0.4s ease 0.08s, transform 0.45s ease 0.08s;
-    }
-
-    .mobile-subtitle.is-shown {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    /* רמז החלקה למעלה לפיד */
-    .swipe-hint {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 8px;
-      color: var(--muted);
-      font-size: 0.78rem;
-      opacity: 0.85;
-    }
-
-    .swipe-bar {
-      width: 42px;
-      height: 4px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.28);
-      animation: swipeBounce 1.6s ease-in-out infinite;
-    }
-
-    @keyframes swipeBounce {
-      0%, 100% {
-        transform: translateY(0);
-        opacity: 0.55;
-      }
-      50% {
-        transform: translateY(-6px);
-        opacity: 1;
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      #litlog-mobile-intro,
-      .l-box,
-      .l-draw,
-      .l-spark,
-      .mobile-title,
-      .mobile-subtitle,
-      .pulse-ring,
-      .swipe-bar {
-        transition-duration: 0.01ms !important;
-        animation-duration: 0.01ms !important;
-      }
-    }
-  </style>
+.ob{position:absolute;inset:0;z-index:9;background:radial-gradient(circle at 20% 10%,rgba(37,244,238,.28),transparent 50%),radial-gradient(circle at 80% 90%,rgba(254,44,85,.28),transparent 50%),var(--bg);display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center;overflow-y:auto}
+.ob.open{display:flex}
+.ob .logo{font-size:3.4rem}
+.pick{display:flex;gap:14px;width:100%}
+.opt{flex:1;border:2px solid var(--line);background:var(--card);border-radius:20px;padding:18px 8px;cursor:pointer;color:var(--text);font:inherit;font-weight:800;display:flex;flex-direction:column;align-items:center;gap:8px}
+.opt .av{width:84px;height:84px;font-size:2.8rem}
+.opt.sel{border-color:var(--cy);box-shadow:-4px 0 0 var(--cy),4px 0 0 var(--rd)}
+.ob input,.ob textarea{max-width:340px}
+</style>
 </head>
 <body>
-  <!-- מסך פתיחה ייעודי לטלפון -->
-  <div id="litlog-mobile-intro" role="dialog" aria-label="פתיחת LitLog במובייל">
-    <div class="mobile-intro-header">
-      <span class="mobile-badge">MOBILE</span>
-      <button type="button" class="mobile-skip-btn" id="mobile-skip-btn">כניסה לפיד</button>
+<div class="lit-intro" id="litIntro">
+  <button class="lit-intro-skip" id="skipIntroBtn">דלג</button>
+  <svg class="lit-l-svg" viewBox="0 0 140 140" aria-hidden="true">
+    <defs>
+      <linearGradient id="litLGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#25f4ee"/>
+        <stop offset="100%" stop-color="#fe2c55"/>
+      </linearGradient>
+    </defs>
+    <path class="lit-l-path" d="M 42 26 V 106 H 98"/>
+  </svg>
+  <span class="logo" style="font-size:2rem">Litlog</span>
+</div>
+
+<div class="app">
+<header>
+<span class="logo">Litlog</span>
+<div class="hr">
+<button class="live-top-btn" id="liveBtn" aria-label="לייב ומאמינים"><span class="live-dot"></span>LIVE</button>
+<button class="ib" id="pplBtn" aria-label="אנשים">👥</button>
+<button class="plus" id="newBtn" aria-label="העלאה">+</button>
+<button class="avbtn" id="meBtn" aria-label="הפרופיל שלי"></button>
+</div>
+</header>
+<div class="tabs">
+<button class="tab on" data-t="foryou">FOR YOU</button>
+<button class="tab" data-t="following">FOLLOWING</button>
+</div>
+<button class="chip" id="chip"></button>
+<div id="feed"><div class="empty" id="status">טוען...</div></div>
+
+<!-- מסך לייב: מה אני עושה + קופסת המאמינים -->
+<div class="live-modal" id="liveModal">
+  <div class="row" style="justify-content:space-between">
+    <div class="row" style="gap:6px">
+      <span class="live-dot"></span>
+      <b id="liveHeaderTitle">לייב · מה אני עושה</b>
+      <small id="liveViewersCount">(0 בקופסה)</small>
     </div>
+    <button class="x" id="closeLiveBtn">✕</button>
+  </div>
 
-    <div class="mobile-center-stage">
-      <div class="pulse-ring" id="mobile-pulse"></div>
-
-      <div class="l-box" id="mobile-l-box">
-        <svg class="l-svg" viewBox="0 0 140 140" aria-hidden="true">
-          <defs>
-            <linearGradient id="litMobileGrad" x1="10%" y1="10%" x2="95%" y2="95%">
-              <stop offset="0%" stop-color="#a890ff" />
-              <stop offset="55%" stop-color="#7c5cff" />
-              <stop offset="100%" stop-color="#00e5ff" />
-            </linearGradient>
-          </defs>
-
-          <path class="l-track" d="M 42 26 V 106 H 98" />
-          <path class="l-draw" id="mobile-l-path" d="M 42 26 V 106 H 98" />
-          <circle class="l-spark" id="mobile-l-spark" cx="113" cy="106" r="8.5" fill="#00e5ff" />
-        </svg>
+  <div class="live-stage" id="liveStage">
+    <video id="liveVideo" autoplay playsinline muted></video>
+    <div class="live-stage-overlay">
+      <div class="row" style="justify-content:space-between;flex-wrap:wrap">
+        <button class="btn s" id="liveCamBtn">מצלמה</button>
+        <button class="btn s g" id="liveScrBtn">מסך</button>
+        <button class="btn s g" id="liveStopMediaBtn">סטטוס פעילות</button>
       </div>
-
-      <div class="mobile-title" id="mobile-title">Lit<span>Log</span></div>
-      <div class="mobile-subtitle" id="mobile-subtitle">פיד מהיר • לייב • יצירה</div>
-    </div>
-
-    <div class="swipe-hint">
-      <div class="swipe-bar"></div>
-      <span>החלק למעלה או הקש כדי להיכנס</span>
+      <div class="live-doing-box">
+        <small style="color:var(--cy)">מה אני עושה עכשיו בלייב:</small>
+        <div id="liveDoingText" style="font-weight:800;margin-top:2px">בונה ומעדכן את Litlog בשידור חי</div>
+        <div class="row" style="margin-top:8px">
+          <input type="text" id="liveDoingInput" placeholder="עדכן מה אתה עושה עכשיו..." maxlength="90">
+          <button class="btn s" id="liveDoingSave">עדכן</button>
+        </div>
+      </div>
     </div>
   </div>
 
-  <!-- תצוגת אפליקציית המובייל -->
-  <div class="mobile-shell">
-    <header class="mobile-topbar">
-      <h1>LitLog</h1>
-      <span class="live-pill"><span class="live-dot"></span>LIVE</span>
-    </header>
-    <main class="mobile-feed-preview">
-      <article class="feed-card">
-        <span class="feed-card-tag">TRENDING NOW</span>
-        <div>
-          <h2 class="feed-card-title">הפיד מוכן לגלילה</h2>
-          <p class="feed-card-sub">גרסת מובייל מותאמת מגע וגובה מסך מלא.</p>
-        </div>
-      </article>
-      <article class="feed-card">
-        <span class="feed-card-tag">LIVE ROOMS</span>
-        <div>
-          <h2 class="feed-card-title">שידורים חיים פעילים</h2>
-          <p class="feed-card-sub">צ'אט בזמן אמת והצטרפות מהירה בלחיצה.</p>
-        </div>
-      </article>
-    </main>
+  <div class="believers-box">
+    <div class="row" style="justify-content:space-between">
+      <b>קופסת המאמינים בלייב</b>
+      <small id="believersStat" style="color:var(--ok);font-weight:700">0 מאמינים</small>
+    </div>
+    <div class="avatars-box" id="avatarsBox"></div>
+
+    <div class="faith-log" id="faithLog"></div>
+
+    <form class="row" id="faithForm">
+      <input type="text" id="faithInput" placeholder="כתוב בשידור חי באיזה תוכן אתה מאמין..." maxlength="140">
+      <button type="submit" class="btn s ok">מאמין</button>
+    </form>
   </div>
+</div>
 
-  <script>
-    (() => {
-      const intro = document.getElementById('litlog-mobile-intro');
-      const skipBtn = document.getElementById('mobile-skip-btn');
-      const lBox = document.getElementById('mobile-l-box');
-      const lPath = document.getElementById('mobile-l-path');
-      const lSpark = document.getElementById('mobile-l-spark');
-      const pulse = document.getElementById('mobile-pulse');
-      const title = document.getElementById('mobile-title');
-      const subtitle = document.getElementById('mobile-subtitle');
+<div class="sheet" id="cs">
+<h3><span id="ct">תגובות</span><button class="x" data-close>✕</button></h3>
+<div class="list" id="clist"></div>
+<div class="row" id="emrow" style="flex-wrap:wrap"></div>
+<div class="row"><input type="text" id="cin" placeholder="כתוב תגובה..." maxlength="200"><button class="btn s" id="csend">שלח</button></div>
+</div>
 
-      if (!intro) return;
+<div class="sheet" id="ns">
+<h3><span id="nt">פוסט חדש</span><button class="x" data-close>✕</button></h3>
+<input type="file" id="file" accept="image/*,video/*">
+<small id="nh">סרטונים עד 30 שניות</small>
+<textarea id="cap" rows="3" maxlength="300" placeholder="מה תרצה לשתף?"></textarea>
+<div class="err" id="nerr"></div>
+<button class="btn" id="pub">פרסם</button>
+</div>
 
-      let closed = false;
-      let startY = 0;
-      let currentDeltaY = 0;
-      let dragging = false;
-      const timers = [];
+<div class="sheet" id="ps">
+<h3><span>אנשים ב-Litlog</span><button class="x" data-close>✕</button></h3>
+<div class="list" id="plist"></div>
+</div>
 
-      function after(ms, fn) {
-        const id = window.setTimeout(fn, ms);
-        timers.push(id);
-        return id;
-      }
+<div class="sheet" id="us">
+<h3><span id="ut">פרופיל</span><button class="x" data-close>✕</button></h3>
+<div class="card" id="ucard"></div>
+<div id="uform"></div>
+</div>
 
-      function clearTimers() {
-        while (timers.length) window.clearTimeout(timers.pop());
-      }
+<div class="ob" id="pm">
+<span class="logo">Litlog</span>
+<h2 id="pt" style="margin:0">מי אתה?</h2>
+<div class="pick">
+<button class="opt" data-a="alien"><span class="av" style="background:linear-gradient(135deg,#25f4ee,#6b2cff)">👽</span>חייזר</button>
+<button class="opt" data-a="bird"><span class="av" style="background:linear-gradient(135deg,#fe2c55,#ffb300)">🐦</span>ציפור</button>
+</div>
+<input type="text" id="pn" placeholder="כינוי" maxlength="20">
+<textarea id="pb" rows="2" placeholder="קצת עליך (לא חובה)" maxlength="80"></textarea>
+<div class="err" id="perr"></div>
+<div class="row"><button class="btn" id="psave">בוא נתחיל</button><button class="btn g" id="pcancel" style="display:none">ביטול</button></div>
+</div>
+</div>
 
-      function vibrateLight() {
-        if (navigator.vibrate) {
-          try { navigator.vibrate(12); } catch (_) {}
+<script>
+const SUPABASE_URL = 'https://zxcpktrmxrtejxlqogoj.supabase.co';
+const SUPABASE_ANON_KEY = 'sb_publishable_ZlU1tdeuphZcLdgk1CHCfw_F5F6kjMp';
+const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+const $ = id => document.getElementById(id);
+const EMO = { alien: '👽', bird: '🐦' }, EM = ['❤️', '😂', '😮', '🔥', '👏', '🙏'], MAXV = 30;
+const STORE_KEY = 'litlog_local_state_v1';
+
+let uid = localStorage.getItem('litlog_uid');
+if (!uid) {
+  uid = 'u_' + Math.random().toString(36).slice(2, 10);
+  localStorage.setItem('litlog_uid', uid);
+}
+
+let state = loadLocalState();
+let posts = [];
+let likes = state.likes || [];
+let comments = state.comments || [];
+let believes = state.believes || [];
+let creacts = state.creacts || [];
+let follows = state.follows || [];
+let friends = state.friends || [];
+let profs = state.profs || {};
+let chans = state.chans || {};
+let liveState = state.liveState || {
+  doing: 'בונה ומעדכן את Litlog בשידור חי',
+  box: {},
+  faithMessages: [
+    { user: 'נועם', avatar: 'alien', text: 'מאמין בלייבים של Litlog ובקופסת המאמינים' }
+  ]
+};
+
+let openPost = null, editing = null, ready = false, pick = 'alien', tab = 'foryou', chan = null, lastKey = '', viewUser = null;
+let liveChannel = null, mediaStream = null;
+
+function loadLocalState() {
+  try { return JSON.parse(localStorage.getItem(STORE_KEY) || '{}'); }
+  catch { return {}; }
+}
+
+function saveLocalState() {
+  try {
+    localStorage.setItem(STORE_KEY, JSON.stringify({
+      likes, comments, believes, creacts, follows, friends, profs, chans, liveState
+    }));
+  } catch (e) { console.warn('Local state save warning:', e); }
+}
+
+function dismissIntro() {
+  const elIntro = $('litIntro');
+  if (!elIntro || elIntro.classList.contains('hide')) return;
+  elIntro.classList.add('hide');
+  setTimeout(() => { elIntro.style.display = 'none'; }, 380);
+}
+$('skipIntroBtn').onclick = dismissIntro;
+setTimeout(dismissIntro, 1450);
+
+const hue = s => { let h = 0; for (const c of String(s)) h = (h * 31 + c.charCodeAt(0)) % 360; return h; };
+function el(t, cls, txt) { const e = document.createElement(t); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
+function btn(txt, cls, fn) { const b = el('button', 'btn ' + cls, txt); b.onclick = fn; return b; }
+function avatar(id, size, customAvatar) {
+  const avType = customAvatar || (profs[id] && profs[id].avatar) || 'alien';
+  const a = el('span', 'av', EMO[avType] || '🙂');
+  a.style.cssText = 'width:' + size + 'px;height:' + size + 'px;font-size:' + (size * .55) + 'px;background:' + (avType === 'bird' ? 'linear-gradient(135deg,#fe2c55,#ffb300)' : 'linear-gradient(135deg,#25f4ee,#6b2cff)');
+  return a;
+}
+const nameOf = id => (profs[id] && profs[id].name) || (id === uid ? 'אני' : 'משתמש');
+const sheets = ['cs', 'ns', 'ps', 'us'];
+function openSheet(id) { sheets.forEach(s => { const x = $(s); if (x) x.classList.toggle('open', s === id); }); if (id !== 'cs') openPost = null; }
+document.querySelectorAll('[data-close]').forEach(b => b.onclick = () => openSheet(null));
+
+function normalizePost(row) {
+  const mediaUrl = row.video_url || row.media_url || row.mediaUrl || null;
+  const mediaType = mediaUrl
+    ? (/\.(mp4|webm|mov|ogg)(\?|$)/i.test(mediaUrl) || row.media_type === 'video' ? 'video' : 'image')
+    : null;
+  return {
+    id: String(row.id),
+    authorId: row.author_id || uid,
+    caption: row.text ?? row.caption ?? '',
+    mediaUrl,
+    mediaType,
+    likesCount: Number(row.likes ?? 0) || 0,
+    createdAt: row.created_at ? new Date(row.created_at).getTime() : Date.now()
+  };
+}
+
+async function fetchPosts() {
+  const { data, error } = await sb.from('posts').select('*').order('created_at', { ascending: false }).limit(60);
+  if (error) { console.warn('Supabase posts fetch warning:', error.message); return; }
+  posts = (data || []).map(normalizePost);
+}
+
+function ensureMyBoxEntry(beliefText) {
+  const p = profs[uid] || {};
+  const prev = liveState.box[uid] || {};
+  liveState.box[uid] = {
+    uid,
+    name: p.name || 'אני',
+    avatar: p.avatar || 'alien',
+    belief: beliefText !== undefined ? beliefText : (prev.belief || ''),
+    isBeliever: beliefText ? true : Boolean(prev.isBeliever)
+  };
+}
+
+function renderLiveUI() {
+  $('liveDoingText').textContent = liveState.doing || 'בשידור חי ב-Litlog';
+  const boxEl = $('avatarsBox');
+  const logEl = $('faithLog');
+  if (!boxEl || !logEl) return;
+
+  const entries = Object.values(liveState.box || {});
+  const believersCount = entries.filter(x => x.isBeliever).length;
+  $('liveViewersCount').textContent = `(${entries.length} בקופסה)`;
+  $('believersStat').textContent = `${believersCount} מאמינים`;
+
+  boxEl.textContent = '';
+  if (!entries.length) {
+    boxEl.appendChild(el('small', '', 'הקופסה ממתינה לצופים...'));
+  } else {
+    entries.forEach(entry => {
+      const tile = el('div', 'av-tile' + (entry.isBeliever ? ' believer' : ''));
+      tile.append(
+        avatar(entry.uid, 34, entry.avatar),
+        el('div', 'av-tile-name', entry.name || 'משתמש'),
+        el('div', 'av-tile-belief', entry.belief || (entry.isBeliever ? 'מאמין בתוכן' : 'צופה'))
+      );
+      boxEl.appendChild(tile);
+    });
+  }
+
+  logEl.textContent = '';
+  (liveState.faithMessages || []).slice(0, 20).forEach(msg => {
+    const item = el('div', 'faith-item');
+    item.append(
+      el('small', '', `${EMO[msg.avatar] || '🙂'} ${msg.user || 'משתמש'}`),
+      el('div', '', msg.text)
+    );
+    logEl.appendChild(item);
+  });
+}
+
+function setupLiveChannel() {
+  ensureMyBoxEntry();
+  renderLiveUI();
+
+  liveChannel = sb.channel('litlog-live-believers', {
+    config: { presence: { key: uid } }
+  });
+
+  liveChannel
+    .on('presence', { event: 'sync' }, () => {
+      const presenceState = liveChannel.presenceState();
+      const nextBox = {};
+      Object.entries(presenceState).forEach(([key, metas]) => {
+        const latest = metas[metas.length - 1];
+        if (latest) {
+          nextBox[key] = {
+            uid: key,
+            name: latest.name || 'משתמש',
+            avatar: latest.avatar || 'alien',
+            belief: latest.belief || '',
+            isBeliever: Boolean(latest.isBeliever)
+          };
         }
+      });
+      if (Object.keys(nextBox).length) {
+        liveState.box = nextBox;
+        saveLocalState();
+        renderLiveUI();
+      }
+    })
+    .on('broadcast', { event: 'doing' }, ({ payload }) => {
+      if (!payload || !payload.doing) return;
+      liveState.doing = payload.doing;
+      saveLocalState();
+      renderLiveUI();
+    })
+    .on('broadcast', { event: 'faith' }, ({ payload }) => {
+      if (!payload || !payload.text) return;
+      liveState.faithMessages = [payload, ...(liveState.faithMessages || [])].slice(0, 40);
+      saveLocalState();
+      renderLiveUI();
+    })
+    .subscribe(async status => {
+      if (status === 'SUBSCRIBED') {
+        const me = liveState.box[uid];
+        await liveChannel.track(me);
+      }
+    });
+}
+
+async function syncMyPresence() {
+  ensureMyBoxEntry();
+  saveLocalState();
+  renderLiveUI();
+  if (liveChannel) {
+    try { await liveChannel.track(liveState.box[uid]); } catch (_) {}
+  }
+}
+
+function stopLiveMedia() {
+  if (mediaStream) {
+    mediaStream.getTracks().forEach(t => t.stop());
+    mediaStream = null;
+  }
+  const vid = $('liveVideo');
+  vid.srcObject = null;
+  vid.classList.remove('on');
+}
+
+async function startLiveMedia(kind) {
+  stopLiveMedia();
+  try {
+    mediaStream = kind === 'screen'
+      ? await navigator.mediaDevices.getDisplayMedia({ video: true, audio: false })
+      : await navigator.mediaDevices.getUserMedia({ video: true, audio: false });
+    const vid = $('liveVideo');
+    vid.srcObject = mediaStream;
+    vid.classList.add('on');
+  } catch (err) {
+    console.warn('Live media notice:', err);
+  }
+}
+
+$('liveBtn').onclick = () => {
+  if (!ready) return;
+  openSheet(null);
+  ensureMyBoxEntry();
+  renderLiveUI();
+  $('liveModal').classList.add('open');
+  syncMyPresence();
+};
+
+$('closeLiveBtn').onclick = () => {
+  $('liveModal').classList.remove('open');
+  stopLiveMedia();
+};
+
+$('liveCamBtn').onclick = () => startLiveMedia('camera');
+$('liveScrBtn').onclick = () => startLiveMedia('screen');
+$('liveStopMediaBtn').onclick = stopLiveMedia;
+
+$('liveDoingSave').onclick = async () => {
+  const val = $('liveDoingInput').value.trim();
+  if (!val) return;
+  liveState.doing = val;
+  $('liveDoingInput').value = '';
+  saveLocalState();
+  renderLiveUI();
+  if (liveChannel) {
+    try { await liveChannel.send({ type: 'broadcast', event: 'doing', payload: { doing: val } }); } catch (_) {}
+  }
+};
+
+$('faithForm').onsubmit = async e => {
+  e.preventDefault();
+  const text = $('faithInput').value.trim();
+  if (!text) return;
+  $('faithInput').value = '';
+
+  const p = profs[uid] || {};
+  const msg = {
+    user: p.name || 'אני',
+    avatar: p.avatar || 'alien',
+    text,
+    ts: Date.now()
+  };
+
+  ensureMyBoxEntry(text);
+  liveState.faithMessages = [msg, ...(liveState.faithMessages || [])].slice(0, 40);
+  saveLocalState();
+  renderLiveUI();
+
+  if (liveChannel) {
+    try {
+      await liveChannel.track(liveState.box[uid]);
+      await liveChannel.send({ type: 'broadcast', event: 'faith', payload: msg });
+    } catch (_) {}
+  }
+};
+
+async function init() {
+  ready = true;
+  drawMe();
+  if (!profs[uid]) openProfile(true);
+  await fetchPosts();
+  refresh();
+  setupLiveChannel();
+
+  sb.channel('litlog-posts-feed')
+    .on('postgres_changes', { event: '*', schema: 'public', table: 'posts' }, async () => {
+      await fetchPosts();
+      refresh();
+    })
+    .subscribe();
+}
+
+function refresh() {
+  renderFeed();
+  updateCounts();
+  drawBadge();
+  renderLiveUI();
+  if ($('ps').classList.contains('open')) renderPeople();
+  if ($('us').classList.contains('open') && viewUser) showUser(viewUser, true);
+}
+
+function drawMe() {
+  const b = $('meBtn');
+  if (!b) return;
+  b.textContent = '';
+  b.appendChild(avatar(uid, 36));
+}
+
+const followingSet = () => new Set(follows.filter(f => f.from === uid).map(f => f.to));
+const fstate = x => {
+  const f = friends.find(f => (f.from === uid && f.to === x) || (f.from === x && f.to === uid));
+  return f ? (f.status === 'accepted' ? 'friends' : f.from === uid ? 'sent' : 'recv') : 'none';
+};
+
+function drawBadge() {
+  const n = friends.filter(f => f.to === uid && f.status === 'pending').length;
+  const b = $('pplBtn');
+  if (!b) return;
+  b.querySelector('.bdg')?.remove();
+  if (n) b.appendChild(el('span', 'bdg', n));
+}
+
+function items() {
+  if (chan) {
+    return posts.filter(p => p.authorId === chan).map(p => ({ p }))
+      .concat(believes.filter(b => b.uid === chan).map(b => ({ p: posts.find(p => p.id === b.postId), by: chan })).filter(i => i.p));
+  }
+  if (tab === 'following') {
+    const F = followingSet(), out = [], seen = new Set();
+    posts.forEach(p => { if (F.has(p.authorId)) { out.push({ p }); seen.add(p.id); } });
+    believes.filter(b => F.has(b.uid)).forEach(b => {
+      const p = posts.find(p => p.id === b.postId);
+      if (p && !seen.has(p.id)) { out.push({ p, by: b.uid }); seen.add(p.id); }
+    });
+    return out;
+  }
+  return posts.map(p => ({ p }));
+}
+
+function renderFeed() {
+  const list = items();
+  const key = tab + '|' + chan + '|' + JSON.stringify(list.map(i => [i.p.id, i.p.caption, i.p.mediaUrl, i.p.likesCount, i.by, nameOf(i.p.authorId), (profs[i.p.authorId] || {}).avatar, nameOf(i.by)])) + uid;
+  if (key === lastKey) return;
+  lastKey = key;
+
+  $('chip').style.display = chan ? 'block' : 'none';
+  if (chan) $('chip').textContent = 'ערוץ: ' + nameOf(chan) + ' ✕';
+
+  const feed = $('feed');
+  feed.textContent = '';
+
+  if (!list.length) {
+    feed.appendChild(el('div', 'empty', chan ? 'אין עדיין תכנים בערוץ הזה' : tab === 'following' ? 'עוד אין כאן כלום. עקוב אחרי ערוצים דרך כפתור 👥' : 'עדיין אין פוסטים. היה הראשון להעלות!'));
+    return;
+  }
+
+  list.forEach(({ p, by }) => {
+    const c = el('div', 'post');
+    if (p.mediaUrl) {
+      if (p.mediaType === 'video') {
+        const v = el('video');
+        v.src = p.mediaUrl;
+        v.controls = true;
+        v.muted = true;
+        v.loop = true;
+        v.playsInline = true;
+        v.onclick = () => v.paused ? v.play() : v.pause();
+        c.appendChild(v);
+      } else {
+        const i = el('img');
+        i.src = p.mediaUrl;
+        i.alt = '';
+        c.appendChild(i);
+      }
+    } else {
+      const bg = el('div', 'bg'), h = hue(p.id);
+      bg.style.background = 'linear-gradient(135deg,hsl(' + h + ',75%,42%),hsl(' + ((h + 70) % 360) + ',75%,35%))';
+      c.appendChild(bg);
+      c.appendChild(el('div', 'txt', p.caption || ''));
+    }
+
+    const info = el('div', 'info');
+    if (by) info.appendChild(el('div', 'by', '🙏 ' + nameOf(by) + ' מאמין בתוכן הזה'));
+    const w = el('div', 'who');
+    w.append(avatar(p.authorId, 30), el('span', '', nameOf(p.authorId) + (chans[p.authorId] ? ' 📺' : '')));
+    w.onclick = () => showUser(p.authorId);
+    info.appendChild(w);
+    if (p.mediaUrl && p.caption) info.appendChild(el('span', '', p.caption));
+    c.appendChild(info);
+
+    const a = el('div', 'acts');
+    const mk = (ic, attr, fn, nk, initVal) => {
+      const b = el('button', 'act', ic);
+      b.dataset[attr] = p.id;
+      b.onclick = fn;
+      const n = el('div', 'n', String(initVal ?? 0));
+      n.dataset[nk] = p.id;
+      a.append(b, n);
+    };
+    mk('♥', 'like', () => toggleLike(p), 'ln', p.likesCount);
+    mk('💬', 'cm', () => showComments(p.id), 'cn', comments.filter(cm => cm.postId === p.id).length);
+    mk('🙏', 'bel', () => toggleBelieves(p.id), 'bn', believes.filter(bl => bl.postId === p.id).length);
+
+    if (p.authorId === uid) {
+      const e = el('button', 'act', '✏️');
+      e.onclick = () => editPost(p);
+      const d = el('button', 'act', '🗑');
+      d.onclick = () => deletePost(p.id);
+      a.append(e, d);
+    }
+    c.appendChild(a);
+    feed.appendChild(c);
+  });
+  observe();
+}
+
+function updateCounts() {
+  const q = (s, f) => document.querySelectorAll(s).forEach(f);
+  q('[data-ln]', n => {
+    const p = posts.find(x => x.id === n.dataset.ln);
+    const localCount = likes.filter(l => l.postId === n.dataset.ln).length;
+    n.textContent = Math.max(p ? p.likesCount : 0, localCount);
+  });
+  q('[data-cn]', n => n.textContent = comments.filter(c => c.postId === n.dataset.cn).length);
+  q('[data-bn]', n => n.textContent = believes.filter(b => b.postId === n.dataset.bn).length);
+  q('[data-like]', b => b.classList.toggle('on', likes.some(l => l.postId === b.dataset.like && l.uid === uid)));
+  q('[data-bel]', b => b.classList.toggle('on', believes.some(l => l.postId === b.dataset.bel && l.uid === uid)));
+}
+
+let io;
+function observe() {
+  if (io) io.disconnect();
+  io = new IntersectionObserver(es => es.forEach(e => {
+    const v = e.target.querySelector('video');
+    if (!v) return;
+    if (e.isIntersecting) v.play().catch(() => {});
+    else v.pause();
+  }), { root: $('feed'), threshold: .6 });
+  document.querySelectorAll('.post').forEach(p => io.observe(p));
+}
+
+async function toggleLike(post) {
+  const pid = post.id;
+  const idx = likes.findIndex(l => l.postId === pid && l.uid === uid);
+  const already = idx >= 0;
+  if (already) likes.splice(idx, 1);
+  else likes.push({ postId: pid, uid, createdAt: Date.now() });
+
+  const nextLikes = Math.max(0, (post.likesCount || 0) + (already ? -1 : 1));
+  post.likesCount = nextLikes;
+  saveLocalState();
+  updateCounts();
+
+  const { error } = await sb.from('posts').update({ likes: nextLikes }).eq('id', pid);
+  if (error) console.warn('Supabase like update warning:', error.message);
+}
+
+function toggleBelieves(pid) {
+  const idx = believes.findIndex(b => b.postId === pid && b.uid === uid);
+  if (idx >= 0) believes.splice(idx, 1);
+  else believes.push({ postId: pid, uid, createdAt: Date.now() });
+  saveLocalState();
+  updateCounts();
+}
+
+async function deletePost(pid) {
+  posts = posts.filter(p => p.id !== pid);
+  lastKey = '';
+  renderFeed();
+  const { error } = await sb.from('posts').delete().eq('id', pid);
+  if (error) console.warn('Supabase delete warning:', error.message);
+}
+
+document.querySelectorAll('.tab').forEach(t => t.onclick = () => {
+  tab = t.dataset.t;
+  chan = null;
+  document.querySelectorAll('.tab').forEach(x => x.classList.toggle('on', x === t));
+  renderFeed();
+});
+$('chip').onclick = () => { chan = null; renderFeed(); };
+
+function showComments(pid) { openPost = pid; openSheet('cs'); openPost = pid; renderComments(); }
+function renderComments() {
+  if (!openPost) return;
+  const box = $('clist'); box.textContent = '';
+  const bl = new Set(believes.filter(b => b.postId === openPost).map(b => b.uid));
+  $('ct').textContent = 'תגובות · 🙏 ' + bl.size + ' מאמינים';
+  const list = comments.filter(c => c.postId === openPost);
+  if (!list.length) box.appendChild(el('div', 'empty', 'אין תגובות עדיין'));
+  list.forEach(c => {
+    const d = el('div', 'c'); d.appendChild(avatar(c.authorId, 32));
+    const b = el('div', 'grow'), h = el('small', '', nameOf(c.authorId));
+    if (bl.has(c.authorId)) h.appendChild(el('span', 'tag', '🙏 מאמין'));
+    b.append(h, el('div', '', c.text));
+    const rx = el('div', 'rx');
+    EM.forEach(e => {
+      const all = creacts.filter(r => r.cid === c.id && r.emoji === e), mine = all.some(r => r.uid === uid);
+      const rb = el('button', 'rb' + (mine ? ' on' : ''), e + (all.length ? ' ' + all.length : ''));
+      rb.onclick = () => {
+        const i = creacts.findIndex(r => r.cid === c.id && r.uid === uid && r.emoji === e);
+        if (i >= 0) creacts.splice(i, 1);
+        else creacts.push({ cid: c.id, uid, emoji: e });
+        saveLocalState();
+        renderComments();
+      };
+      rx.appendChild(rb);
+    });
+    b.appendChild(rx); d.appendChild(b); box.appendChild(d);
+  });
+}
+$('emrow').append(...EM.map(e => { const b = el('button', 'rb', e); b.onclick = () => { $('cin').value += e; $('cin').focus(); }; return b; }));
+$('csend').onclick = () => {
+  const t = $('cin').value.trim(); if (!t || !openPost) return;
+  $('cin').value = '';
+  comments.push({ id: 'c_' + Date.now(), postId: openPost, authorId: uid, text: t, createdAt: Date.now() });
+  saveLocalState();
+  updateCounts();
+  renderComments();
+};
+
+function openNew() {
+  editing = null;
+  $('nt').textContent = 'פוסט חדש';
+  $('file').style.display = '';
+  $('nh').style.display = '';
+  $('cap').value = '';
+  $('file').value = '';
+  $('pub').textContent = 'פרסם';
+  $('nerr').textContent = '';
+  openSheet('ns');
+}
+function editPost(p) {
+  editing = p.id;
+  $('nt').textContent = 'עריכת פוסט';
+  $('file').style.display = 'none';
+  $('nh').style.display = 'none';
+  $('cap').value = p.caption || '';
+  $('pub').textContent = 'שמור שינויים';
+  $('nerr').textContent = '';
+  openSheet('ns');
+}
+$('newBtn').onclick = () => { if (ready) openNew(); };
+
+function vidDur(f) {
+  return new Promise(r => {
+    const v = document.createElement('video');
+    v.preload = 'metadata';
+    v.onloadedmetadata = () => { URL.revokeObjectURL(v.src); r(v.duration); };
+    v.onerror = () => r(0);
+    v.src = URL.createObjectURL(f);
+  });
+}
+async function checkFile() {
+  const f = $('file').files[0];
+  $('nerr').textContent = '';
+  if (f && f.type.startsWith('video')) {
+    const d = await vidDur(f);
+    if (d > MAXV + .5) {
+      $('nerr').textContent = 'הסרטון ארוך מדי (' + Math.round(d) + ' שניות). המקסימום הוא ' + MAXV + ' שניות.';
+      $('file').value = '';
+      return false;
+    }
+  }
+  return true;
+}
+$('file').onchange = checkFile;
+
+async function uploadMediaToSupabase(file) {
+  const ext = (file.name.split('.').pop() || 'mp4').toLowerCase();
+  const filePath = `${uid}/${Date.now()}_${Math.random().toString(36).slice(2, 8)}.${ext}`;
+  const { error } = await sb.storage
+    .from('videos')
+    .upload(filePath, file, {
+      contentType: file.type || 'video/mp4',
+      upsert: false
+    });
+
+  if (error) throw new Error('שגיאה בהעלאת הקובץ ל-Storage: ' + error.message);
+  const { data } = sb.storage.from('videos').getPublicUrl(filePath);
+  return data.publicUrl;
+}
+
+$('pub').onclick = async () => {
+  const cap = $('cap').value.trim(), err = $('nerr');
+  err.textContent = '';
+  $('pub').disabled = true;
+
+  try {
+    if (editing) {
+      const { error } = await sb.from('posts').update({ text: cap }).eq('id', editing);
+      if (error) throw new Error('שגיאה בעדכון הפוסט: ' + error.message);
+    } else {
+      if (!(await checkFile())) { $('pub').disabled = false; return; }
+      const f = $('file').files[0];
+      if (!f && !cap) { err.textContent = 'הוסף קובץ או טקסט'; $('pub').disabled = false; return; }
+
+      let mediaUrl = null;
+      if (f) {
+        mediaUrl = await uploadMediaToSupabase(f);
       }
 
-      function closeIntro() {
-        if (closed) return;
-        closed = true;
-        clearTimers();
-        intro.classList.remove('is-dragging');
-        intro.style.transform = '';
-        intro.style.opacity = '';
-        intro.classList.add('is-dismissed');
-        window.setTimeout(() => {
-          intro.classList.add('is-gone');
-        }, 420);
+      const payload = {
+        text: cap,
+        video_url: mediaUrl,
+        likes: 0
+      };
+
+      const { data, error } = await sb.from('posts').insert([payload]).select().single();
+      if (error) throw new Error('שגיאה בשמירת הפוסט: ' + error.message);
+      if (data) {
+        posts = [normalizePost(data), ...posts.filter(x => x.id !== String(data.id))];
       }
+    }
 
-      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        intro.classList.add('is-gone');
-        return;
+    lastKey = '';
+    await fetchPosts();
+    refresh();
+    openSheet(null);
+  } catch (e) {
+    err.textContent = (e && e.message) || 'הפעולה נכשלה';
+  }
+  $('pub').disabled = false;
+};
+
+function friendBtn(x) {
+  const s = fstate(x), f = friends.find(f => (f.from === uid && f.to === x) || (f.from === x && f.to === uid));
+  const save = () => saveLocalState();
+  if (s === 'none') return btn('➕ חבר', 's', () => { friends.push({ id: uid + '_' + x, from: uid, to: x, status: 'pending' }); save(); refresh(); });
+  if (s === 'sent') { const b = btn('נשלחה בקשה', 's g', () => {}); b.disabled = true; return b; }
+  if (s === 'recv') return btn('אשר חברות', 's', () => { f.status = 'accepted'; save(); refresh(); });
+  return btn('חברים ✓', 's g', () => { friends = friends.filter(item => item !== f); save(); refresh(); });
+}
+
+function followBtn(x) {
+  const on = followingSet().has(x);
+  return btn(on ? 'עוקב ✓' : 'עקוב', 's' + (on ? ' g' : ''), () => {
+    if (on) follows = follows.filter(item => !(item.from === uid && item.to === x));
+    else follows.push({ from: uid, to: x });
+    saveLocalState();
+    refresh();
+  });
+}
+
+function renderPeople() {
+  const box = $('plist'); box.textContent = '';
+  const reqs = friends.filter(f => f.to === uid && f.status === 'pending');
+  if (reqs.length) {
+    box.appendChild(el('b', '', 'בקשות חברות'));
+    reqs.forEach(r => {
+      const u = el('div', 'u');
+      u.append(
+        avatar(r.from, 36),
+        el('span', 'grow', nameOf(r.from)),
+        btn('אשר', 's', () => { r.status = 'accepted'; saveLocalState(); refresh(); }),
+        btn('דחה', 's g', () => { friends = friends.filter(x => x !== r); saveLocalState(); refresh(); })
+      );
+      box.appendChild(u);
+    });
+  }
+  box.appendChild(el('b', '', 'כל המשתמשים'));
+  const ids = Object.keys(profs).filter(i => i !== uid);
+  if (!ids.length) box.appendChild(el('div', 'empty', 'אין עוד משתמשים. שתף את הדף כדי שחברים יצטרפו.'));
+  ids.forEach(i => {
+    const u = el('div', 'u'), n = el('span', 'grow', nameOf(i) + (chans[i] ? ' 📺' : ''));
+    n.style.cursor = 'pointer'; n.onclick = () => showUser(i);
+    u.append(avatar(i, 36), n);
+    if (chans[i]) u.appendChild(followBtn(i));
+    u.appendChild(friendBtn(i));
+    box.appendChild(u);
+  });
+}
+$('pplBtn').onclick = () => { if (ready) { renderPeople(); openSheet('ps'); } };
+
+function showUser(x, silent) {
+  viewUser = x;
+  const p = profs[x] || {}, ch = chans[x], card = $('ucard'), form = $('uform');
+  card.textContent = ''; form.textContent = '';
+  $('ut').textContent = x === uid ? 'הפרופיל שלי' : 'פרופיל';
+  card.append(avatar(x, 72), el('b', '', nameOf(x)));
+  if (p.bio) card.appendChild(el('small', '', p.bio));
+  if (ch) {
+    card.appendChild(el('div', '', '📺 ' + ch.name));
+    if (ch.desc) card.appendChild(el('small', '', ch.desc));
+    card.appendChild(el('small', '', follows.filter(f => f.to === x).length + ' עוקבים'));
+    card.appendChild(btn('צפה בערוץ', 's', () => {
+      chan = x; tab = 'foryou';
+      document.querySelectorAll('.tab').forEach(t => t.classList.remove('on'));
+      openSheet(null); lastKey = ''; renderFeed();
+    }));
+  }
+  if (x === uid) {
+    card.appendChild(btn('ערוך פרופיל', 's g', () => openProfile(false)));
+    const n = el('input'), d = el('input');
+    n.type = d.type = 'text'; n.placeholder = 'שם הערוץ'; d.placeholder = 'על מה הערוץ?';
+    n.maxLength = 30; d.maxLength = 80; n.value = ch ? ch.name : ''; d.value = ch ? (ch.desc || '') : '';
+    form.append(el('b', '', ch ? 'עריכת הערוץ' : 'פתיחת ערוץ'), n, d, btn(ch ? 'שמור ערוץ' : 'פתח ערוץ', '', () => {
+      if (n.value.trim()) {
+        chans[uid] = { name: n.value.trim(), desc: d.value.trim() };
+        saveLocalState();
+        refresh();
       }
+    }));
+    form.style.cssText = 'display:flex;flex-direction:column;gap:8px';
+  } else {
+    const r = el('div', 'row');
+    if (ch) r.appendChild(followBtn(x));
+    r.appendChild(friendBtn(x));
+    card.appendChild(r);
+  }
+  if (!silent) openSheet('us');
+}
+$('meBtn').onclick = () => { if (ready) showUser(uid); };
 
-      // החלקה למעלה עם האצבע לסגירה מיידית של הפתיחה
-      intro.addEventListener('touchstart', (e) => {
-        if (closed || !e.touches.length) return;
-        startY = e.touches[0].clientY;
-        currentDeltaY = 0;
-        dragging = true;
-        intro.classList.add('is-dragging');
-      }, { passive: true });
+function setPick(a) { pick = a; document.querySelectorAll('.opt').forEach(o => o.classList.toggle('sel', o.dataset.a === a)); }
+document.querySelectorAll('.opt').forEach(o => o.onclick = () => setPick(o.dataset.a));
+function openProfile(first) {
+  const p = profs[uid] || {};
+  setPick(p.avatar || 'alien');
+  $('pn').value = p.name || '';
+  $('pb').value = p.bio || '';
+  $('perr').textContent = '';
+  $('pt').textContent = first ? 'מי אתה?' : 'עריכת פרופיל';
+  $('psave').textContent = first ? 'בוא נתחיל' : 'שמור';
+  $('pcancel').style.display = first ? 'none' : '';
+  $('pm').classList.add('open');
+}
+$('pcancel').onclick = () => $('pm').classList.remove('open');
+$('psave').onclick = () => {
+  const n = $('pn').value.trim();
+  if (!n) { $('perr').textContent = 'בחר כינוי'; return; }
+  profs[uid] = { name: n, bio: $('pb').value.trim(), avatar: pick };
+  saveLocalState();
+  $('pm').classList.remove('open');
+  drawMe();
+  lastKey = '';
+  refresh();
+  syncMyPresence();
+};
 
-      intro.addEventListener('touchmove', (e) => {
-        if (!dragging || closed || !e.touches.length) return;
-        const deltaY = e.touches[0].clientY - startY;
-        if (deltaY < 0) {
-          currentDeltaY = deltaY;
-          const progress = Math.min(1, Math.abs(deltaY) / 180);
-          intro.style.transform = `translate3d(0, ${deltaY * 0.65}px, 0)`;
-          intro.style.opacity = String(1 - progress * 0.55);
-        }
-      }, { passive: true });
-
-      intro.addEventListener('touchend', () => {
-        if (!dragging || closed) return;
-        dragging = false;
-        intro.classList.remove('is-dragging');
-        if (Math.abs(currentDeltaY) > 75) {
-          vibrateLight();
-          closeIntro();
-        } else {
-          intro.style.transform = '';
-          intro.style.opacity = '';
-        }
-      });
-
-      // לחיצה על המסך או כפתור כניסה
-      intro.addEventListener('click', (e) => {
-        if (e.target.closest('.mobile-skip-btn')) {
-          vibrateLight();
-          closeIntro();
-        }
-      });
-
-      intro.addEventListener('dblclick', () => {
-        vibrateLight();
-        closeIntro();
-      });
-
-      // רצף האנימציה למובייל
-      requestAnimationFrame(() => {
-        requestAnimationFrame(() => {
-          lBox?.classList.add('is-ready');
-          lPath?.classList.add('is-drawn');
-        });
-      });
-
-      after(480, () => {
-        lSpark?.classList.add('is-pop');
-        pulse?.classList.add('is-pulsing');
-        vibrateLight();
-      });
-
-      after(640, () => {
-        title?.classList.add('is-shown');
-        subtitle?.classList.add('is-shown');
-      });
-
-      after(1550, closeIntro);
-      after(2500, closeIntro);
-    })();
-  </script>
+init();
+</script>
 </body>
 </html>
