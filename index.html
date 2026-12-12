@@ -470,6 +470,212 @@ input[type=text],input[type=datetime-local],select,textarea,input[type=file]{
   border-radius:14px;padding:10px;display:flex;flex-direction:column;gap:8px;text-align:start;
 }
 .ob input,.ob textarea{max-width:360px}
+
+.live-chat-box{
+  background:rgba(8,8,16,.92);
+  border:1px solid rgba(37,244,238,.35);
+  border-radius:14px;
+  padding:10px;
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+}
+.live-chat-head{
+  display:flex;align-items:center;justify-content:space-between;gap:6px;
+  font-size:.82rem;font-weight:800;color:var(--cy);
+}
+.live-pinned{
+  background:linear-gradient(90deg,rgba(255,184,0,.18),rgba(138,79,255,.18));
+  border:1px solid rgba(255,184,0,.5);
+  border-radius:10px;
+  padding:6px 10px;
+  font-size:.8rem;
+  display:flex;align-items:center;justify-content:space-between;gap:6px;
+}
+.live-chat-msgs{
+  max-height:190px;
+  overflow-y:auto;
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+  padding-inline-end:2px;
+}
+.lc-msg{
+  background:rgba(255,255,255,.05);
+  border:1px solid rgba(255,255,255,.08);
+  border-radius:10px;
+  padding:6px 9px;
+  font-size:.84rem;
+  display:flex;
+  flex-direction:column;
+  gap:3px;
+}
+.lc-msg.sys{
+  background:rgba(37,244,238,.08);
+  border-color:rgba(37,244,238,.25);
+  color:var(--cy);
+  font-size:.78rem;
+  text-align:center;
+}
+.lc-msg.host{
+  border-color:rgba(254,44,85,.45);
+  background:rgba(254,44,85,.09);
+}
+.lc-top{
+  display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:.75rem;color:var(--muted);
+}
+.lc-badges{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+.lc-host-tag{
+  background:var(--rd);color:#fff;border-radius:6px;padding:1px 5px;font-size:.66rem;font-weight:900;
+}
+.lc-actions{display:flex;gap:4px;align-items:center}
+.lc-mini-btn{
+  background:none;border:0;color:var(--muted);cursor:pointer;font-size:.78rem;padding:1px 4px;
+}
+.lc-mini-btn:hover{color:#fff}
+.live-quick-rx{
+  display:flex;gap:6px;align-items:center;justify-content:space-between;flex-wrap:wrap;
+}
+.live-rx-btn{
+  border:1px solid var(--line);background:var(--card2);color:#fff;
+  border-radius:999px;padding:4px 10px;font-size:.9rem;cursor:pointer;
+  transition:transform .12s ease;
+}
+.live-rx-btn:active{transform:scale(1.25)}
+.live-burst-bar{
+  min-height:22px;font-size:1.1rem;display:flex;gap:6px;align-items:center;overflow:hidden;
+}
+
+
+.sub-list{
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  padding:12px;
+}
+.sub-card{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  background:linear-gradient(145deg,var(--card),rgba(25,25,44,.9));
+  border:1px solid var(--line);
+  border-radius:16px;
+  padding:12px 14px;
+  transition:transform .14s ease,border-color .2s ease,box-shadow .2s ease;
+}
+.sub-card:hover{
+  transform:translateY(-1px);
+  border-color:rgba(37,244,238,.45);
+  box-shadow:0 8px 24px rgba(0,0,0,.45);
+}
+.sub-main{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  flex:1;
+  min-width:0;
+  cursor:pointer;
+}
+.sub-meta{
+  display:flex;
+  flex-direction:column;
+  gap:3px;
+  min-width:0;
+}
+.sub-name{
+  font-weight:900;
+  font-size:.98rem;
+  color:#fff;
+  display:flex;
+  align-items:center;
+  gap:5px;
+}
+.sub-stats{
+  font-size:.76rem;
+  color:var(--cy);
+  font-weight:700;
+}
+.sub-bio{
+  font-size:.8rem;
+  color:var(--muted);
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  max-width:340px;
+}
+.sub-right{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  flex-shrink:0;
+}
+
+
+.live-hud-bar{
+  display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;
+  background:rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.12);
+  border-radius:12px;padding:6px 10px;font-size:.78rem;
+}
+.live-timer-pill{
+  background:rgba(254,44,85,.22);border:1px solid rgba(254,44,85,.6);
+  color:#fff;font-weight:900;padding:2px 8px;border-radius:999px;font-variant-numeric:tabular-nums;
+}
+.live-tabs{
+  display:flex;gap:6px;overflow-x:auto;padding-bottom:2px;
+}
+.live-subtab{
+  border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--muted);
+  border-radius:999px;padding:4px 10px;font-size:.76rem;font-weight:800;cursor:pointer;white-space:nowrap;
+}
+.live-subtab.on{
+  background:linear-gradient(90deg,var(--cy),var(--pu));color:#06060b;border-color:transparent;
+}
+.live-panel-card{
+  background:rgba(10,10,20,.88);border:1px solid rgba(138,79,255,.4);
+  border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:8px;
+}
+.poll-opt-btn{
+  position:relative;overflow:hidden;width:100%;text-align:start;
+  border:1px solid var(--line);background:rgba(255,255,255,.05);color:#fff;
+  border-radius:10px;padding:8px 10px;cursor:pointer;font:inherit;font-size:.83rem;font-weight:700;
+  display:flex;justify-content:space-between;align-items:center;
+}
+.poll-opt-btn.voted{border-color:var(--cy)}
+.poll-bar-fill{
+  position:absolute;inset-block:0;inset-inline-start:0;
+  background:linear-gradient(90deg,rgba(37,244,238,.28),rgba(138,79,255,.28));
+  pointer-events:none;transition:width .3s ease;
+}
+.gift-grid{
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;
+}
+.gift-btn{
+  border:1px solid rgba(255,184,0,.35);background:linear-gradient(145deg,rgba(255,184,0,.12),rgba(254,44,85,.12));
+  color:#fff;border-radius:12px;padding:7px 4px;cursor:pointer;
+  display:flex;flex-direction:column;align-items:center;gap:2px;font-size:.74rem;font-weight:800;
+  transition:transform .14s ease,border-color .2s;
+}
+.gift-btn:hover{transform:translateY(-2px);border-color:var(--gold)}
+.gift-banner-alert{
+  background:linear-gradient(90deg,rgba(255,184,0,.25),rgba(254,44,85,.28),rgba(37,244,238,.22));
+  border:1px solid var(--gold);border-radius:12px;padding:7px 10px;
+  font-size:.82rem;font-weight:900;color:#fff;text-align:center;
+  animation:fadeUp .3s ease;
+}
+.qa-item{
+  background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:10px;
+  padding:7px 9px;display:flex;flex-direction:column;gap:4px;font-size:.82rem;
+}
+.qa-item.featured{
+  border-color:var(--gold);background:rgba(255,184,0,.12);
+}
+.stage-guest-pill{
+  display:inline-flex;align-items:center;gap:4px;
+  background:linear-gradient(90deg,rgba(254,44,85,.28),rgba(138,79,255,.28));
+  border:1px solid var(--rd);color:#fff;border-radius:999px;padding:3px 9px;font-size:.75rem;font-weight:800;
+}
+
 </style>
 </head>
 <body class="mode-mobile">
@@ -556,7 +762,10 @@ input[type=text],input[type=datetime-local],select,textarea,input[type=file]{
 <div class="sheet" id="ls">
 <h3><span>שידור לייב ב-Litlog</span><button class="x" data-close>✕</button></h3>
 <div class="live-stage" id="liveStage">
-<span class="live-badge">🔴 LIVE STUDIO</span>
+<div class="row" style="justify-content:space-between">
+  <span class="live-badge">🔴 LIVE STUDIO</span>
+  <span class="live-timer-pill" id="liveTimerPill" style="display:none">⏱ 00:00</span>
+</div>
 <b id="liveTitle">פתח שידור לייב חדש או הצטרף לשידור פעיל</b>
 <small id="liveSub" style="color:#d6d6f0">תן כותרת, קבע זמן, שתף מסך/מצלמה והכנס משתמשים ללייב</small>
 <video id="liveCam" playsinline autoplay muted style="display:none;width:100%;max-height:220px;border-radius:12px;background:#000;object-fit:contain"></video>
@@ -571,6 +780,7 @@ input[type=text],input[type=datetime-local],select,textarea,input[type=file]{
       <option value="room">🎙️ חדר לייב בלבד</option>
     </select>
   </div>
+  <input type="text" id="liveGoalInput" placeholder="🎯 יעד לייב (לא חובה, למשל: 50 לייקים / 10 מתנות)" maxlength="60">
 </div>
 
 <div class="row">
@@ -580,14 +790,100 @@ input[type=text],input[type=datetime-local],select,textarea,input[type=file]{
 </div>
 
 <div id="liveActiveControls" style="display:none;flex-direction:column;gap:8px" class="live-on-air-card">
-  <div class="row" style="justify-content:space-between">
-    <b>👥 משתתפים וצופים בלייב (<span id="liveViewersCount">1</span>)</b>
-    <span style="font-size:.76rem;color:var(--ok)">● מחובר לשידור</span>
+  <!-- Live Stats & Host Media Controls HUD -->
+  <div class="live-hud-bar">
+    <span>👥 <b id="liveViewersCount">1</b> צופים</span>
+    <span>❤️ <b id="liveLikesCounter">0</b> לייקים</span>
+    <span>🎁 <b id="liveGiftsCounter">0</b> מתנות</span>
+    <button type="button" class="btn s" id="liveTapLikeBtn" style="padding:3px 10px;font-size:.76rem">❤️ שלח לייק</button>
   </div>
+
+  <!-- Host Media & Room Controls -->
+  <div id="liveHostToolsRow" class="row" style="display:none;gap:6px">
+    <button type="button" class="btn s g" id="switchSourceBtn">🔄 החלף מסך/מצלמה</button>
+    <button type="button" class="btn s g" id="toggleMicBtn">🎙️ מיקרופון פעיל</button>
+    <button type="button" class="btn s g" id="toggleSlowModeBtn">🐢 מצב איטי: כבוי</button>
+  </div>
+
+  <!-- Live Goal Progress -->
+  <div id="liveGoalBox" style="display:none;background:rgba(37,244,238,.08);border:1px solid rgba(37,244,238,.35);border-radius:10px;padding:6px 10px;font-size:.78rem"></div>
+
+  <!-- Gift Alert Banner -->
+  <div id="liveGiftAlertBox" style="display:none" class="gift-banner-alert"></div>
+
+  <!-- Stage Co-Hosts & Viewers -->
+  <div id="liveStageGuestsBox" style="display:none;flex-direction:column;gap:4px">
+    <small style="color:var(--gold);font-weight:800">🎤 על הבמה (מארחים שותפים):</small>
+    <div id="liveStageGuestsList" class="row" style="gap:6px"></div>
+  </div>
+
   <div id="liveParticipantsList" class="row" style="gap:6px"></div>
   <div class="row">
     <select id="inviteUserSelect"></select>
     <button class="btn s" id="inviteUserBtn">הכנס ללייב</button>
+    <button type="button" class="btn s g" id="promoteCoHostBtn" style="display:none">🎤 העלה לבמה</button>
+  </div>
+
+  <!-- Live Interactive Feature Tabs -->
+  <div class="live-tabs" id="liveFeatureTabs">
+    <button type="button" class="live-subtab on" data-ltab="chat">💬 צ'אט</button>
+    <button type="button" class="live-subtab" data-ltab="polls">📊 סקרים</button>
+    <button type="button" class="live-subtab" data-ltab="qa">❓ שאלות ותשובות</button>
+    <button type="button" class="live-subtab" data-ltab="gifts">🎁 מתנות ובוסטים</button>
+  </div>
+
+  <!-- Panel 1: Advanced Live Chat -->
+  <div id="livePanel_chat" class="live-chat-box">
+    <div class="live-chat-head">
+      <span>💬 צ'אט לייב בזמן אמת</span>
+      <div class="row" style="gap:4px">
+        <button type="button" class="btn s g" id="announceLiveBtn" style="display:none;padding:3px 8px;font-size:.72rem">📢 הכרזה</button>
+        <button type="button" class="btn s g" id="clearLiveChatBtn" style="display:none;padding:3px 8px;font-size:.72rem">נקה צ'אט</button>
+      </div>
+    </div>
+    <div id="livePinnedBox" class="live-pinned" style="display:none"></div>
+    <div id="liveBurstBar" class="live-burst-bar"></div>
+    <div id="liveChatMsgs" class="live-chat-msgs"></div>
+    <div class="live-quick-rx" id="liveQuickRxRow"></div>
+    <div id="liveReplyPreview" style="display:none;font-size:.75rem;color:var(--cy);justify-content:space-between;align-items:center;background:rgba(37,244,238,.08);padding:4px 8px;border-radius:8px"></div>
+    <div class="row">
+      <input type="text" id="liveChatInput" placeholder="כתוב הודעה בצ'אט של הלייב..." maxlength="220">
+      <button type="button" class="btn s" id="liveChatSendBtn">שלח</button>
+    </div>
+  </div>
+
+  <!-- Panel 2: Live Polls -->
+  <div id="livePanel_polls" class="live-panel-card" style="display:none">
+    <b style="font-size:.86rem;color:var(--cy)">📊 סקר חי לצופים</b>
+    <div id="livePollCreateBox" style="display:none;flex-direction:column;gap:6px">
+      <input type="text" id="pollQuestionInput" placeholder="שאלת הסקר (למשל: איזה משחק נשחק עכשיו?)" maxlength="90">
+      <div class="row">
+        <input type="text" id="pollOpt1Input" placeholder="אפשרות 1" maxlength="40">
+        <input type="text" id="pollOpt2Input" placeholder="אפשרות 2" maxlength="40">
+      </div>
+      <div class="row">
+        <input type="text" id="pollOpt3Input" placeholder="אפשרות 3 (לא חובה)" maxlength="40">
+        <button type="button" class="btn s" id="createPollBtn">פרסם סקר חי</button>
+      </div>
+    </div>
+    <div id="livePollDisplay" style="display:flex;flex-direction:column;gap:6px"></div>
+  </div>
+
+  <!-- Panel 3: Live Q&A -->
+  <div id="livePanel_qa" class="live-panel-card" style="display:none">
+    <b style="font-size:.86rem;color:var(--cy)">❓ שאלות מהקהל למארח</b>
+    <div class="row">
+      <input type="text" id="liveQaInput" placeholder="שאל שאלה את המארח..." maxlength="140">
+      <button type="button" class="btn s" id="sendLiveQaBtn">שלח שאלה</button>
+    </div>
+    <div id="liveQaList" class="list" style="max-height:190px;overflow-y:auto"></div>
+  </div>
+
+  <!-- Panel 4: Live Gifts & Super Boosts -->
+  <div id="livePanel_gifts" class="live-panel-card" style="display:none">
+    <b style="font-size:.86rem;color:var(--gold)">🎁 שלח מתנה או בוסט ללייב!</b>
+    <div class="gift-grid" id="liveGiftsGrid"></div>
+    <div id="liveTopGifters" style="font-size:.78rem;color:var(--muted)"></div>
   </div>
 </div>
 </div>
@@ -681,7 +977,7 @@ function loadLocalState() {
 function saveLocalState() {
   try {
     localStorage.setItem(STORE_KEY, JSON.stringify({
-      likes, comments, believes, creacts, follows, friends, profs, chans, liveRooms, postMeta
+      likes, comments, believes, creacts, follows, friends, profs, chans, liveRooms, postMeta, liveChats, liveExtras
     }));
   } catch (e) { console.warn('Local state save warning:', e); }
 }
@@ -807,6 +1103,41 @@ async function fetchPosts() {
 
 let realtimeChannel = null;
 let myHostedLiveRoom = null;
+let recentlyStoppedUntil = 0;
+let liveChats = state.liveChats || {}; // { [hostId]: { messages: [], pinnedId: null } }
+let liveExtras = state.liveExtras || {}; // { [hostId]: { likes: 0, giftsCount: 0, giftScores: {}, poll: null, qa: [], coHosts: [], slowMode: false } }
+let liveReplyTo = null;
+let activeLiveSubTab = 'chat';
+let liveMicMuted = false;
+let lastChatSentAt = 0;
+const LIVE_RX = ['❤️', '🔥', '😂', '👏', '🎉', '😮'];
+const LIVE_GIFTS = [
+  { id: 'fire', icon: '🔥', name: 'בוסט אש', pts: 10 },
+  { id: 'rocket', icon: '🚀', name: 'טיל שיגור', pts: 25 },
+  { id: 'diamond', icon: '💎', name: 'יהלום', pts: 50 },
+  { id: 'crown', icon: '👑', name: 'כתר VIP', pts: 100 }
+];
+
+function ensureLiveExtraBucket(hostId) {
+  const h = normId(hostId);
+  if (!liveExtras[h]) {
+    liveExtras[h] = { likes: 0, giftsCount: 0, giftScores: {}, poll: null, qa: [], coHosts: [], slowMode: false };
+  }
+  const b = liveExtras[h];
+  if (typeof b.likes !== 'number') b.likes = 0;
+  if (typeof b.giftsCount !== 'number') b.giftsCount = 0;
+  if (!b.giftScores || typeof b.giftScores !== 'object') b.giftScores = {};
+  if (!Array.isArray(b.qa)) b.qa = [];
+  if (!Array.isArray(b.coHosts)) b.coHosts = [];
+  return b;
+}
+
+function ensureLiveChatBucket(hostId) {
+  const h = normId(hostId);
+  if (!liveChats[h]) liveChats[h] = { messages: [], pinnedId: null };
+  if (!Array.isArray(liveChats[h].messages)) liveChats[h].messages = [];
+  return liveChats[h];
+}
 
 function collectPresenceLiveRooms() {
   if (!realtimeChannel || typeof realtimeChannel.presenceState !== 'function') return null;
@@ -817,6 +1148,7 @@ function collectPresenceLiveRooms() {
       (presList || []).forEach(p => {
         if (p && p.liveRoom && p.liveRoom.hostId) {
           const h = normId(p.liveRoom.hostId);
+          if (h === normId(uid) && Date.now() < recentlyStoppedUntil) return;
           map.set(h, { ...p.liveRoom, hostId: h });
         }
       });
@@ -830,27 +1162,47 @@ function collectPresenceLiveRooms() {
 
 async function syncPresenceLiveState(room) {
   myHostedLiveRoom = room ? { ...room, hostId: normId(room.hostId) } : null;
-  if (!realtimeChannel || typeof realtimeChannel.track !== 'function') return;
+  if (!realtimeChannel) return;
   try {
-    await realtimeChannel.track({
-      uid: normId(uid),
-      liveRoom: myHostedLiveRoom,
-      updatedAt: Date.now()
-    });
+    if (!myHostedLiveRoom && typeof realtimeChannel.untrack === 'function') {
+      await realtimeChannel.untrack();
+    }
+    if (typeof realtimeChannel.track === 'function') {
+      await realtimeChannel.track({
+        uid: normId(uid),
+        liveRoom: myHostedLiveRoom,
+        updatedAt: Date.now()
+      });
+    }
   } catch (e) {
     console.warn('Presence track warning:', e);
   }
 }
 
-function broadcastLiveState(action, room) {
-  saveLocalState();
-  syncPresenceLiveState(action === 'stop' ? null : (room || myHostedLiveRoom));
+function broadcastLiveState(action, room, extra) {
+  try {
+    localStorage.setItem(STORE_KEY, JSON.stringify({
+      likes, comments, believes, creacts, follows, friends, profs, chans, liveRooms, postMeta, liveChats, liveExtras
+    }));
+  } catch {}
+  if (action === 'stop') {
+    syncPresenceLiveState(null);
+  } else if (room && normId(room.hostId) === normId(uid)) {
+    syncPresenceLiveState(room);
+  }
   try {
     if (realtimeChannel) {
       realtimeChannel.send({
         type: 'broadcast',
         event: 'live_sync',
-        payload: { action: action || 'update', room: room || null, rooms: liveRooms, senderUid: normId(uid), ts: Date.now() }
+        payload: {
+          action: action || 'update',
+          room: room || null,
+          rooms: liveRooms,
+          extra: extra || null,
+          senderUid: normId(uid),
+          ts: Date.now()
+        }
       });
     }
   } catch (e) {
@@ -861,24 +1213,109 @@ function broadcastLiveState(action, room) {
 function handlePresenceSync() {
   const presRooms = collectPresenceLiveRooms();
   if (presRooms !== null) {
-    liveRooms = presRooms;
+    const myId = normId(uid);
+    const keepLocalHost = (myHostedLiveRoom && Date.now() >= recentlyStoppedUntil) ? [myHostedLiveRoom] : [];
+    const byHost = new Map();
+    [...presRooms, ...keepLocalHost].forEach(r => {
+      const h = normId(r && r.hostId);
+      if (!h) return;
+      if (h === myId && Date.now() < recentlyStoppedUntil) return;
+      byHost.set(h, r);
+    });
+    liveRooms = [...byHost.values()];
+    if (activeLiveRoomHost && !liveRooms.some(r => normId(r.hostId) === normId(activeLiveRoomHost))) {
+      activeLiveRoomHost = null;
+    }
     saveLocalState();
     refresh();
   }
 }
 
+function appendBurstEmoji(emoji, senderName) {
+  const bar = $('liveBurstBar');
+  if (!bar) return;
+  const tag = el('span', '', emoji + (senderName ? ' ' + senderName : ''));
+  tag.style.cssText = 'font-size:.85rem;background:rgba(255,255,255,.08);padding:2px 8px;border-radius:999px;animation:fadeUp .25s ease';
+  bar.appendChild(tag);
+  while (bar.children.length > 5) bar.removeChild(bar.firstChild);
+  setTimeout(() => { if (tag.parentNode) tag.remove(); }, 3500);
+}
+
 function handleIncomingLivePayload(payload) {
   if (!payload || normId(payload.senderUid) === normId(uid)) return;
+  const action = payload.action;
+
+  if (action === 'chat_msg' && payload.extra && payload.extra.hostId && payload.extra.msg) {
+    const bucket = ensureLiveChatBucket(payload.extra.hostId);
+    if (!bucket.messages.some(m => m.id === payload.extra.msg.id)) {
+      bucket.messages.push(payload.extra.msg);
+      if (bucket.messages.length > 150) bucket.messages = bucket.messages.slice(-150);
+    }
+    saveLocalState();
+    if ($('ls').classList.contains('open')) renderLiveChat();
+    return;
+  }
+
+  if (action === 'chat_pin' && payload.extra && payload.extra.hostId) {
+    const bucket = ensureLiveChatBucket(payload.extra.hostId);
+    bucket.pinnedId = payload.extra.pinnedId || null;
+    saveLocalState();
+    if ($('ls').classList.contains('open')) renderLiveChat();
+    return;
+  }
+
+  if (action === 'chat_clear' && payload.extra && payload.extra.hostId) {
+    const bucket = ensureLiveChatBucket(payload.extra.hostId);
+    bucket.messages = [];
+    bucket.pinnedId = null;
+    saveLocalState();
+    if ($('ls').classList.contains('open')) renderLiveChat();
+    return;
+  }
+
+  if (action === 'chat_rx' && payload.extra && payload.extra.hostId) {
+    if (normId(activeLiveRoomHost) === normId(payload.extra.hostId)) {
+      appendBurstEmoji(payload.extra.emoji || '❤️', payload.extra.senderName || '');
+    }
+    return;
+  }
+
+  if (action === 'chat_like_msg' && payload.extra && payload.extra.hostId && payload.extra.msgId) {
+    const bucket = ensureLiveChatBucket(payload.extra.hostId);
+    const m = bucket.messages.find(x => x.id === payload.extra.msgId);
+    if (m) {
+      m.likes = Array.isArray(payload.extra.likes) ? payload.extra.likes : (m.likes || []);
+      saveLocalState();
+      if ($('ls').classList.contains('open')) renderLiveChat();
+    }
+    return;
+  }
+
+  if (action === 'live_extra_sync' && payload.extra && payload.extra.hostId && payload.extra.bucket) {
+    const h = normId(payload.extra.hostId);
+    liveExtras[h] = payload.extra.bucket;
+    saveLocalState();
+    if (payload.extra.giftAlert && normId(activeLiveRoomHost) === h) {
+      showGiftAlert(payload.extra.giftAlert);
+    }
+    if ($('ls').classList.contains('open')) renderLiveHub();
+    return;
+  }
+
   const incomingRooms = Array.isArray(payload.rooms) ? payload.rooms : (payload.room ? [payload.room] : []);
-  if (payload.action === 'stop' && payload.room && payload.room.hostId) {
+  if (action === 'stop' && payload.room && payload.room.hostId) {
     const stoppedHost = normId(payload.room.hostId);
     liveRooms = liveRooms.filter(r => normId(r.hostId) !== stoppedHost);
+    if (normId(activeLiveRoomHost) === stoppedHost) {
+      activeLiveRoomHost = null;
+    }
   } else if (incomingRooms.length) {
     const byHost = new Map();
     [...incomingRooms, ...liveRooms].forEach(r => {
       const h = normId(r && r.hostId);
       if (!h) return;
-      if (payload.room && normId(payload.room.hostId) === h && payload.action !== 'stop') {
+      if (h === normId(uid) && Date.now() < recentlyStoppedUntil) return;
+      if (payload.room && normId(payload.room.hostId) === h && action !== 'stop') {
         byHost.set(h, payload.room);
       } else if (!byHost.has(h)) {
         byHost.set(h, r);
@@ -1082,10 +1519,78 @@ function applySoundStateToVideos(activeVideo) {
   });
 }
 
+function renderFollowingDirectory(feed) {
+  const F = [...followingSet()];
+  const head = el('div', 'live-entry-box');
+  head.style.margin = '12px 12px 0';
+  head.append(
+    el('div', 'grow', '🔔 ערוצים במעקב (' + F.length + ') — לחץ על ערוץ לצפייה בתכנים שלו'),
+    btn('כל היוצרים 👥', 's g', () => { renderPeople(); openSheet('ps'); })
+  );
+  feed.appendChild(head);
+
+  if (!F.length) {
+    const emptyBox = el('div', 'empty', 'עוד לא התחלת לעקוב אחרי ערוצים. לחץ על "+ עקוב" בפיד או ברשימת האנשים כדי לראות אותם כאן.');
+    emptyBox.appendChild(el('div', '', ''));
+    const goBtn = btn('גלה יוצרים ב-FOR YOU', 's', () => {
+      tab = 'foryou';
+      document.querySelectorAll('.tab').forEach(t => t.classList.toggle('on', t.dataset.t === 'foryou'));
+      lastKey = '';
+      renderFeed();
+    });
+    goBtn.style.marginTop = '12px';
+    emptyBox.appendChild(goBtn);
+    feed.appendChild(emptyBox);
+    return;
+  }
+
+  const listWrap = el('div', 'sub-list');
+  F.forEach(targetId => {
+    const nTarget = normId(targetId);
+    const p = profs[nTarget] || {};
+    const ch = chans[nTarget];
+    const displayName = (ch && ch.name) || nameOf(nTarget);
+    const userPostsCount = posts.filter(item => normId(item.authorId) === nTarget).length;
+    const followersCount = follows.filter(item => normId(item.to) === nTarget).length;
+    const bioText = p.bio || (ch && ch.desc) || 'יוצר תוכן ב-Litlog';
+
+    const card = el('div', 'sub-card');
+    const main = el('div', 'sub-main');
+    const av = avatar(nTarget, 52);
+    const meta = el('div', 'sub-meta');
+    const nameRow = el('div', 'sub-name', displayName + (ch ? ' 📺' : ''));
+    const statsRow = el('div', 'sub-stats', followersCount + ' עוקבים · ' + userPostsCount + ' פוסטים');
+    const bioRow = el('div', 'sub-bio', bioText);
+    meta.append(nameRow, statsRow, bioRow);
+    main.append(av, meta);
+    main.onclick = () => {
+      chan = nTarget;
+      lastKey = '';
+      renderFeed();
+    };
+
+    const right = el('div', 'sub-right');
+    const fBtn = el('button', 'follow-pill-btn on', '🔔 במעקב');
+    fBtn.type = 'button';
+    fBtn.onclick = async ev => {
+      ev.preventDefault();
+      ev.stopPropagation();
+      await toggleFollowUser(nTarget);
+    };
+    right.appendChild(fBtn);
+
+    card.append(main, right);
+    listWrap.appendChild(card);
+  });
+
+  feed.appendChild(listWrap);
+}
+
 function renderFeed() {
-  const list = items();
   const followListKey = [...followingSet()].sort().join(',');
-  const key = tab + '|' + activeCategory + '|' + normId(chan) + '|' + followListKey + '|' + JSON.stringify(list.map(i => [i.p.id, i.p.caption, i.p.category, i.p.cardType, i.p.beliefText, i.p.mediaUrl, i.p.likesCount, normId(i.p.authorId), i.by, nameOf(i.p.authorId), (profs[normId(i.p.authorId)] || {}).avatar, nameOf(i.by)])) + '|' + normId(uid) + '|' + comments.length;
+  const isFollowingDir = (tab === 'following' && !chan);
+  const list = isFollowingDir ? [] : items();
+  const key = tab + '|' + activeCategory + '|' + normId(chan) + '|' + followListKey + '|' + JSON.stringify(list.map(i => [i.p.id, i.p.caption, i.p.category, i.p.cardType, i.p.beliefText, i.p.mediaUrl, i.p.likesCount, normId(i.p.authorId), i.by, nameOf(i.p.authorId), (profs[normId(i.p.authorId)] || {}).avatar, nameOf(i.by)])) + '|' + normId(uid) + '|' + comments.length + '|' + posts.length + '|' + follows.length;
   if (key === lastKey) return;
   lastKey = key;
 
@@ -1094,6 +1599,11 @@ function renderFeed() {
 
   const feed = $('feed');
   feed.textContent = '';
+
+  if (isFollowingDir) {
+    renderFollowingDirectory(feed);
+    return;
+  }
 
   if (activeCategory === 'יצירה ולייב' && !chan) {
     const liveBox = el('div', 'live-entry-box');
@@ -1106,7 +1616,7 @@ function renderFeed() {
   }
 
   if (!list.length) {
-    feed.appendChild(el('div', 'empty', chan ? 'אין עדיין תכנים בערוץ הזה' : tab === 'following' ? 'עוד אין כאן פוסטים ממי שאתה עוקב אחריו. לחץ על "+ עקוב" בפוסטים או ב-👥!' : 'אין פוסטים בקטגוריה הזו עדיין. לחץ על + כדי להעלות!'));
+    feed.appendChild(el('div', 'empty', chan ? 'אין עדיין תכנים בערוץ הזה' : 'אין פוסטים בקטגוריה הזו עדיין. לחץ על + כדי להעלות!'));
     return;
   }
 
@@ -1219,27 +1729,6 @@ function renderFeed() {
     feed.appendChild(c);
   });
   observe();
-}
-
-async function toggleFollowUser(targetId) {
-  const nTarget = normId(targetId);
-  const nUid = normId(uid);
-  if (!nTarget || nTarget === nUid) return;
-
-  const on = followingSet().has(nTarget);
-  if (on) {
-    follows = follows.filter(item => !(normId(item.from) === nUid && normId(item.to) === nTarget));
-    lastKey = '';
-    saveLocalState();
-    refresh();
-    await sb.from('follows').delete().eq('follower_uid', nUid).eq('following_uid', nTarget).catch(() => {});
-  } else {
-    follows.push({ from: nUid, to: nTarget });
-    lastKey = '';
-    saveLocalState();
-    refresh();
-    await sb.from('follows').upsert({ follower_uid: nUid, following_uid: nTarget }, { onConflict: 'follower_uid,following_uid' }).catch(() => {});
-  }
 }
 
 function updateCounts() {
@@ -1725,16 +2214,221 @@ $('goToLiveCatBtn').onclick = () => {
   openSheet(null);
 };
 
+function pushSystemLiveChat(hostId, text) {
+  const bucket = ensureLiveChatBucket(hostId);
+  const msg = {
+    id: 'sys_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+    type: 'sys',
+    text,
+    ts: Date.now()
+  };
+  bucket.messages.push(msg);
+  saveLocalState();
+  broadcastLiveState('chat_msg', null, { hostId: normId(hostId), msg });
+}
+
+function sendLiveChatMessage() {
+  if (!activeLiveRoomHost) return;
+  const nUid = normId(uid);
+  const hostId = normId(activeLiveRoomHost);
+  const ex = ensureLiveExtraBucket(hostId);
+  if (ex.slowMode && nUid !== hostId && Date.now() - lastChatSentAt < 5000) {
+    alert('מצב איטי פעיל: ניתן לשלוח הודעה אחת כל 5 שניות');
+    return;
+  }
+  const inp = $('liveChatInput');
+  const txt = (inp.value || '').trim();
+  if (!txt) return;
+  lastChatSentAt = Date.now();
+  inp.value = '';
+  const bucket = ensureLiveChatBucket(hostId);
+  const msg = {
+    id: 'lc_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+    type: 'user',
+    authorId: nUid,
+    authorName: nameOf(nUid),
+    text: txt,
+    replyTo: liveReplyTo ? { authorName: liveReplyTo.authorName, text: liveReplyTo.text.slice(0, 45) } : null,
+    likes: [],
+    ts: Date.now()
+  };
+  liveReplyTo = null;
+  bucket.messages.push(msg);
+  if (bucket.messages.length > 150) bucket.messages = bucket.messages.slice(-150);
+  saveLocalState();
+  renderLiveChat();
+  broadcastLiveState('chat_msg', null, { hostId, msg });
+}
+
+$('liveChatSendBtn').onclick = sendLiveChatMessage;
+$('liveChatInput').onkeydown = ev => {
+  if (ev.key === 'Enter') {
+    ev.preventDefault();
+    sendLiveChatMessage();
+  }
+};
+
+$('clearLiveChatBtn').onclick = () => {
+  if (!activeLiveRoomHost) return;
+  const hostId = normId(activeLiveRoomHost);
+  if (hostId !== normId(uid)) return;
+  const bucket = ensureLiveChatBucket(hostId);
+  bucket.messages = [];
+  bucket.pinnedId = null;
+  saveLocalState();
+  renderLiveChat();
+  broadcastLiveState('chat_clear', null, { hostId });
+};
+
+function renderLiveChat() {
+  const msgsBox = $('liveChatMsgs');
+  const pinBox = $('livePinnedBox');
+  const rxRow = $('liveQuickRxRow');
+  const repBox = $('liveReplyPreview');
+  const clearBtn = $('clearLiveChatBtn');
+  if (!msgsBox || !activeLiveRoomHost) return;
+
+  const hostId = normId(activeLiveRoomHost);
+  const nUid = normId(uid);
+  const isHost = hostId === nUid;
+  const bucket = ensureLiveChatBucket(hostId);
+
+  if (clearBtn) clearBtn.style.display = isHost ? '' : 'none';
+
+  // Quick Reactions Row
+  if (rxRow && !rxRow.dataset.ready) {
+    rxRow.dataset.ready = '1';
+    LIVE_RX.forEach(em => {
+      const b = el('button', 'live-rx-btn', em);
+      b.type = 'button';
+      b.onclick = () => {
+        if (!activeLiveRoomHost) return;
+        const h = normId(activeLiveRoomHost);
+        appendBurstEmoji(em, nameOf(uid));
+        broadcastLiveState('chat_rx', null, { hostId: h, emoji: em, senderName: nameOf(uid) });
+      };
+      rxRow.appendChild(b);
+    });
+  }
+
+  // Reply Preview
+  if (repBox) {
+    if (liveReplyTo) {
+      repBox.style.display = 'flex';
+      repBox.textContent = '';
+      repBox.append(
+        el('span', '', '↩️ משיב ל-' + liveReplyTo.authorName + ': "' + liveReplyTo.text.slice(0, 32) + '"'),
+        btn('✕', 's g', () => { liveReplyTo = null; renderLiveChat(); })
+      );
+    } else {
+      repBox.style.display = 'none';
+    }
+  }
+
+  // Pinned Message
+  const pinnedMsg = bucket.pinnedId ? bucket.messages.find(m => m.id === bucket.pinnedId) : null;
+  if (pinBox) {
+    if (pinnedMsg) {
+      pinBox.style.display = 'flex';
+      pinBox.textContent = '';
+      pinBox.append(el('span', 'grow', '📌 ' + (pinnedMsg.authorName || '') + ': ' + pinnedMsg.text));
+      if (isHost) {
+        const unpin = el('button', 'lc-mini-btn', '✕');
+        unpin.title = 'בטל הצמדה';
+        unpin.onclick = () => {
+          bucket.pinnedId = null;
+          saveLocalState();
+          renderLiveChat();
+          broadcastLiveState('chat_pin', null, { hostId, pinnedId: null });
+        };
+        pinBox.appendChild(unpin);
+      }
+    } else {
+      pinBox.style.display = 'none';
+    }
+  }
+
+  // Messages List
+  msgsBox.textContent = '';
+  if (!bucket.messages.length) {
+    msgsBox.appendChild(el('small', '', 'הצ'אט פתוח! כתוב הודעה או שלח תגובה מהירה 👇'));
+  } else {
+    bucket.messages.forEach(m => {
+      if (m.type === 'sys') {
+        msgsBox.appendChild(el('div', 'lc-msg sys', m.text));
+        return;
+      }
+      const isMsgHost = normId(m.authorId) === hostId;
+      const item = el('div', 'lc-msg' + (isMsgHost ? ' host' : ''));
+      const top = el('div', 'lc-top');
+      const badges = el('div', 'lc-badges');
+      badges.appendChild(el('b', '', m.authorName || nameOf(m.authorId)));
+      if (isMsgHost) badges.appendChild(el('span', 'lc-host-tag', '👑 מארח'));
+
+      const acts = el('div', 'lc-actions');
+      const likeList = Array.isArray(m.likes) ? m.likes : [];
+      const liked = likeList.includes(nUid);
+      const likeBtn = el('button', 'lc-mini-btn', (liked ? '❤️' : '🤍') + (likeList.length ? ' ' + likeList.length : ''));
+      likeBtn.onclick = () => {
+        const idx = likeList.indexOf(nUid);
+        if (idx >= 0) likeList.splice(idx, 1);
+        else likeList.push(nUid);
+        m.likes = likeList;
+        saveLocalState();
+        renderLiveChat();
+        broadcastLiveState('chat_like_msg', null, { hostId, msgId: m.id, likes: likeList });
+      };
+      acts.appendChild(likeBtn);
+
+      const repBtn = el('button', 'lc-mini-btn', '↩️');
+      repBtn.title = 'השב להודעה';
+      repBtn.onclick = () => {
+        liveReplyTo = { authorName: m.authorName || nameOf(m.authorId), text: m.text };
+        renderLiveChat();
+        $('liveChatInput')?.focus();
+      };
+      acts.appendChild(repBtn);
+
+      if (isHost) {
+        const pinBtn = el('button', 'lc-mini-btn', bucket.pinnedId === m.id ? '📍' : '📌');
+        pinBtn.title = 'הצמד הודעה לראש הצ'אט';
+        pinBtn.onclick = () => {
+          bucket.pinnedId = bucket.pinnedId === m.id ? null : m.id;
+          saveLocalState();
+          renderLiveChat();
+          broadcastLiveState('chat_pin', null, { hostId, pinnedId: bucket.pinnedId });
+        };
+        acts.appendChild(pinBtn);
+      }
+
+      top.append(badges, acts);
+      item.appendChild(top);
+
+      if (m.replyTo) {
+        const q = el('small', '', '↩️ ' + m.replyTo.authorName + ': ' + m.replyTo.text);
+        q.style.cssText = 'border-inline-start:2px solid var(--cy);padding-inline-start:6px;display:block;font-size:.74rem';
+        item.appendChild(q);
+      }
+      item.appendChild(el('div', '', m.text));
+      msgsBox.appendChild(item);
+    });
+    msgsBox.scrollTop = msgsBox.scrollHeight;
+  }
+}
+
 $('startLiveBtn').onclick = async () => {
   const nUid = normId(uid);
+  recentlyStoppedUntil = 0;
   const topic = ($('liveTopic').value || '').trim() || ('לייב של ' + nameOf(nUid));
   const schedVal = $('liveSchedule').value || '';
   const srcType = $('liveSourceType').value || 'screen';
 
+  const goalVal = ($('liveGoalInput')?.value || '').trim();
   const newRoom = {
     hostId: nUid,
     hostName: nameOf(nUid),
     topic,
+    goal: goalVal,
     schedule: schedVal,
     srcType,
     participants: [nUid],
@@ -1745,7 +2439,9 @@ $('startLiveBtn').onclick = async () => {
     ...liveRooms.filter(r => normId(r.hostId) !== nUid)
   ];
   activeLiveRoomHost = nUid;
+  myHostedLiveRoom = newRoom;
   broadcastLiveState('start', newRoom);
+  pushSystemLiveChat(nUid, '🔴 השידור החל! ברוכים הבאים ללייב "' + topic + '"');
 
   try {
     if (srcType === 'screen' && navigator.mediaDevices && navigator.mediaDevices.getDisplayMedia) {
@@ -1753,6 +2449,11 @@ $('startLiveBtn').onclick = async () => {
       const v = $('liveCam');
       v.srcObject = liveStream;
       v.style.display = 'block';
+      liveStream.getVideoTracks().forEach(track => {
+        track.onended = () => {
+          $('stopLiveBtn')?.click();
+        };
+      });
     } else if (srcType === 'camera' && navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
       liveStream = await navigator.mediaDevices.getUserMedia({ video: true, audio: true });
       const v = $('liveCam');
@@ -1770,33 +2471,51 @@ $('startLiveBtn').onclick = async () => {
 
 $('stopLiveBtn').onclick = async () => {
   const nUid = normId(uid);
+  recentlyStoppedUntil = Date.now() + 8000;
+
   if (liveStream) {
-    liveStream.getTracks().forEach(t => t.stop());
+    try { liveStream.getTracks().forEach(t => t.stop()); } catch {}
     liveStream = null;
   }
   const v = $('liveCam');
-  v.srcObject = null;
-  v.style.display = 'none';
-  let stoppedRoom = null;
-  if (normId(activeLiveRoomHost) === nUid) {
-    stoppedRoom = liveRooms.find(r => normId(r.hostId) === nUid) || { hostId: nUid };
+  if (v) {
+    v.srcObject = null;
+    v.style.display = 'none';
+  }
+
+  const currentHost = normId(activeLiveRoomHost || nUid);
+  const isHostingThis = currentHost === nUid || liveRooms.some(r => normId(r.hostId) === nUid);
+
+  if (isHostingThis) {
+    const stoppedRoom = liveRooms.find(r => normId(r.hostId) === nUid) || myHostedLiveRoom || { hostId: nUid };
     liveRooms = liveRooms.filter(r => normId(r.hostId) !== nUid);
+    myHostedLiveRoom = null;
     activeLiveRoomHost = null;
+    liveReplyTo = null;
+    saveLocalState();
+    await syncPresenceLiveState(null);
     broadcastLiveState('stop', stoppedRoom);
-  } else if (activeLiveRoomHost) {
-    const room = liveRooms.find(r => normId(r.hostId) === normId(activeLiveRoomHost));
+  } else if (currentHost) {
+    const room = liveRooms.find(r => normId(r.hostId) === currentHost);
     if (room && Array.isArray(room.participants)) {
       room.participants = room.participants.map(normId).filter(id => id !== nUid);
+      pushSystemLiveChat(currentHost, '👋 ' + nameOf(nUid) + ' יצא מהלייב');
       activeLiveRoomHost = null;
+      liveReplyTo = null;
+      saveLocalState();
       broadcastLiveState('leave', room);
     } else {
       activeLiveRoomHost = null;
+      liveReplyTo = null;
       saveLocalState();
     }
   } else {
+    myHostedLiveRoom = null;
     activeLiveRoomHost = null;
+    liveReplyTo = null;
     saveLocalState();
   }
+
   refresh();
 };
 
@@ -1809,6 +2528,7 @@ $('inviteUserBtn').onclick = async () => {
   room.participants = (room.participants || [normId(room.hostId)]).map(normId);
   if (!room.participants.includes(targetUser)) {
     room.participants.push(targetUser);
+    pushSystemLiveChat(room.hostId, '✨ ' + nameOf(targetUser) + ' הוזמן והצטרף ללייב');
     renderLiveHub();
     broadcastLiveState('invite', room);
   }
@@ -1816,7 +2536,8 @@ $('inviteUserBtn').onclick = async () => {
 
 function renderLiveHub() {
   const nUid = normId(uid);
-  const currentRoom = liveRooms.find(r => normId(r.hostId) === normId(activeLiveRoomHost)) || liveRooms.find(r => normId(r.hostId) === nUid);
+  const currentRoom = (activeLiveRoomHost ? liveRooms.find(r => normId(r.hostId) === normId(activeLiveRoomHost)) : null)
+    || (Date.now() >= recentlyStoppedUntil ? liveRooms.find(r => normId(r.hostId) === nUid) : null);
 
   if (currentRoom) {
     activeLiveRoomHost = normId(currentRoom.hostId);
@@ -1830,8 +2551,48 @@ function renderLiveHub() {
     $('stopLiveBtn').textContent = isHost ? 'סיים לייב' : 'צא מהלייב';
     $('liveActiveControls').style.display = 'flex';
 
+    const ex = ensureLiveExtraBucket(currentRoom.hostId);
     const parts = (currentRoom.participants || [normId(currentRoom.hostId)]).map(normId);
     $('liveViewersCount').textContent = String(parts.length);
+    $('liveLikesCounter').textContent = String(ex.likes || 0);
+    $('liveGiftsCounter').textContent = String(ex.giftsCount || 0);
+
+    $('liveHostToolsRow').style.display = isHost ? 'flex' : 'none';
+    $('announceLiveBtn').style.display = isHost ? '' : 'none';
+    $('promoteCoHostBtn').style.display = isHost ? '' : 'none';
+    $('toggleSlowModeBtn').textContent = ex.slowMode ? '🐢 מצב איטי: פעיל' : '🐢 מצב איטי: כבוי';
+
+    const goalBox = $('liveGoalBox');
+    if (currentRoom.goal) {
+      goalBox.style.display = 'block';
+      goalBox.textContent = '🎯 יעד השידור: ' + currentRoom.goal + ' · התקדמות נוכחית: ❤️ ' + (ex.likes || 0) + ' | 🎁 ' + (ex.giftsCount || 0);
+    } else {
+      goalBox.style.display = 'none';
+    }
+
+    const stageBox = $('liveStageGuestsBox');
+    const stageList = $('liveStageGuestsList');
+    if (ex.coHosts && ex.coHosts.length) {
+      stageBox.style.display = 'flex';
+      stageList.textContent = '';
+      ex.coHosts.forEach(cid => {
+        const sp = el('span', 'stage-guest-pill', '🎤 ' + nameOf(cid));
+        if (isHost) {
+          const rem = el('button', 'lc-mini-btn', '✕');
+          rem.style.color = '#fff';
+          rem.onclick = () => {
+            ex.coHosts = ex.coHosts.filter(x => x !== cid);
+            renderLiveHub();
+            syncLiveExtra(currentRoom.hostId);
+          };
+          sp.appendChild(rem);
+        }
+        stageList.appendChild(sp);
+      });
+    } else {
+      stageBox.style.display = 'none';
+    }
+
     const pList = $('liveParticipantsList');
     pList.textContent = '';
     parts.forEach(pid => {
@@ -1841,21 +2602,27 @@ function renderLiveHub() {
 
     const invSel = $('inviteUserSelect');
     invSel.textContent = '';
-    const candidates = knownUserIds().filter(id => !parts.includes(normId(id)));
+    const candidates = knownUserIds().filter(id => normId(id) !== normId(currentRoom.hostId));
     if (!candidates.length) {
       const op = el('option', '', 'אין משתמשים נוספים להוספה');
       op.value = '';
       invSel.appendChild(op);
       $('inviteUserBtn').disabled = true;
+      $('promoteCoHostBtn').disabled = true;
     } else {
       $('inviteUserBtn').disabled = false;
+      $('promoteCoHostBtn').disabled = false;
       candidates.forEach(cid => {
         const op = el('option', '', nameOf(cid));
         op.value = normId(cid);
         invSel.appendChild(op);
       });
     }
+
+    renderLiveChat();
+    renderLiveInteractivePanels();
   } else {
+    activeLiveRoomHost = null;
     $('liveTitle').textContent = 'פתח שידור לייב חדש או הצטרף לשידור פעיל';
     $('liveSub').textContent = 'תן כותרת, קבע זמן, שתף מסך/מצלמה והכנס משתמשים ללייב';
     $('liveSetupBox').style.display = 'flex';
@@ -1882,6 +2649,7 @@ function renderLiveHub() {
           r.participants = (r.participants || [rHost]).map(normId);
           if (!r.participants.includes(nUid)) {
             r.participants.push(nUid);
+            pushSystemLiveChat(rHost, '👋 ' + nameOf(nUid) + ' הצטרף ללייב');
           }
           activeLiveRoomHost = rHost;
           renderLiveHub();
@@ -1890,6 +2658,320 @@ function renderLiveHub() {
       );
       roomsBox.appendChild(row);
     });
+  }
+}
+
+
+setInterval(() => {
+  const pill = $('liveTimerPill');
+  if (!pill) return;
+  if (!activeLiveRoomHost || !$('ls').classList.contains('open')) {
+    pill.style.display = 'none';
+    return;
+  }
+  const room = liveRooms.find(r => normId(r.hostId) === normId(activeLiveRoomHost));
+  if (!room || !room.startedAt) {
+    pill.style.display = 'none';
+    return;
+  }
+  const sec = Math.max(0, Math.floor((Date.now() - room.startedAt) / 1000));
+  const mm = String(Math.floor(sec / 60)).padStart(2, '0');
+  const ss = String(sec % 60).padStart(2, '0');
+  pill.style.display = 'inline-block';
+  pill.textContent = '⏱ ' + mm + ':' + ss;
+}, 1000);
+
+function showGiftAlert(text) {
+  const box = $('liveGiftAlertBox');
+  if (!box) return;
+  box.textContent = text;
+  box.style.display = 'block';
+  clearTimeout(box._t);
+  box._t = setTimeout(() => { box.style.display = 'none'; }, 4200);
+}
+
+function syncLiveExtra(hostId, giftAlert) {
+  const h = normId(hostId);
+  const bucket = ensureLiveExtraBucket(h);
+  saveLocalState();
+  broadcastLiveState('live_extra_sync', null, { hostId: h, bucket, giftAlert: giftAlert || null });
+}
+
+document.querySelectorAll('[data-ltab]').forEach(btnTab => {
+  btnTab.onclick = () => {
+    activeLiveSubTab = btnTab.dataset.ltab;
+    document.querySelectorAll('[data-ltab]').forEach(b => b.classList.toggle('on', b === btnTab));
+    ['chat', 'polls', 'qa', 'gifts'].forEach(p => {
+      const elPanel = $('livePanel_' + p);
+      if (elPanel) elPanel.style.display = (p === activeLiveSubTab) ? 'flex' : 'none';
+    });
+    renderLiveInteractivePanels();
+  };
+});
+
+$('liveTapLikeBtn').onclick = () => {
+  if (!activeLiveRoomHost) return;
+  const h = normId(activeLiveRoomHost);
+  const ex = ensureLiveExtraBucket(h);
+  ex.likes += 1;
+  appendBurstEmoji('❤️', '');
+  renderLiveHub();
+  syncLiveExtra(h);
+};
+
+$('switchSourceBtn').onclick = async () => {
+  if (!activeLiveRoomHost || normId(activeLiveRoomHost) !== normId(uid)) return;
+  const room = liveRooms.find(r => normId(r.hostId) === normId(uid));
+  if (!room) return;
+  const nextType = room.srcType === 'screen' ? 'camera' : 'screen';
+  room.srcType = nextType;
+  if (liveStream) {
+    try { liveStream.getTracks().forEach(t => t.stop()); } catch {}
+    liveStream = null;
+  }
+  try {
+    if (nextType === 'screen' && navigator.mediaDevices?.getDisplayMedia) {
+      liveStream = await navigator.mediaDevices.getDisplayMedia({ video: true, audio: true });
+    } else if (nextType === 'camera' && navigator.mediaDevices?.getUserMedia) {
+      liveStream = await navigator.mediaDevices.getUserMedia({ video: true, audio: true });
+    }
+    if (liveStream) {
+      const v = $('liveCam');
+      v.srcObject = liveStream;
+      v.style.display = 'block';
+    }
+  } catch {
+    $('liveCam').style.display = 'none';
+  }
+  pushSystemLiveChat(uid, nextType === 'screen' ? '🖥️ המארח עבר לשיתוף מסך' : '📷 המארח עבר למצלמה');
+  broadcastLiveState('update', room);
+  renderLiveHub();
+};
+
+$('toggleMicBtn').onclick = () => {
+  liveMicMuted = !liveMicMuted;
+  if (liveStream) {
+    liveStream.getAudioTracks().forEach(t => { t.enabled = !liveMicMuted; });
+  }
+  $('toggleMicBtn').textContent = liveMicMuted ? '🔇 מיקרופון מושתק' : '🎙️ מיקרופון פעיל';
+};
+
+$('toggleSlowModeBtn').onclick = () => {
+  if (!activeLiveRoomHost || normId(activeLiveRoomHost) !== normId(uid)) return;
+  const h = normId(uid);
+  const ex = ensureLiveExtraBucket(h);
+  ex.slowMode = !ex.slowMode;
+  pushSystemLiveChat(h, ex.slowMode ? '🐢 מצב איטי הופעל בצ'אט (הודעה כל 5 שניות)' : '⚡ מצב איטי בוטל');
+  renderLiveHub();
+  syncLiveExtra(h);
+};
+
+$('announceLiveBtn').onclick = () => {
+  if (!activeLiveRoomHost || normId(activeLiveRoomHost) !== normId(uid)) return;
+  const txt = prompt('כתוב הכרזה מודגשת שתוצמד לראש הלייב:');
+  if (!txt || !txt.trim()) return;
+  const h = normId(uid);
+  const bucket = ensureLiveChatBucket(h);
+  const msg = {
+    id: 'ann_' + Date.now(),
+    type: 'user',
+    authorId: h,
+    authorName: '📢 ' + nameOf(h),
+    text: txt.trim(),
+    likes: [],
+    ts: Date.now()
+  };
+  bucket.messages.push(msg);
+  bucket.pinnedId = msg.id;
+  saveLocalState();
+  renderLiveChat();
+  broadcastLiveState('chat_msg', null, { hostId: h, msg });
+  broadcastLiveState('chat_pin', null, { hostId: h, pinnedId: msg.id });
+};
+
+$('promoteCoHostBtn').onclick = () => {
+  if (!activeLiveRoomHost || normId(activeLiveRoomHost) !== normId(uid)) return;
+  const sel = $('inviteUserSelect');
+  const target = normId(sel ? sel.value : '');
+  if (!target) return;
+  const h = normId(uid);
+  const room = liveRooms.find(r => normId(r.hostId) === h);
+  if (room) {
+    room.participants = (room.participants || [h]).map(normId);
+    if (!room.participants.includes(target)) room.participants.push(target);
+  }
+  const ex = ensureLiveExtraBucket(h);
+  if (!ex.coHosts.includes(target)) {
+    ex.coHosts.push(target);
+    pushSystemLiveChat(h, '🎤 ' + nameOf(target) + ' עלה לבמה כמארח שותף!');
+    renderLiveHub();
+    if (room) broadcastLiveState('invite', room);
+    syncLiveExtra(h);
+  }
+};
+
+// Polls
+$('createPollBtn').onclick = () => {
+  if (!activeLiveRoomHost || normId(activeLiveRoomHost) !== normId(uid)) return;
+  const q = ($('pollQuestionInput').value || '').trim();
+  const o1 = ($('pollOpt1Input').value || '').trim();
+  const o2 = ($('pollOpt2Input').value || '').trim();
+  const o3 = ($('pollOpt3Input').value || '').trim();
+  if (!q || !o1 || !o2) return;
+  const h = normId(uid);
+  const ex = ensureLiveExtraBucket(h);
+  const options = [o1, o2].concat(o3 ? [o3] : []).map((label, idx) => ({
+    id: 'opt_' + idx,
+    label,
+    voters: []
+  }));
+  ex.poll = { id: 'poll_' + Date.now(), question: q, options, closed: false };
+  $('pollQuestionInput').value = '';
+  $('pollOpt1Input').value = '';
+  $('pollOpt2Input').value = '';
+  $('pollOpt3Input').value = '';
+  pushSystemLiveChat(h, '📊 סקר חי חדש נפתח: "' + q + '"');
+  renderLiveInteractivePanels();
+  syncLiveExtra(h);
+};
+
+// Q&A
+$('sendLiveQaBtn').onclick = () => {
+  if (!activeLiveRoomHost) return;
+  const inp = $('liveQaInput');
+  const qText = (inp.value || '').trim();
+  if (!qText) return;
+  inp.value = '';
+  const h = normId(activeLiveRoomHost);
+  const ex = ensureLiveExtraBucket(h);
+  ex.qa.unshift({
+    id: 'qa_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5),
+    authorId: normId(uid),
+    authorName: nameOf(uid),
+    text: qText,
+    featured: false,
+    answered: false
+  });
+  renderLiveInteractivePanels();
+  syncLiveExtra(h);
+};
+
+function renderLiveInteractivePanels() {
+  if (!activeLiveRoomHost) return;
+  const h = normId(activeLiveRoomHost);
+  const nUid = normId(uid);
+  const isHost = h === nUid;
+  const ex = ensureLiveExtraBucket(h);
+
+  // 1. Polls
+  const createBox = $('livePollCreateBox');
+  const pollDisp = $('livePollDisplay');
+  if (createBox) createBox.style.display = isHost ? 'flex' : 'none';
+  if (pollDisp) {
+    pollDisp.textContent = '';
+    if (!ex.poll) {
+      pollDisp.appendChild(el('small', '', isHost ? 'צור סקר למעלה כדי שהצופים יצביעו בזמן אמת.' : 'אין סקר פעיל כרגע.'));
+    } else {
+      const totalVotes = ex.poll.options.reduce((sum, o) => sum + (o.voters ? o.voters.length : 0), 0);
+      pollDisp.appendChild(el('b', '', '❓ ' + ex.poll.question + ' (' + totalVotes + ' הצבעות)'));
+      ex.poll.options.forEach(opt => {
+        const voters = Array.isArray(opt.voters) ? opt.voters : [];
+        const pct = totalVotes ? Math.round((voters.length / totalVotes) * 100) : 0;
+        const voted = voters.includes(nUid);
+        const b = el('button', 'poll-opt-btn' + (voted ? ' voted' : ''));
+        b.type = 'button';
+        const fill = el('div', 'poll-bar-fill');
+        fill.style.width = pct + '%';
+        b.append(fill, el('span', '', (voted ? '✓ ' : '') + opt.label), el('span', '', pct + '% (' + voters.length + ')'));
+        b.onclick = () => {
+          ex.poll.options.forEach(o => {
+            o.voters = (o.voters || []).filter(v => v !== nUid);
+          });
+          opt.voters.push(nUid);
+          renderLiveInteractivePanels();
+          syncLiveExtra(h);
+        };
+        pollDisp.appendChild(b);
+      });
+      if (isHost) {
+        pollDisp.appendChild(btn('סגור ומחק סקר', 's g', () => {
+          ex.poll = null;
+          renderLiveInteractivePanels();
+          syncLiveExtra(h);
+        }));
+      }
+    }
+  }
+
+  // 2. Q&A
+  const qaList = $('liveQaList');
+  if (qaList) {
+    qaList.textContent = '';
+    if (!ex.qa.length) {
+      qaList.appendChild(el('small', '', 'עוד לא נשלחו שאלות. שאל משהו את המארח!'));
+    } else {
+      ex.qa.forEach(item => {
+        const card = el('div', 'qa-item' + (item.featured ? ' featured' : ''));
+        const top = el('div', 'row');
+        top.style.justifyContent = 'space-between';
+        top.append(
+          el('small', '', (item.featured ? '⭐ שאלה נבחרת · ' : '') + item.authorName),
+          el('small', '', item.answered ? '✅ נענתה' : '')
+        );
+        card.append(top, el('div', '', item.text));
+        if (isHost) {
+          const hRow = el('div', 'row');
+          hRow.append(
+            btn(item.featured ? 'הסר הדגשה' : '⭐ הצג על המסך', 's g', () => {
+              item.featured = !item.featured;
+              if (item.featured) pushSystemLiveChat(h, '❓ שאלה נבחרת: "' + item.text + '" (' + item.authorName + ')');
+              renderLiveInteractivePanels();
+              syncLiveExtra(h);
+            }),
+            btn(item.answered ? 'סמן כלא נענתה' : '✅ סמן שנענתה', 's g', () => {
+              item.answered = !item.answered;
+              renderLiveInteractivePanels();
+              syncLiveExtra(h);
+            })
+          );
+          card.appendChild(hRow);
+        }
+        qaList.appendChild(card);
+      });
+    }
+  }
+
+  // 3. Gifts
+  const giftsGrid = $('liveGiftsGrid');
+  if (giftsGrid && !giftsGrid.dataset.ready) {
+    giftsGrid.dataset.ready = '1';
+    LIVE_GIFTS.forEach(g => {
+      const gb = el('button', 'gift-btn');
+      gb.type = 'button';
+      gb.innerHTML = `<span style="font-size:1.35rem">${g.icon}</span><span>${g.name}</span><small style="color:var(--gold)">+${g.pts}</small>`;
+      gb.onclick = () => {
+        if (!activeLiveRoomHost) return;
+        const host = normId(activeLiveRoomHost);
+        const curEx = ensureLiveExtraBucket(host);
+        curEx.giftsCount += 1;
+        const sender = nameOf(uid);
+        curEx.giftScores[sender] = (curEx.giftScores[sender] || 0) + g.pts;
+        const alertMsg = `${g.icon} ${sender} שלח ${g.name} (+${g.pts})!`;
+        showGiftAlert(alertMsg);
+        appendBurstEmoji(g.icon, sender);
+        pushSystemLiveChat(host, alertMsg);
+        renderLiveHub();
+        syncLiveExtra(host, alertMsg);
+      };
+      giftsGrid.appendChild(gb);
+    });
+  }
+  const topGiftersEl = $('liveTopGifters');
+  if (topGiftersEl) {
+    const entries = Object.entries(ex.giftScores || {}).sort((a, b) => b[1] - a[1]).slice(0, 3);
+    topGiftersEl.textContent = entries.length
+      ? ('🏆 מובילי התמיכה בלייב: ' + entries.map(([nm, pts], idx) => `${idx + 1}. ${nm} (${pts})`).join(' · '))
+      : 'עוד לא נשלחו מתנות בלייב הזה — היה הראשון!';
   }
 }
 
