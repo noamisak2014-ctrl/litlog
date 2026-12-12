@@ -805,6 +805,91 @@ async function fetchPosts() {
   posts = (data || []).map(normalizePost);
 }
 
+let realtimeChannel = null;
+let myHostedLiveRoom = null;
+
+function collectPresenceLiveRooms() {
+  if (!realtimeChannel || typeof realtimeChannel.presenceState !== 'function') return null;
+  try {
+    const stateObj = realtimeChannel.presenceState();
+    const map = new Map();
+    Object.values(stateObj || {}).forEach(presList => {
+      (presList || []).forEach(p => {
+        if (p && p.liveRoom && p.liveRoom.hostId) {
+          const h = normId(p.liveRoom.hostId);
+          map.set(h, { ...p.liveRoom, hostId: h });
+        }
+      });
+    });
+    return [...map.values()];
+  } catch (e) {
+    console.warn('Presence state read warning:', e);
+    return null;
+  }
+}
+
+async function syncPresenceLiveState(room) {
+  myHostedLiveRoom = room ? { ...room, hostId: normId(room.hostId) } : null;
+  if (!realtimeChannel || typeof realtimeChannel.track !== 'function') return;
+  try {
+    await realtimeChannel.track({
+      uid: normId(uid),
+      liveRoom: myHostedLiveRoom,
+      updatedAt: Date.now()
+    });
+  } catch (e) {
+    console.warn('Presence track warning:', e);
+  }
+}
+
+function broadcastLiveState(action, room) {
+  saveLocalState();
+  syncPresenceLiveState(action === 'stop' ? null : (room || myHostedLiveRoom));
+  try {
+    if (realtimeChannel) {
+      realtimeChannel.send({
+        type: 'broadcast',
+        event: 'live_sync',
+        payload: { action: action || 'update', room: room || null, rooms: liveRooms, senderUid: normId(uid), ts: Date.now() }
+      });
+    }
+  } catch (e) {
+    console.warn('Broadcast warning:', e);
+  }
+}
+
+function handlePresenceSync() {
+  const presRooms = collectPresenceLiveRooms();
+  if (presRooms !== null) {
+    liveRooms = presRooms;
+    saveLocalState();
+    refresh();
+  }
+}
+
+function handleIncomingLivePayload(payload) {
+  if (!payload || normId(payload.senderUid) === normId(uid)) return;
+  const incomingRooms = Array.isArray(payload.rooms) ? payload.rooms : (payload.room ? [payload.room] : []);
+  if (payload.action === 'stop' && payload.room && payload.room.hostId) {
+    const stoppedHost = normId(payload.room.hostId);
+    liveRooms = liveRooms.filter(r => normId(r.hostId) !== stoppedHost);
+  } else if (incomingRooms.length) {
+    const byHost = new Map();
+    [...incomingRooms, ...liveRooms].forEach(r => {
+      const h = normId(r && r.hostId);
+      if (!h) return;
+      if (payload.room && normId(payload.room.hostId) === h && payload.action !== 'stop') {
+        byHost.set(h, payload.room);
+      } else if (!byHost.has(h)) {
+        byHost.set(h, r);
+      }
+    });
+    liveRooms = [...byHost.values()];
+  }
+  saveLocalState();
+  refresh();
+}
+
 // Merge remote and local state without wiping out local changes when remote is empty
 async function syncAllTables() {
   try {
@@ -864,7 +949,11 @@ async function init() {
   await Promise.all([fetchPosts(), syncAllTables()]);
   refresh();
 
-  sb.channel('litlog-realtime-hub-v7')
+  realtimeChannel = sb.channel('litlog-realtime-hub-v7', {
+    config: { broadcast: { self: false } }
+  });
+
+  realtimeChannel
     .on('postgres_changes', { event: '*', schema: 'public', table: 'posts' }, async () => {
       await fetchPosts();
       refresh();
@@ -882,12 +971,30 @@ async function init() {
       updateCounts();
       if ($('cs').classList.contains('open')) renderComments();
     })
-    .subscribe();
+    .on('presence', { event: 'sync' }, () => {
+      handlePresenceSync();
+    })
+    .on('presence', { event: 'join' }, () => {
+      handlePresenceSync();
+    })
+    .on('presence', { event: 'leave' }, () => {
+      handlePresenceSync();
+    })
+    .on('broadcast', { event: 'live_sync' }, ({ payload }) => {
+      handleIncomingLivePayload(payload);
+    })
+    .subscribe(async status => {
+      if (status === 'SUBSCRIBED') {
+        await syncPresenceLiveState(myHostedLiveRoom);
+        handlePresenceSync();
+        broadcastLiveState('sync_request', myHostedLiveRoom);
+      }
+    });
 
   setInterval(async () => {
     await Promise.all([fetchPosts(), syncAllTables()]);
     refresh();
-  }, 8000);
+  }, 3500);
 }
 
 function updateLiveHeaderButton() {
@@ -1624,20 +1731,21 @@ $('startLiveBtn').onclick = async () => {
   const schedVal = $('liveSchedule').value || '';
   const srcType = $('liveSourceType').value || 'screen';
 
+  const newRoom = {
+    hostId: nUid,
+    hostName: nameOf(nUid),
+    topic,
+    schedule: schedVal,
+    srcType,
+    participants: [nUid],
+    startedAt: Date.now()
+  };
   liveRooms = [
-    {
-      hostId: nUid,
-      hostName: nameOf(nUid),
-      topic,
-      schedule: schedVal,
-      srcType,
-      participants: [nUid],
-      startedAt: Date.now()
-    },
+    newRoom,
     ...liveRooms.filter(r => normId(r.hostId) !== nUid)
   ];
   activeLiveRoomHost = nUid;
-  saveLocalState();
+  broadcastLiveState('start', newRoom);
 
   try {
     if (srcType === 'screen' && navigator.mediaDevices && navigator.mediaDevices.getDisplayMedia) {
@@ -1660,7 +1768,7 @@ $('startLiveBtn').onclick = async () => {
   refresh();
 };
 
-$('stopLiveBtn').onclick = () => {
+$('stopLiveBtn').onclick = async () => {
   const nUid = normId(uid);
   if (liveStream) {
     liveStream.getTracks().forEach(t => t.stop());
@@ -1669,15 +1777,30 @@ $('stopLiveBtn').onclick = () => {
   const v = $('liveCam');
   v.srcObject = null;
   v.style.display = 'none';
+  let stoppedRoom = null;
   if (normId(activeLiveRoomHost) === nUid) {
+    stoppedRoom = liveRooms.find(r => normId(r.hostId) === nUid) || { hostId: nUid };
     liveRooms = liveRooms.filter(r => normId(r.hostId) !== nUid);
+    activeLiveRoomHost = null;
+    broadcastLiveState('stop', stoppedRoom);
+  } else if (activeLiveRoomHost) {
+    const room = liveRooms.find(r => normId(r.hostId) === normId(activeLiveRoomHost));
+    if (room && Array.isArray(room.participants)) {
+      room.participants = room.participants.map(normId).filter(id => id !== nUid);
+      activeLiveRoomHost = null;
+      broadcastLiveState('leave', room);
+    } else {
+      activeLiveRoomHost = null;
+      saveLocalState();
+    }
+  } else {
+    activeLiveRoomHost = null;
+    saveLocalState();
   }
-  activeLiveRoomHost = null;
-  saveLocalState();
   refresh();
 };
 
-$('inviteUserBtn').onclick = () => {
+$('inviteUserBtn').onclick = async () => {
   const sel = $('inviteUserSelect');
   const targetUser = normId(sel ? sel.value : '');
   if (!targetUser || !activeLiveRoomHost) return;
@@ -1686,8 +1809,8 @@ $('inviteUserBtn').onclick = () => {
   room.participants = (room.participants || [normId(room.hostId)]).map(normId);
   if (!room.participants.includes(targetUser)) {
     room.participants.push(targetUser);
-    saveLocalState();
     renderLiveHub();
+    broadcastLiveState('invite', room);
   }
 };
 
@@ -1755,14 +1878,14 @@ function renderLiveHub() {
       row.append(
         avatar(rHost, 34),
         el('div', 'grow', r.topic + ' (' + (r.hostName || nameOf(rHost)) + timeLabel + countLabel + ')'),
-        btn(normId(activeLiveRoomHost) === rHost ? 'בתוך הלייב ✓' : 'היכנס ללייב', 's', () => {
+        btn(normId(activeLiveRoomHost) === rHost ? 'בתוך הלייב ✓' : 'היכנס ללייב', 's', async () => {
           r.participants = (r.participants || [rHost]).map(normId);
           if (!r.participants.includes(nUid)) {
             r.participants.push(nUid);
           }
           activeLiveRoomHost = rHost;
-          saveLocalState();
           renderLiveHub();
+          broadcastLiveState('join', r);
         })
       );
       roomsBox.appendChild(row);
