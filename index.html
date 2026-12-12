@@ -2,20 +2,21 @@
 <html lang="he" dir="rtl">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>LitLog — לייב + קופסת המאמינים</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#090a0f" />
+  <title>LitLog — Mobile Intro</title>
   <style>
     :root {
-      --bg: #090b12;
-      --panel: #111624;
-      --panel-2: #171e31;
+      --bg: #090a0f;
+      --surface: #131724;
+      --surface-2: #1b2033;
       --primary: #7c5cff;
       --secondary: #00e5ff;
-      --believe: #22e584;
-      --live: #ff3b6b;
-      --text: #f5f7ff;
+      --accent-pink: #ff4d8d;
+      --text: #f7f9ff;
       --muted: #98a2c4;
-      --border: rgba(255, 255, 255, 0.09);
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
     }
 
     * {
@@ -25,755 +26,525 @@
       -webkit-tap-highlight-color: transparent;
     }
 
-    body {
-      background:
-        radial-gradient(circle at 20% 10%, rgba(124, 92, 255, 0.16), transparent 45%),
-        radial-gradient(circle at 85% 20%, rgba(0, 229, 255, 0.12), transparent 45%),
-        var(--bg);
+    html, body {
+      width: 100%;
+      height: 100dvh;
+      background: var(--bg);
       color: var(--text);
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      min-height: 100dvh;
-      padding: 14px;
-    }
-
-    .app-wrap {
-      max-width: 1120px;
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: 1.35fr 1fr;
-      gap: 16px;
-      align-items: start;
-    }
-
-    @media (max-width: 860px) {
-      .app-wrap {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .card {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 22px;
       overflow: hidden;
-      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.45);
+      overscroll-behavior: none;
     }
 
-    /* אזור הלייב - מה שאתה עושה */
-    .stream-header {
-      padding: 12px 16px;
+    /* אפליקציית המובייל שמתגלה מתחת לאנימציה */
+    .mobile-shell {
+      position: relative;
+      width: 100%;
+      height: 100dvh;
+      max-width: 480px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      background: linear-gradient(180deg, #0d101b 0%, #090a0f 100%);
+    }
+
+    .mobile-topbar {
+      padding: calc(12px + var(--safe-top)) 18px 12px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      border-bottom: 1px solid var(--border);
-      background: rgba(255, 255, 255, 0.02);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
     }
 
-    .stream-badges {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
+    .mobile-topbar h1 {
+      font-size: 1.15rem;
+      font-weight: 800;
     }
 
-    .pill-live {
+    .live-pill {
       display: inline-flex;
       align-items: center;
       gap: 6px;
       padding: 5px 10px;
       border-radius: 999px;
-      background: rgba(255, 59, 107, 0.16);
-      border: 1px solid rgba(255, 59, 107, 0.4);
-      color: #ff8aa6;
-      font-size: 0.76rem;
-      font-weight: 800;
-    }
-
-    .dot-pulse {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--live);
-      box-shadow: 0 0 10px var(--live);
-      animation: pulseDot 1.3s infinite;
-    }
-
-    @keyframes pulseDot {
-      0%, 100% { transform: scale(1); opacity: 1; }
-      50% { transform: scale(1.35); opacity: 0.6; }
-    }
-
-    .pill-info {
-      padding: 5px 10px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.06);
-      color: var(--muted);
-      font-size: 0.76rem;
-      font-weight: 600;
-    }
-
-    .stage-box {
-      position: relative;
-      aspect-ratio: 16 / 10;
-      min-height: 260px;
-      background: #07090f;
-      display: grid;
-      place-items: center;
-      overflow: hidden;
-    }
-
-    video#live-video {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: none;
-    }
-
-    video#live-video.active {
-      display: block;
-    }
-
-    .sim-activity {
-      width: 100%;
-      height: 100%;
-      padding: 20px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      background:
-        radial-gradient(circle at 30% 35%, rgba(124, 92, 255, 0.25), transparent 55%),
-        radial-gradient(circle at 75% 65%, rgba(0, 229, 255, 0.18), transparent 55%),
-        #090c16;
-    }
-
-    .sim-activity.hidden {
-      display: none;
-    }
-
-    .activity-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .activity-tag {
+      background: rgba(255, 77, 141, 0.16);
+      border: 1px solid rgba(255, 77, 141, 0.35);
+      color: #ff8cb5;
       font-size: 0.75rem;
-      font-weight: 800;
-      color: var(--secondary);
-      background: rgba(0, 229, 255, 0.12);
-      border: 1px solid rgba(0, 229, 255, 0.3);
-      padding: 5px 10px;
-      border-radius: 999px;
-    }
-
-    .activity-main {
-      background: rgba(17, 22, 36, 0.78);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      border-radius: 18px;
-      padding: 16px;
-      backdrop-filter: blur(8px);
-    }
-
-    .activity-main h2 {
-      font-size: 1.15rem;
-      margin-bottom: 6px;
-    }
-
-    .activity-main p {
-      color: var(--muted);
-      font-size: 0.9rem;
-      line-height: 1.45;
-    }
-
-    .activity-meter {
-      margin-top: 12px;
-      height: 6px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.08);
-      overflow: hidden;
-    }
-
-    .activity-meter > div {
-      height: 100%;
-      width: 68%;
-      background: linear-gradient(90deg, var(--primary), var(--secondary));
-      transition: width 0.5s ease;
-    }
-
-    .stream-controls {
-      padding: 12px 16px;
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      border-top: 1px solid var(--border);
-      background: rgba(255, 255, 255, 0.015);
-    }
-
-    button, input, select {
-      font-family: inherit;
-    }
-
-    .btn {
-      padding: 9px 14px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      background: var(--panel-2);
-      color: var(--text);
-      font-size: 0.84rem;
       font-weight: 700;
-      cursor: pointer;
-      transition: transform 0.12s ease, border-color 0.2s ease, background 0.2s ease;
     }
 
-    .btn:active {
-      transform: scale(0.97);
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent-pink);
+      box-shadow: 0 0 8px var(--accent-pink);
     }
 
-    .btn-primary {
-      background: linear-gradient(135deg, var(--primary), #5d3df5);
-      border-color: transparent;
-    }
-
-    .btn-believe {
-      background: linear-gradient(135deg, #16b86a, var(--believe));
-      color: #06130c;
-      border-color: transparent;
-    }
-
-    /* עמודת הלייב למאמינים */
-    .believers-column {
+    .mobile-feed-preview {
+      flex: 1;
+      padding: 16px;
       display: flex;
       flex-direction: column;
       gap: 14px;
-    }
-
-    .believers-box {
-      padding: 16px;
-      border: 1px solid rgba(34, 229, 132, 0.28);
-      background:
-        radial-gradient(circle at 85% 15%, rgba(34, 229, 132, 0.12), transparent 55%),
-        var(--panel);
-    }
-
-    .box-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 12px;
-    }
-
-    .box-title {
-      font-size: 1.02rem;
-      font-weight: 800;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .believe-count {
-      font-size: 0.78rem;
-      font-weight: 800;
-      color: var(--believe);
-      background: rgba(34, 229, 132, 0.14);
-      border: 1px solid rgba(34, 229, 132, 0.35);
-      padding: 4px 10px;
-      border-radius: 999px;
-    }
-
-    /* הקופסה שבה נמצאים כל האווטרים שצופים בלייב */
-    .avatars-cage {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
-      gap: 10px;
-      padding: 12px;
-      border-radius: 16px;
-      background: rgba(7, 10, 18, 0.72);
-      border: 1px dashed rgba(34, 229, 132, 0.35);
-      max-height: 230px;
       overflow-y: auto;
+      padding-bottom: calc(20px + var(--safe-bottom));
     }
 
-    .avatar-slot {
-      background: var(--panel-2);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 8px 6px;
+    .feed-card {
+      background: var(--surface);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      border-radius: 20px;
+      padding: 18px;
+      min-height: 150px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .feed-card-tag {
+      font-size: 0.72rem;
+      color: var(--secondary);
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+
+    .feed-card-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-top: 6px;
+    }
+
+    .feed-card-sub {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    /* שכבת הפתיחה הייעודית למובייל */
+    #litlog-mobile-intro {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 5px;
-      text-align: center;
-      transition: transform 0.2s ease, border-color 0.2s ease;
+      justify-content: space-between;
+      padding: calc(20px + var(--safe-top)) 20px calc(24px + var(--safe-bottom));
+      background:
+        radial-gradient(circle at 50% 34%, rgba(124, 92, 255, 0.28), transparent 58%),
+        radial-gradient(circle at 75% 68%, rgba(0, 229, 255, 0.16), transparent 52%),
+        var(--bg);
+      transform: translate3d(0, 0, 0);
+      opacity: 1;
+      transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.38s ease;
+      touch-action: none;
+      user-select: none;
     }
 
-    .avatar-slot.is-believer {
-      border-color: rgba(34, 229, 132, 0.65);
-      box-shadow: 0 0 16px rgba(34, 229, 132, 0.14);
+    #litlog-mobile-intro.is-dragging {
+      transition: none;
     }
 
-    .avatar-face {
-      width: 38px;
-      height: 38px;
-      border-radius: 12px;
+    #litlog-mobile-intro.is-dismissed {
+      transform: translate3d(0, -100%, 0);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    #litlog-mobile-intro.is-gone {
+      display: none;
+    }
+
+    .mobile-intro-header {
+      width: 100%;
+      max-width: 480px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .mobile-badge {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #c8bcff;
+      background: rgba(124, 92, 255, 0.16);
+      border: 1px solid rgba(124, 92, 255, 0.35);
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
+
+    .mobile-skip-btn {
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* מרכז האנימציה */
+    .mobile-center-stage {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+    }
+
+    .pulse-ring {
+      position: absolute;
+      width: 170px;
+      height: 170px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(0, 229, 255, 0.28);
+      transform: scale(0.72);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .pulse-ring.is-pulsing {
+      animation: mobilePulse 1.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes mobilePulse {
+      0% {
+        transform: scale(0.72);
+        opacity: 0.75;
+      }
+      100% {
+        transform: scale(1.42);
+        opacity: 0;
+      }
+    }
+
+    .l-box {
+      width: 136px;
+      height: 136px;
+      border-radius: 36px;
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.02));
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow:
+        0 20px 50px rgba(0, 0, 0, 0.55),
+        inset 0 1px 0 rgba(255, 255, 255, 0.15);
       display: grid;
       place-items: center;
-      font-size: 1.25rem;
-      background: rgba(255, 255, 255, 0.06);
+      transform: scale(0.92);
+      opacity: 0;
+      transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.35s ease;
     }
 
-    .avatar-name {
-      font-size: 0.74rem;
-      font-weight: 700;
-      max-width: 100%;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+    .l-box.is-ready {
+      transform: scale(1);
+      opacity: 1;
     }
 
-    .avatar-tag {
-      font-size: 0.65rem;
-      color: var(--believe);
-      font-weight: 700;
-      max-width: 100%;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+    .l-svg {
+      width: 96px;
+      height: 96px;
+      overflow: visible;
     }
 
-    /* פיד ההודעות החיות: באיזה תוכן הם מאמינים */
-    .faith-feed {
-      padding: 16px;
+    .l-track {
+      fill: none;
+      stroke: rgba(255, 255, 255, 0.09);
+      stroke-width: 15;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .l-draw {
+      fill: none;
+      stroke: url(#litMobileGrad);
+      stroke-width: 15;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-dasharray: 260;
+      stroke-dashoffset: 260;
+      filter: drop-shadow(0 0 14px rgba(124, 92, 255, 0.55));
+      transition: stroke-dashoffset 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .l-draw.is-drawn {
+      stroke-dashoffset: 0;
+    }
+
+    .l-spark {
+      opacity: 0;
+      transform-origin: center;
+      transform: scale(0.2);
+      transition: opacity 0.22s ease, transform 0.36s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .l-spark.is-pop {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .mobile-title {
+      font-size: 2.1rem;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 0.4s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .mobile-title.is-shown {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .mobile-title span {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .mobile-subtitle {
+      font-size: 0.88rem;
+      color: var(--muted);
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity 0.4s ease 0.08s, transform 0.45s ease 0.08s;
+    }
+
+    .mobile-subtitle.is-shown {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* רמז החלקה למעלה לפיד */
+    .swipe-hint {
       display: flex;
       flex-direction: column;
-      gap: 12px;
-    }
-
-    .faith-messages {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      max-height: 250px;
-      overflow-y: auto;
-      padding-left: 2px;
-    }
-
-    .faith-msg {
-      background: var(--panel-2);
-      border: 1px solid var(--border);
-      border-right: 3px solid var(--believe);
-      border-radius: 12px;
-      padding: 9px 12px;
-      font-size: 0.85rem;
-      animation: msgPop 0.25s ease;
-    }
-
-    @keyframes msgPop {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .faith-msg-top {
-      display: flex;
       align-items: center;
-      justify-content: space-between;
       gap: 8px;
-      margin-bottom: 3px;
-      font-size: 0.74rem;
       color: var(--muted);
-    }
-
-    .faith-msg-user {
-      color: var(--text);
-      font-weight: 800;
-    }
-
-    .faith-msg-content {
-      color: #e8fff3;
-      line-height: 1.38;
-    }
-
-    .quick-beliefs {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-
-    .chip {
-      padding: 5px 10px;
-      border-radius: 999px;
-      font-size: 0.74rem;
-      font-weight: 700;
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid var(--border);
-      color: var(--muted);
-      cursor: pointer;
-    }
-
-    .chip:hover {
-      color: var(--text);
-      border-color: rgba(34, 229, 132, 0.5);
-    }
-
-    .composer {
-      display: grid;
-      grid-template-columns: auto 1fr auto;
-      gap: 8px;
-      align-items: center;
-    }
-
-    .avatar-select {
-      padding: 10px 8px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      background: var(--panel-2);
-      color: var(--text);
-      font-size: 1rem;
-      cursor: pointer;
-    }
-
-    .composer input {
-      width: 100%;
-      padding: 10px 12px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      background: #0b0e17;
-      color: var(--text);
-      font-size: 0.86rem;
-    }
-
-    .composer input:focus {
-      outline: none;
-      border-color: var(--believe);
-    }
-
-    .name-row {
-      display: flex;
-      gap: 8px;
-      align-items: center;
       font-size: 0.78rem;
-      color: var(--muted);
+      opacity: 0.85;
     }
 
-    .name-row input {
-      flex: 1;
-      padding: 6px 10px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: #0b0e17;
-      color: var(--text);
-      font-size: 0.8rem;
+    .swipe-bar {
+      width: 42px;
+      height: 4px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.28);
+      animation: swipeBounce 1.6s ease-in-out infinite;
+    }
+
+    @keyframes swipeBounce {
+      0%, 100% {
+        transform: translateY(0);
+        opacity: 0.55;
+      }
+      50% {
+        transform: translateY(-6px);
+        opacity: 1;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      #litlog-mobile-intro,
+      .l-box,
+      .l-draw,
+      .l-spark,
+      .mobile-title,
+      .mobile-subtitle,
+      .pulse-ring,
+      .swipe-bar {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
     }
   </style>
 </head>
 <body>
-  <div class="app-wrap">
-    <!-- צד שמאל/ראשי: הלייב שבו רואים מה אתה עושה -->
-    <section class="card" aria-label="שידור חי - מה אני עושה">
-      <div class="stream-header">
-        <div class="stream-badges">
-          <span class="pill-live"><span class="dot-pulse"></span>LIVE שידור חי</span>
-          <span class="pill-info" id="viewer-count">0 צופים בקופסה</span>
-        </div>
-        <span class="pill-info" id="stream-status">מצב פעילות חיה</span>
+  <!-- מסך פתיחה ייעודי לטלפון -->
+  <div id="litlog-mobile-intro" role="dialog" aria-label="פתיחת LitLog במובייל">
+    <div class="mobile-intro-header">
+      <span class="mobile-badge">MOBILE</span>
+      <button type="button" class="mobile-skip-btn" id="mobile-skip-btn">כניסה לפיד</button>
+    </div>
+
+    <div class="mobile-center-stage">
+      <div class="pulse-ring" id="mobile-pulse"></div>
+
+      <div class="l-box" id="mobile-l-box">
+        <svg class="l-svg" viewBox="0 0 140 140" aria-hidden="true">
+          <defs>
+            <linearGradient id="litMobileGrad" x1="10%" y1="10%" x2="95%" y2="95%">
+              <stop offset="0%" stop-color="#a890ff" />
+              <stop offset="55%" stop-color="#7c5cff" />
+              <stop offset="100%" stop-color="#00e5ff" />
+            </linearGradient>
+          </defs>
+
+          <path class="l-track" d="M 42 26 V 106 H 98" />
+          <path class="l-draw" id="mobile-l-path" d="M 42 26 V 106 H 98" />
+          <circle class="l-spark" id="mobile-l-spark" cx="113" cy="106" r="8.5" fill="#00e5ff" />
+        </svg>
       </div>
 
-      <div class="stage-box">
-        <video id="live-video" autoplay playsinline muted></video>
+      <div class="mobile-title" id="mobile-title">Lit<span>Log</span></div>
+      <div class="mobile-subtitle" id="mobile-subtitle">פיד מהיר • לייב • יצירה</div>
+    </div>
 
-        <div class="sim-activity" id="sim-activity">
-          <div class="activity-top">
-            <span class="activity-tag" id="activity-badge">בונה פיצ'ר חדש ב-LitLog</span>
-            <span class="pill-info" id="activity-time">00:00</span>
-          </div>
+    <div class="swipe-hint">
+      <div class="swipe-bar"></div>
+      <span>החלק למעלה או הקש כדי להיכנס</span>
+    </div>
+  </div>
 
-          <div class="activity-main">
-            <h2 id="activity-title">מה קורה עכשיו בלייב</h2>
-            <p id="activity-desc">
-              הצופים רואים בזמן אמת מה אתה עושה — הפעל מצלמה או שיתוף מסך, או החלף פעילות חיה לבדיקה.
-            </p>
-            <div class="activity-meter">
-              <div id="activity-progress"></div>
-            </div>
-          </div>
+  <!-- תצוגת אפליקציית המובייל -->
+  <div class="mobile-shell">
+    <header class="mobile-topbar">
+      <h1>LitLog</h1>
+      <span class="live-pill"><span class="live-dot"></span>LIVE</span>
+    </header>
+    <main class="mobile-feed-preview">
+      <article class="feed-card">
+        <span class="feed-card-tag">TRENDING NOW</span>
+        <div>
+          <h2 class="feed-card-title">הפיד מוכן לגלילה</h2>
+          <p class="feed-card-sub">גרסת מובייל מותאמת מגע וגובה מסך מלא.</p>
         </div>
-      </div>
-
-      <div class="stream-controls">
-        <button type="button" class="btn btn-primary" id="btn-camera">הפעל מצלמה</button>
-        <button type="button" class="btn" id="btn-screen">שתף מסך</button>
-        <button type="button" class="btn" id="btn-next-task">החלף מה אני עושה</button>
-        <button type="button" class="btn" id="btn-stop-media">חזור למסך פעילות</button>
-      </div>
-    </section>
-
-    <!-- צד ימין: לייב למאמינים — קופסת אווטרים + תוכן שמאמינים בו -->
-    <aside class="believers-column">
-      <section class="card believers-box" aria-label="קופסת המאמינים בלייב">
-        <div class="box-head">
-          <h2 class="box-title">קופסת המאמינים בלייב</h2>
-          <span class="believe-count" id="believers-badge">0 מאמינים</span>
+      </article>
+      <article class="feed-card">
+        <span class="feed-card-tag">LIVE ROOMS</span>
+        <div>
+          <h2 class="feed-card-title">שידורים חיים פעילים</h2>
+          <p class="feed-card-sub">צ'אט בזמן אמת והצטרפות מהירה בלחיצה.</p>
         </div>
-
-        <div class="avatars-cage" id="avatars-cage"></div>
-      </section>
-
-      <section class="card faith-feed" aria-label="באיזה תוכן מאמינים בשידור חי">
-        <div class="box-head" style="margin-bottom: 2px;">
-          <h2 class="box-title">באיזה תוכן מאמינים עכשיו</h2>
-          <button type="button" class="btn btn-believe" id="btn-join-believer">אני מאמין בתוכן</button>
-        </div>
-
-        <div class="name-row">
-          <span>השם שלך:</span>
-          <input type="text" id="my-name" value="אני" maxlength="18" aria-label="השם שלך" />
-        </div>
-
-        <div class="quick-beliefs" id="quick-beliefs">
-          <button type="button" class="chip" data-belief="מאמין בלייבים של LitLog">מאמין בלייבים של LitLog</button>
-          <button type="button" class="chip" data-belief="מאמין בפיצ'רים מהירים וקוד חי">מאמין בפיצ'רים מהירים</button>
-          <button type="button" class="chip" data-belief="מאמין בקהילה ובאווטרים">מאמין בקהילה ובאווטרים</button>
-        </div>
-
-        <div class="faith-messages" id="faith-messages"></div>
-
-        <form class="composer" id="belief-form">
-          <select class="avatar-select" id="my-avatar" aria-label="בחר אווטאר">
-            <option value="👽">👽</option>
-            <option value="🐦">🐦</option>
-            <option value="⚡">⚡</option>
-            <option value="🔥">🔥</option>
-            <option value="👑">👑</option>
-          </select>
-          <input
-            type="text"
-            id="belief-input"
-            placeholder="כתוב בשידור חי באיזה תוכן אתה מאמין..."
-            maxlength="120"
-            required
-          />
-          <button type="submit" class="btn btn-believe">שלח</button>
-        </form>
-      </section>
-    </aside>
+      </article>
+    </main>
   </div>
 
   <script>
     (() => {
-      const videoEl = document.getElementById('live-video');
-      const simEl = document.getElementById('sim-activity');
-      const statusEl = document.getElementById('stream-status');
-      const viewerCountEl = document.getElementById('viewer-count');
-      const believersBadgeEl = document.getElementById('believers-badge');
-      const avatarsCageEl = document.getElementById('avatars-cage');
-      const faithMessagesEl = document.getElementById('faith-messages');
-      const beliefForm = document.getElementById('belief-form');
-      const beliefInput = document.getElementById('belief-input');
-      const myNameInput = document.getElementById('my-name');
-      const myAvatarSelect = document.getElementById('my-avatar');
+      const intro = document.getElementById('litlog-mobile-intro');
+      const skipBtn = document.getElementById('mobile-skip-btn');
+      const lBox = document.getElementById('mobile-l-box');
+      const lPath = document.getElementById('mobile-l-path');
+      const lSpark = document.getElementById('mobile-l-spark');
+      const pulse = document.getElementById('mobile-pulse');
+      const title = document.getElementById('mobile-title');
+      const subtitle = document.getElementById('mobile-subtitle');
 
-      const activityBadgeEl = document.getElementById('activity-badge');
-      const activityTitleEl = document.getElementById('activity-title');
-      const activityDescEl = document.getElementById('activity-desc');
-      const activityProgressEl = document.getElementById('activity-progress');
-      const activityTimeEl = document.getElementById('activity-time');
+      if (!intro) return;
 
-      let currentStream = null;
-      let seconds = 0;
+      let closed = false;
+      let startY = 0;
+      let currentDeltaY = 0;
+      let dragging = false;
+      const timers = [];
 
-      const tasks = [
-        {
-          badge: 'שידור חי • בניית פיצ׳ר',
-          title: 'עובד על קופסת המאמינים והאווטרים',
-          desc: 'כל צופה שנכנס נכנס לקופסה וכותב בשידור חי באיזה תוכן הוא מאמין.',
-          progress: '74%'
-        },
-        {
-          badge: 'שידור חי • דיבאג ובדיקות',
-          title: 'בודק סנכרון בזמן אמת ומובייל',
-          desc: 'מוודא שהצופים רואים מה קורה על המסך בלי דיליי מיותר.',
-          progress: '88%'
-        },
-        {
-          badge: 'שידור חי • רעיון חדש לקהילה',
-          title: 'מעצב אינטראקציה חיה לצופים',
-          desc: 'נותן למאמינים מקום בולט להראות באיזה תוכן הם תומכים.',
-          progress: '56%'
+      function after(ms, fn) {
+        const id = window.setTimeout(fn, ms);
+        timers.push(id);
+        return id;
+      }
+
+      function clearTimers() {
+        while (timers.length) window.clearTimeout(timers.pop());
+      }
+
+      function vibrateLight() {
+        if (navigator.vibrate) {
+          try { navigator.vibrate(12); } catch (_) {}
         }
-      ];
-      let taskIdx = 0;
-
-      // צופים התחלתיים בתוך קופסת המאמינים
-      const viewers = [
-        { id: 'u1', name: 'נועם', avatar: '👽', belief: 'מאמין בלייבים של LitLog', isBeliever: true },
-        { id: 'u2', name: 'מאיה', avatar: '🐦', belief: 'מאמינה בתוכן יצירתי חי', isBeliever: true },
-        { id: 'u3', name: 'דניאל', avatar: '⚡', belief: 'צופה עכשיו בלייב', isBeliever: false },
-        { id: 'u4', name: 'תום', avatar: '🔥', belief: 'מאמין בפיצ׳רים מהירים', isBeliever: true }
-      ];
-
-      const initialMessages = [
-        { user: 'נועם', avatar: '👽', text: 'אני מאמין בלייבים של LitLog שבהם רואים את התהליך בזמן אמת' },
-        { user: 'מאיה', avatar: '🐦', text: 'מאמינה בתוכן קהילתי אמיתי וחי בלי פילטרים' },
-        { user: 'תום', avatar: '🔥', text: 'מאמין בפיצ׳רים מהירים שמתעדכנים מול העיניים' }
-      ];
-
-      function renderBox() {
-        avatarsCageEl.innerHTML = '';
-        viewers.forEach((v) => {
-          const slot = document.createElement('div');
-          slot.className = `avatar-slot ${v.isBeliever ? 'is-believer' : ''}`;
-          slot.innerHTML = `
-            <div class="avatar-face">${v.avatar}</div>
-            <div class="avatar-name">${escapeHtml(v.name)}</div>
-            <div class="avatar-tag">${escapeHtml(v.belief || 'צופה בלייב')}</div>
-          `;
-          avatarsCageEl.appendChild(slot);
-        });
-
-        const believersCount = viewers.filter((v) => v.isBeliever).length;
-        viewerCountEl.textContent = `${viewers.length} צופים בקופסה`;
-        believersBadgeEl.textContent = `${believersCount} מאמינים`;
       }
 
-      function addFaithMessage(user, avatar, text) {
-        const item = document.createElement('div');
-        item.className = 'faith-msg';
-        const now = new Date().toLocaleTimeString('he-IL', { hour: '2-digit', minute: '2-digit' });
-        item.innerHTML = `
-          <div class="faith-msg-top">
-            <span class="faith-msg-user">${avatar} ${escapeHtml(user)}</span>
-            <span>${now}</span>
-          </div>
-          <div class="faith-msg-content">${escapeHtml(text)}</div>
-        `;
-        faithMessagesEl.prepend(item);
+      function closeIntro() {
+        if (closed) return;
+        closed = true;
+        clearTimers();
+        intro.classList.remove('is-dragging');
+        intro.style.transform = '';
+        intro.style.opacity = '';
+        intro.classList.add('is-dismissed');
+        window.setTimeout(() => {
+          intro.classList.add('is-gone');
+        }, 420);
       }
 
-      function upsertMeAsBeliever(beliefText) {
-        const name = (myNameInput.value || 'אני').trim();
-        const avatar = myAvatarSelect.value || '👽';
-        const existing = viewers.find((v) => v.id === 'me');
-        if (existing) {
-          existing.name = name;
-          existing.avatar = avatar;
-          existing.belief = beliefText || 'מאמין בתוכן';
-          existing.isBeliever = true;
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        intro.classList.add('is-gone');
+        return;
+      }
+
+      // החלקה למעלה עם האצבע לסגירה מיידית של הפתיחה
+      intro.addEventListener('touchstart', (e) => {
+        if (closed || !e.touches.length) return;
+        startY = e.touches[0].clientY;
+        currentDeltaY = 0;
+        dragging = true;
+        intro.classList.add('is-dragging');
+      }, { passive: true });
+
+      intro.addEventListener('touchmove', (e) => {
+        if (!dragging || closed || !e.touches.length) return;
+        const deltaY = e.touches[0].clientY - startY;
+        if (deltaY < 0) {
+          currentDeltaY = deltaY;
+          const progress = Math.min(1, Math.abs(deltaY) / 180);
+          intro.style.transform = `translate3d(0, ${deltaY * 0.65}px, 0)`;
+          intro.style.opacity = String(1 - progress * 0.55);
+        }
+      }, { passive: true });
+
+      intro.addEventListener('touchend', () => {
+        if (!dragging || closed) return;
+        dragging = false;
+        intro.classList.remove('is-dragging');
+        if (Math.abs(currentDeltaY) > 75) {
+          vibrateLight();
+          closeIntro();
         } else {
-          viewers.unshift({
-            id: 'me',
-            name,
-            avatar,
-            belief: beliefText || 'מאמין בתוכן',
-            isBeliever: true
-          });
+          intro.style.transform = '';
+          intro.style.opacity = '';
         }
-        renderBox();
-      }
+      });
 
-      function stopMediaStream() {
-        if (currentStream) {
-          currentStream.getTracks().forEach((t) => t.stop());
-          currentStream = null;
+      // לחיצה על המסך או כפתור כניסה
+      intro.addEventListener('click', (e) => {
+        if (e.target.closest('.mobile-skip-btn')) {
+          vibrateLight();
+          closeIntro();
         }
-        videoEl.srcObject = null;
-        videoEl.classList.remove('active');
-        simEl.classList.remove('hidden');
-        statusEl.textContent = 'מצב פעילות חיה';
-      }
-
-      async function startMedia(mode) {
-        stopMediaStream();
-        try {
-          if (mode === 'camera') {
-            currentStream = await navigator.mediaDevices.getUserMedia({ video: true, audio: false });
-            statusEl.textContent = 'מצלמה פעילה לצופים';
-          } else if (mode === 'screen') {
-            currentStream = await navigator.mediaDevices.getDisplayMedia({ video: true, audio: false });
-            statusEl.textContent = 'שיתוף מסך פעיל לצופים';
-          }
-          videoEl.srcObject = currentStream;
-          videoEl.classList.add('active');
-          simEl.classList.add('hidden');
-        } catch (err) {
-          statusEl.textContent = 'נשאר במצב פעילות חיה';
-          console.warn('Media not started:', err);
-        }
-      }
-
-      function applyTask(index) {
-        const t = tasks[index % tasks.length];
-        activityBadgeEl.textContent = t.badge;
-        activityTitleEl.textContent = t.title;
-        activityDescEl.textContent = t.desc;
-        activityProgressEl.style.width = t.progress;
-      }
-
-      function escapeHtml(str) {
-        return String(str)
-          .replace(/&/g, '&')
-          .replace(/</g, '<')
-          .replace(/>/g, '>')
-          .replace(/"/g, '"');
-      }
-
-      document.getElementById('btn-camera').addEventListener('click', () => startMedia('camera'));
-      document.getElementById('btn-screen').addEventListener('click', () => startMedia('screen'));
-      document.getElementById('btn-stop-media').addEventListener('click', stopMediaStream);
-      document.getElementById('btn-next-task').addEventListener('click', () => {
-        taskIdx += 1;
-        applyTask(taskIdx);
       });
 
-      document.getElementById('btn-join-believer').addEventListener('click', () => {
-        const defaultBelief = beliefInput.value.trim() || 'מאמין בתוכן בלייב';
-        upsertMeAsBeliever(defaultBelief);
-        addFaithMessage(
-          (myNameInput.value || 'אני').trim(),
-          myAvatarSelect.value || '👽',
-          defaultBelief
-        );
+      intro.addEventListener('dblclick', () => {
+        vibrateLight();
+        closeIntro();
       });
 
-      document.getElementById('quick-beliefs').addEventListener('click', (e) => {
-        const chip = e.target.closest('.chip');
-        if (!chip) return;
-        const text = chip.dataset.belief || chip.textContent.trim();
-        beliefInput.value = text;
-        upsertMeAsBeliever(text);
-        addFaithMessage(
-          (myNameInput.value || 'אני').trim(),
-          myAvatarSelect.value || '👽',
-          text
-        );
-        beliefInput.value = '';
+      // רצף האנימציה למובייל
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          lBox?.classList.add('is-ready');
+          lPath?.classList.add('is-drawn');
+        });
       });
 
-      beliefForm.addEventListener('submit', (e) => {
-        e.preventDefault();
-        const text = beliefInput.value.trim();
-        if (!text) return;
-        upsertMeAsBeliever(text);
-        addFaithMessage(
-          (myNameInput.value || 'אני').trim(),
-          myAvatarSelect.value || '👽',
-          text
-        );
-        beliefInput.value = '';
+      after(480, () => {
+        lSpark?.classList.add('is-pop');
+        pulse?.classList.add('is-pulsing');
+        vibrateLight();
       });
 
-      // טיימר שידור
-      setInterval(() => {
-        seconds += 1;
-        const mm = String(Math.floor(seconds / 60)).padStart(2, '0');
-        const ss = String(seconds % 60).padStart(2, '0');
-        activityTimeEl.textContent = `${mm}:${ss}`;
-      }, 1000);
+      after(640, () => {
+        title?.classList.add('is-shown');
+        subtitle?.classList.add('is-shown');
+      });
 
-      // אתחול ראשוני
-      applyTask(0);
-      renderBox();
-      initialMessages.slice().reverse().forEach((m) => addFaithMessage(m.user, m.avatar, m.text));
+      after(1550, closeIntro);
+      after(2500, closeIntro);
     })();
   </script>
 </body>
